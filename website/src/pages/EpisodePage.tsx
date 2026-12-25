@@ -1,7 +1,9 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
+import { MediaCard } from "../components/MediaCard";
 import { StatusBadge } from "../components/StatusBadge";
 import { getDoc } from "../lib/lore";
+import { MEDIA } from "../lib/media";
 
 const EP01_DOCS = [
   ["story-s3-ep01-treatment-001", "Treatment"],
@@ -27,6 +29,9 @@ export function EpisodePage() {
 
   return (
     <div className="page">
+      <div className="detail-hero">
+        <MediaCard asset={MEDIA.ep01} featured />
+      </div>
       <p className="kicker mono">Season 3 · Episode 1</p>
       <StatusBadge status={index.status} />
       <h1>The Facts of You</h1>

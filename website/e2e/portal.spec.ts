@@ -21,6 +21,17 @@ test("major routes render without console errors", async ({ page }) => {
   for (const route of routes) {
     await page.goto(route);
     await expect(page.locator("h1").first()).toBeVisible();
+    const images = page.locator("img");
+    const count = await images.count();
+    for (let i = 0; i < count; i += 1) {
+      const loaded = await images.nth(i).evaluate(async (node: HTMLImageElement) => {
+        if (!node.complete) {
+          await node.decode().catch(() => undefined);
+        }
+        return node.complete && node.naturalWidth > 0;
+      });
+      expect(loaded).toBe(true);
+    }
   }
 
   expect(errors).toEqual([]);
@@ -34,6 +45,48 @@ test("homepage shows the core question and live stats", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(page.getByText("Indexed documents")).toBeVisible();
+});
+
+test("hero video, images, and lightbox work", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.goto("/");
+  const video = page.locator("video.hero-video");
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute("poster", "/media/hero-poster.jpg");
+  await expect(page.locator('video.hero-video source')).toHaveAttribute(
+    "src",
+    "/media/hero-loop.mp4",
+  );
+
+  const images = page.locator("img");
+  const count = await images.count();
+  expect(count).toBeGreaterThan(4);
+  for (let i = 0; i < count; i += 1) {
+    const img = images.nth(i);
+    await expect(img).toBeVisible();
+    const loaded = await img.evaluate(async (node: HTMLImageElement) => {
+      if (!node.complete) {
+        await node.decode().catch(() => undefined);
+      }
+      return node.complete && node.naturalWidth > 0;
+    });
+    expect(loaded).toBe(true);
+  }
+
+  await page.getByRole("button", { name: /Kuroh — The Fractured One/i }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("char-kuroh-prime-001")).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: /Kuroh/i })).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  expect(errors).toEqual([]);
 });
 
 test("character search and status filter work", async ({ page }) => {

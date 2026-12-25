@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { MarkdownBody } from "../components/MarkdownBody";
+import { MediaCard } from "../components/MediaCard";
 import { StatusBadge } from "../components/StatusBadge";
 import { CORE_FACTION_IDS, WORLD_IDS, getDoc } from "../lib/lore";
+import { MEDIA } from "../lib/media";
 
 export function WorldsPage() {
   const worlds = WORLD_IDS.map((id) => getDoc(id)).filter((doc) => doc !== undefined);
@@ -19,6 +21,11 @@ export function WorldsPage() {
         <p className="kicker mono">World and faction explorer</p>
         <h1>Realms, institutions, and moral limits</h1>
       </header>
+
+      <section className="showcase-pair worlds-showcase">
+        <MediaCard asset={MEDIA.archiveCitadel} featured />
+        <MediaCard asset={MEDIA.vaelDistrict} featured />
+      </section>
 
       <section>
         <h2>Worlds</h2>

@@ -6,6 +6,7 @@ import {
   displayTitle,
   getDoc,
 } from "../lib/lore";
+import { characterArt } from "../lib/media";
 
 export function CharactersPage() {
   const [query, setQuery] = useState("");
@@ -48,14 +49,24 @@ export function CharactersPage() {
         </select>
       </div>
       <div className="card-grid">
-        {filtered.map((doc) => (
-          <Link key={doc.id} className="card" to={`/characters/${doc.id}`}>
-            <StatusBadge status={doc.status} />
-            <h3>{displayTitle(doc)}</h3>
-            <p>{doc.excerpt}</p>
-            <span className="mono">{doc.id}</span>
-          </Link>
-        ))}
+        {filtered.map((doc) => {
+          const art = characterArt(doc.id);
+          return (
+            <Link key={doc.id} className="card cast-card" to={`/characters/${doc.id}`}>
+              {art ? (
+                <img src={art.src} alt={art.title} />
+              ) : (
+                <div className="cast-fallback" aria-hidden="true">
+                  {displayTitle(doc).slice(0, 1)}
+                </div>
+              )}
+              <StatusBadge status={doc.status} />
+              <h3>{displayTitle(doc)}</h3>
+              <p>{doc.excerpt}</p>
+              <span className="mono">{doc.id}</span>
+            </Link>
+          );
+        })}
       </div>
       {filtered.length === 0 ? <p>No dossiers match that filter.</p> : null}
     </div>

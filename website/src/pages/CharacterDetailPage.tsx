@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
+import { MediaCard } from "../components/MediaCard";
 import { StatusBadge } from "../components/StatusBadge";
 import { FEATURED_CHARACTER_IDS, getDoc } from "../lib/lore";
+import { characterArt } from "../lib/media";
 
 export function CharacterDetailPage() {
   const { id } = useParams();
@@ -21,8 +23,19 @@ export function CharacterDetailPage() {
     .map((other) => getDoc(other))
     .filter((item) => item !== undefined);
 
+  const art = characterArt(doc.id);
+
   return (
     <div className="page">
+      {art ? (
+        <div className="detail-hero">
+          <MediaCard asset={art} featured />
+        </div>
+      ) : (
+        <div className="cast-fallback detail-fallback" aria-hidden="true">
+          {doc.title.slice(0, 1)}
+        </div>
+      )}
       <p className="kicker mono">{doc.path}</p>
       <StatusBadge status={doc.status} />
       <h1>{doc.title}</h1>
