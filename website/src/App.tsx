@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ArchiveDetailPage } from "./pages/ArchiveDetailPage";
 import { ArchivePage } from "./pages/ArchivePage";
@@ -12,11 +13,22 @@ import { SystemsPage } from "./pages/SystemsPage";
 import { TimelinePage } from "./pages/TimelinePage";
 import { TrailersPage } from "./pages/TrailersPage";
 import { WorldsPage } from "./pages/WorldsPage";
+import { OverturePage } from "./pages/OverturePage";
+
+function HashOvertureRedirect() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (window.location.hash === "#/overture") navigate("/overture", { replace: true });
+  }, [navigate]);
+  return null;
+}
 
 export function App() {
   return (
     <BrowserRouter>
+      <HashOvertureRedirect />
       <Routes>
+        <Route path="/overture" element={<OverturePage />} />
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/characters" element={<CharactersPage />} />

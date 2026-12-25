@@ -11,6 +11,7 @@ const routes = [
   "/story/s3-ep01",
   "/trailers",
   "/chapter-0",
+  "/overture",
 ];
 
 const SEASON_THREE_TITLES = [
@@ -319,6 +320,45 @@ test("mobile hero controls stay centered and navbar stays clean", async ({ page 
   );
   expect(chapterOverflow).toBe(false);
   await expect(page.getByRole("button", { name: /Rain Acoustic Mode:/ })).toBeVisible();
+});
+
+test("interactive overture launches, advances, and can skip or replay", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Launch Interactive Overture" }).click();
+  await expect(page).toHaveURL(/\/overture/);
+  await expect(page.locator(".overture")).toHaveAttribute("data-act", "bell");
+  await expect(page.getByRole("button", { name: "STRIKE THE SILENT BELL" })).toBeVisible();
+  const canvas = page.locator("canvas.overture-canvas");
+  await expect(canvas).toBeVisible();
+  const painted = await canvas.evaluate((node: HTMLCanvasElement) => node.width > 0 && node.height > 0);
+  expect(painted).toBe(true);
+
+  await page.getByRole("button", { name: "STRIKE THE SILENT BELL" }).click();
+  await expect(page.locator(".overture")).toHaveAttribute("data-act", "engine");
+  await page.getByRole("button", { name: "Skip to Portal" }).click();
+  await expect(page).toHaveURL("/");
+
+  await page.goto("/trailers");
+  await page.getByRole("link", { name: "Launch Interactive Overture" }).click();
+  await page.getByRole("button", { name: "STRIKE THE SILENT BELL" }).click();
+  await expect(page.locator(".overture")).toHaveAttribute("data-act", /engine|end/);
+  await page.getByRole("button", { name: "Mute" }).click();
+  await expect(page.getByRole("button", { name: "Sound" })).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/overture");
+  await page.getByRole("button", { name: "STRIKE THE SILENT BELL" }).click();
+  await expect(page.getByRole("button", { name: "Replay Overture" })).toBeVisible();
+  await page.getByRole("button", { name: "Replay Overture" }).click();
+  await expect(page.locator(".overture")).toHaveAttribute("data-act", "bell");
+
+  expect(errors).toEqual([]);
 });
 
 test("Echo/Axiom V3 stepper and reduced-motion fallback work", async ({ page }) => {

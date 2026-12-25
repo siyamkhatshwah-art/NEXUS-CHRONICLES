@@ -108,6 +108,9 @@ export function HeroReel() {
           <Link className="button ghost" to="/chapter-0">
             Read Chapter 0
           </Link>
+          <Link className="button ghost overture-launch" to="/overture">
+            Launch Interactive Overture
+          </Link>
         </div>
       </div>
       <div className="hero-controls">
