@@ -1,22 +1,52 @@
 ---
 id: system-echo-axiom-v3-001
 type: system
-status: tier-0-canon
+title: Echo and Axiom System V3
+status: roadmap-aligned-pending
+canon_status: under-review
 supersedes:
   - system-echo-axiom-v1-001
+  - system-echo-axiom-v2-001
 compatible_with:
   - system-echo-axiom-v2-001
+version: 3.0.0
+related_documents:
+  - system-echo-axiom-v1-001
+  - system-echo-axiom-v2-001
+  - bible-engine-of-echoes-001
+dependencies:
+  - bible-great-rewrite-cycle-001
+  - bible-engine-of-echoes-001
+  - bible-seven-chroniclers-001
+last_reviewed: 2026-12-25
 ---
 
 # Echo and Axiom System V3
 
 ## Canon Status
 
-Tier-0 Canon. Governing power framework.
+`under-review` / roadmap-aligned. This is the current governing writeup pending creator lock. It is not silently promoted to settled Tier 0 merely because it codifies restrictions already stated in the Bible.
 
-V3 codifies activation, progression, and absolute restrictions. It remains compatible with [[system-echo-axiom-v2-001]]: Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms.
+The absolute restrictions below remain binding because they are already constitutional in [[bible-seven-chroniclers-001]], [[bible-engine-of-echoes-001]], and [[bible-great-rewrite-cycle-001]]. V3's packaging of those restrictions stays honest about review status.
 
-V1 (`systems/ECHO_AND_AXIOM_SYSTEM.md`) is superseded. See [[legacy-systems-echo-and-axiom-system-001]].
+V3 remains compatible with [[system-echo-axiom-v2-001]]: Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms.
+
+V1 is `superseded`. V2 is the superseded baseline prior to V3 and is preserved for reference.
+
+## Ten-point ability specification
+
+Every named ability must be writable against these ten fields:
+
+1. **Activation conditions** — Claim, Anchor, Witness, Boundary, and Debt must all be present.
+2. **Scope** — The claim's target, range, and duration.
+3. **Limitations** — What the ability cannot do, including Tier 0 restrictions.
+4. **Failure conditions** — Missing activation, broken anchor, absent witness, or exceeded boundary.
+5. **Resource requirements** — No mana pool. The resource is the anchored claim and the willingness to carry debt.
+6. **Consequences** — Immediate misfire, Echo Scar, or accepted effect.
+7. **Narrative Debt** — The unpaid remainder reality collects after acceptance.
+8. **Countermeasures** — Witness, boundary challenge, rival interpretation, or refusal of consent.
+9. **Progression** — Perception, Bounded Expression, Relational Expression, Domain, Stewardship.
+10. **Interaction with other abilities** — Precision outranks scale. One claim does not erase another claim's debt.
 
 ## Design Mandate
 

@@ -24,11 +24,11 @@ The work spans:
 
 ## Locked canon hierarchy
 
-**Tier-0 Bible → Systems → Worlds/Factions → Characters → Chronology/Events → Story → Presentation**
+**Tier 0 Constitutional → Tier 1 Systems → Tier 2 Worlds/Factions → Tier 3 Characters → Tier 4 Chronology/Events → Tier 5 Narrative → Tier 6 Presentation**
 
 Lower layers may apply higher layers. They may not redefine them.
 
-Existing foundational documents labelled **Tier A Canon** are treated as Tier-0 equivalent. See [[canon-governance-001]].
+The old **Tier A** label and the **Tier-0** label are unified in [[canon-hierarchy-001]]. See also [[canon-policy-001]].
 
 ## Directory map
 
@@ -43,7 +43,7 @@ Existing foundational documents labelled **Tier A Canon** are treated as Tier-0 
 | `events/` | Event registry with unique IDs |
 | `story/` | Season 1 canon outlines; Season 2–3 roadmap-aligned indexes pending ZIP merge |
 | `timelines/` | Working season architecture and master timeline |
-| `governance/` | Canon rules and changelog |
+| `governance/` | Canon policy, hierarchy, continuity, retcon, status, contributor rules, and changelog |
 | `archive/` | Superseded drafts with provenance |
 | `experimental/` | Non-canonical sandbox |
 | `website/` | Lore portal that indexes Markdown at build time |
@@ -63,7 +63,7 @@ Existing foundational documents labelled **Tier A Canon** are treated as Tier-0 
 
 ## Power framework
 
-Governing document: [[system-echo-axiom-v3-001]].
+Governing writeup: [[system-echo-axiom-v3-001]] (`under-review` / roadmap-aligned pending creator lock).
 
 Activation requires **Claim, Anchor, Witness, Boundary, and Debt**.
 

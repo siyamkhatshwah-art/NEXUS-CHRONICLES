@@ -1,18 +1,36 @@
 ---
 id: system-echo-axiom-v2-001
 type: system
-status: tier-a-canon
+title: Echo and Axiom System V2
+status: superseded
+canon_status: superseded
+superseded_by: system-echo-axiom-v3-001
+version: 2.0.0
+related_documents:
+  - system-echo-axiom-v1-001
+  - system-echo-axiom-v3-001
+dependencies:
+  - bible-engine-of-echoes-001
+last_reviewed: 2026-12-25
 ---
 
 # Echo and Axiom System V2
 
 ## Canon Status
-Tier A Canon.
+
+`superseded` baseline prior to V3. Preserved for reference. V2 is not the governing writeup.
+
+Governing framework: [[system-echo-axiom-v3-001]].
+Superseded predecessor: [[system-echo-axiom-v1-001]].
+
+V2 remains compatible supporting reference for Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms. Where V2 and V3 differ in authority, V3 governs after creator lock; until then V3 itself remains `under-review`.
 
 ## Design Mandate
+
 Nexus Chronicles does not use mana as its primary power framework.
 
 Power is governed through:
+
 - Echoes
 - Axioms
 - Narrative Debt
@@ -21,24 +39,28 @@ Power is governed through:
 Users do not spend energy pools. They make claims about reality and reality demands meaningful consequences.
 
 ## Core Structure
+
 ### Echo
+
 A surviving fragment of a lost reality, law, event or identity.
 
 ### Axiom
+
 A universal principle expressed through an Echo.
 
 ### Expression
+
 The unique technique created by an individual interpretation of an Axiom.
 
 ### Narrative Debt
+
 The consequence reality demands after accepting a contradiction.
 
 ### Echo Scar
+
 A lasting impact left on people, places, history, identity or probability.
 
----
-
-# Twelve Prime Axioms
+## Twelve Prime Axioms
 
 1. Origin
 2. Ending
@@ -55,38 +77,20 @@ A lasting impact left on people, places, history, identity or probability.
 
 Each Prime Axiom defines a universal law rather than an element or damage type.
 
----
+## Narrative Debt
 
-# Narrative Debt
 Every use of a powerful Axiom creates a consequence.
 
-Debt may affect:
-- Memory
-- Identity
-- Relationships
-- History
-- Probability
-- Future events
+Debt may affect memory, identity, relationships, history, probability, or future events. Debt cannot simply be removed.
 
-Debt cannot simply be removed.
+## Echo Scars
 
----
-
-# Echo Scars
-Examples include:
-- Memory Scars
-- Time Scars
-- Identity Scars
-- Probability Scars
-- Relation Scars
-- Narrative Scars
-- Null Scars
+Examples include Memory Scars, Time Scars, Identity Scars, Probability Scars, Relation Scars, Narrative Scars, and Null Scars.
 
 Major battles permanently change reality through Echo Scars.
 
----
+## Combat Rules
 
-# Combat Rules
 1. Stronger attacks do not automatically win.
 2. Precision outranks scale.
 3. Interpretation matters.
@@ -94,10 +98,10 @@ Major battles permanently change reality through Echo Scars.
 5. Counterplay must exist.
 6. Character choices remain more important than raw power.
 
----
+## Forbidden Axioms
 
-# Forbidden Axioms
 The Archive Ascendant seals knowledge related to:
+
 - Absolute Certainty
 - True Erasure
 - Uncaused Creation
@@ -106,22 +110,16 @@ The Archive Ascendant seals knowledge related to:
 
 These concepts threaten reality itself.
 
----
+## Chronicler-Class Restrictions
 
-# Chronicler-Class Restrictions
 The Seven Pillars remain limited by constitutional law.
 
 The entity known as The Chronicler is not the rightful holder of the Narrative Throne.
 
 The Narrative Throne remains vacant awaiting the Last Reader.
 
----
+## Continuity Rules
 
-# Continuity Rules
-This document must remain compatible with:
-- ARCHIVE_ASCENDANT.md
-- ANCIENT_NEXUS_EMPIRE.md
+This document must remain compatible with Archive Ascendant and Ancient Nexus Empire canon.
 
 The Engine of Echoes is a stabilization and research system rather than a mana generator.
-
-Reality, consequences, identity, memory and narrative remain the foundation of power throughout the franchise.

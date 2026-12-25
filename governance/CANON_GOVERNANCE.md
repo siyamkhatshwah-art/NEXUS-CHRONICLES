@@ -1,10 +1,21 @@
 ---
 id: canon-governance-001
 type: governance
-status: tier-0-canon
+title: Canon Governance
+status: governance
+canon_status: canon
+version: 1.1.0
+related_documents:
+  - canon-policy-001
+  - canon-hierarchy-001
+dependencies:
+  - canon-policy-001
+last_reviewed: 2026-12-25
 ---
 
 # Canon Governance
+
+This file remains the historical governance pointer (`canon-governance-001`) so existing references resolve. The consolidated framework lives in [[canon-policy-001]], [[canon-hierarchy-001]], [[continuity-rules-001]], [[retcon-policy-001]], [[document-status-policy-001]], and [[contributor-guidelines-001]].
 
 ## Purpose
 

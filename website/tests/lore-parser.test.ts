@@ -82,6 +82,20 @@ describe("lore parser", () => {
     ).toBe(false);
   });
 
+  it("excludes the repository reconciliation report from the public lore index", () => {
+    const files = walkMarkdown(repoRoot);
+    expect(
+      files.some((file) => file.endsWith("REPOSITORY_RECONCILIATION_REPORT.md")),
+    ).toBe(false);
+    const index = buildIndex(repoRoot);
+    expect(
+      index.documents.some((doc) => doc.path === "governance/REPOSITORY_RECONCILIATION_REPORT.md"),
+    ).toBe(false);
+    expect(
+      index.documents.some((doc) => doc.id === "canon-reconciliation-report-001"),
+    ).toBe(false);
+  });
+
   it("indexes the Season 1–2 arc designs and the saga continuity bridge", () => {
     const index = buildIndex(repoRoot);
     expect(index.documents.some((doc) => doc.id === "story-s1-arc-design-001")).toBe(

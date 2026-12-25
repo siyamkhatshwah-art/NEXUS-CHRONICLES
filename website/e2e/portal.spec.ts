@@ -185,17 +185,20 @@ test("archive search, faction explorer, and redaction toggle work", async ({ pag
   await page.getByLabel("Search lore archive").fill("Repository Integration Audit");
   await expect(page.getByText("audit-repository-integration-001")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: /Repository Integration Audit/i })).toHaveCount(0);
+  await page.getByLabel("Search lore archive").fill("Repository Reconciliation Report");
+  await expect(page.getByText("canon-reconciliation-report-001")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Repository Reconciliation Report/i })).toHaveCount(0);
 
   await page.goto("/worlds");
   await page.getByRole("button", { name: "Witness Collective" }).click();
-  await expect(page.getByText(/No single account should monopolize truth/i)).toBeVisible();
+  await expect(page.getByText(/No single account should monopolize truth/i).first()).toBeVisible();
 
   await page.goto("/archive/event-silent-bell-001");
-  await expect(page.getByText(/recurrent-anchor detection/i)).toBeVisible();
+  await expect(page.getByText(/recurrent-anchor detection/i).first()).toBeVisible();
   await page.getByRole("button", { name: "Archive View" }).click();
   await expect(page.getByText("[REDACTED BY ARCHIVE CONTINUITY ORDER]")).toBeVisible();
   await page.getByRole("button", { name: "Inspect redaction" }).click();
-  await expect(page.getByText(/recurrent-anchor detection/i)).toBeVisible();
+  await expect(page.getByText(/recurrent-anchor detection/i).first()).toBeVisible();
   await page.getByRole("button", { name: "Reseal redaction" }).click();
   await expect(page.getByText("[REDACTED BY ARCHIVE CONTINUITY ORDER]")).toBeVisible();
 });

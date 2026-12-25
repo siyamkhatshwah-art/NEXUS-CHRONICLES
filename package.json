@@ -1,0 +1,8 @@
+{
+  "name": "nexus-chronicles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate:canon": "npm --prefix website run index-lore && node scripts/validate-canon.mjs"
+  }
+}

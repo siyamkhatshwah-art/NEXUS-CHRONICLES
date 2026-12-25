@@ -1,6 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
 
+export const PUBLIC_INDEX_EXCLUSIONS = [
+  "REPOSITORY_INTEGRATION_AUDIT.md",
+  "governance/REPOSITORY_RECONCILIATION_REPORT.md",
+] as const;
+
+export function isExcludedFromPublicIndex(relPath: string): boolean {
+  const normalized = relPath.split(path.sep).join("/");
+  if ((PUBLIC_INDEX_EXCLUSIONS as readonly string[]).includes(normalized)) {
+    return true;
+  }
+  const base = normalized.split("/").pop() ?? normalized;
+  if (/RECONCILIATION_REPORT/i.test(base) || /INTEGRATION_AUDIT/i.test(base)) {
+    return true;
+  }
+  if (/STRATEGY/i.test(base) && !normalized.startsWith("story/")) {
+    return true;
+  }
+  return false;
+}
+
 export const CANON_FOLDERS = [
   "bible",
   "systems",
@@ -162,7 +182,8 @@ export function walkMarkdown(repoRoot: string): string[] {
         }
         visit(abs);
       } else if (entry.isFile() && entry.name.endsWith(".md")) {
-        files.push(abs);
+        const rel = path.relative(repoRoot, abs).split(path.sep).join("/");
+        if (!isExcludedFromPublicIndex(rel)) files.push(abs);
       }
     }
   };

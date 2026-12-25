@@ -1,10 +1,43 @@
 ---
 id: canon-changelog-001
 type: changelog
+title: Canon Changelog
 status: governance
+canon_status: canon
+version: 1.1.0
+related_documents:
+  - canon-policy-001
+  - canon-hierarchy-001
+  - canon-governance-001
+dependencies:
+  - canon-policy-001
+last_reviewed: 2026-12-25
 ---
 
 # Canon Changelog
+
+## Metadata
+
+- Unique Document ID: `canon-changelog-001`
+- Title: Canon Changelog
+- Canon Status: `canon`
+- Version: 1.1.0
+- Related Documents: [[canon-policy-001]], [[canon-hierarchy-001]], [[canon-governance-001]]
+- Dependencies: [[canon-policy-001]]
+- Last Reviewed Date: 2026-12-25
+- Change History: 2026-12-25 — added the consolidation pass below.
+
+## 2026-12-25 — Governance and franchise consolidation
+
+- Added the seven-file governance framework: [[canon-policy-001]], [[canon-hierarchy-001]], this changelog, [[continuity-rules-001]], [[retcon-policy-001]], [[document-status-policy-001]], and [[contributor-guidelines-001]].
+- Unified the old **Tier A** label and the **Tier-0** label into the 7-tier hierarchy in [[canon-hierarchy-001]].
+- Expanded [[bible-franchise-bible-001]] into the 13-section franchise index and added [[bible-cosmology-dependency-index-001]].
+- Documented both Season 3 names: working roadmap title **The Unwritten Testimony** (`under-review`) and archived historical title **Echo Wars**.
+- Reconciled the four early faction stubs with the four core modular factions in [[faction-index-001]]. Early stubs are `archived` historical concepts pending creator re-integration.
+- Expanded every registered event to the 12-field schema with relative ordering only.
+- Marked Echo/Axiom V1 `superseded` and V2 as superseded baseline preserved for reference. V3 now carries the 10-point ability specification and honest `under-review` status while Tier 0 restrictions already stated in the Bible remain binding.
+- Added `scripts/validate-canon.mjs` and excluded `governance/REPOSITORY_RECONCILIATION_REPORT.md` from the public website lore index.
+- Recorded the branch-to-main inventory in `governance/REPOSITORY_RECONCILIATION_REPORT.md` (repository only).
 
 ## 2026-12-25 — Season 3 roadmap titles restored
 
@@ -68,4 +101,4 @@ Actor: continuity integration pass against `REPOSITORY_INTEGRATION_AUDIT.md` and
 
 ### Mapping
 
-`Tier A Canon` on foundational cosmology documents is treated as Tier-0 equivalent. See [[canon-governance-001]].
+`Tier A Canon` on foundational cosmology documents is treated as Tier-0 equivalent. See [[canon-hierarchy-001]].
