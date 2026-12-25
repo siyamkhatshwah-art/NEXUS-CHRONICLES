@@ -34,31 +34,28 @@ export function seasonTwoEpisodes(): SagaEpisode[] {
   return parseEpisodes(getDoc("story-s2-arc-design-001")?.body ?? "");
 }
 
+export const SEASON_THREE_TITLES = [
+  "The Facts of You",
+  "The Voices Under Glass",
+  "No Single Witness",
+  "The Road Without an Owner",
+  "Veyra Nul",
+  "The Silent Bell",
+  "Terms of Restitution",
+  "The Ship That Remembered",
+  "A Crown Without a Name",
+  "The Expired Mandate",
+  "The Survivable Account",
+  "The Right to Remain",
+] as const;
+
 export function seasonThreeEpisodes(): SagaEpisode[] {
-  return Array.from({ length: 12 }, (_, index) => {
-    const number = index + 1;
-    if (number === 1) {
-      return {
-        number,
-        title: "The Facts of You",
-        synopsis:
-          "When only the facts survive—without warmth, consent, or official recognition—what makes a life or a bond still real?",
-      };
-    }
-    if (number === 12) {
-      return {
-        number,
-        title: "The Right to Remain",
-        synopsis:
-          "Season 3 finale. Intermediate episode titles remain untitled until creator packages are merged.",
-      };
-    }
-    return {
-      number,
-      title: "Title pending ZIP merge",
-      synopsis:
-        "Roadmap-Aligned / Pending ZIP Merge. No intermediate Season 3 title has been invented.",
-      pending: true,
-    };
-  });
+  return SEASON_THREE_TITLES.map((title, index) => ({
+    number: index + 1,
+    title,
+    synopsis:
+      index === 0
+        ? "When only the facts survive—without warmth, consent, or official recognition—what makes a life or a bond still real?"
+        : "",
+  }));
 }

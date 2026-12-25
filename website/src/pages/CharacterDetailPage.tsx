@@ -3,7 +3,7 @@ import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
 import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
-import { FEATURED_CHARACTER_IDS, getDoc } from "../lib/lore";
+import { FEATURED_CHARACTER_IDS, getDoc, publicName } from "../lib/lore";
 import { castProfile } from "../lib/cast";
 import { characterArt } from "../lib/media";
 
@@ -39,15 +39,22 @@ export function CharacterDetailPage() {
           {doc.title.slice(0, 1)}
         </div>
       )}
-      <p className="kicker mono">{doc.path}</p>
-      <StatusBadge status={doc.status} />
       {profile ? <p className="cast-role mono">{profile.role}</p> : null}
-      <h1>{doc.title}</h1>
+      <h1>{publicName(doc)}</h1>
       {profile ? (
-        <p>
-          Ability: {profile.ability}. Persistent debt: {profile.debt}.
-        </p>
+        <>
+          <p className="spotlight-epithet">{profile.epithet}</p>
+          <p>
+            Axiom: {profile.ability}. Persistent debt: {profile.debt}.
+          </p>
+        </>
       ) : null}
+      <details className="meta-drawer">
+        <summary>Continuity record</summary>
+        <StatusBadge status={doc.status} />
+        <p className="mono">{doc.path}</p>
+        <p className="mono">{doc.id}</p>
+      </details>
       <MarkdownBody source={doc.body} skipTitle />
       {matrix ? (
         <p>
@@ -59,7 +66,7 @@ export function CharacterDetailPage() {
         <div className="chip-row">
           {related.map((item) => (
             <Link key={item.id} className="chip" to={`/characters/${item.id}`}>
-              {item.title}
+              {publicName(item)}
             </Link>
           ))}
         </div>

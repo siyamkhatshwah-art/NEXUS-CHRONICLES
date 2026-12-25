@@ -9,6 +9,22 @@ const routes = [
   "/archive",
   "/story",
   "/story/s3-ep01",
+  "/trailers",
+];
+
+const SEASON_THREE_TITLES = [
+  "The Facts of You",
+  "The Voices Under Glass",
+  "No Single Witness",
+  "The Road Without an Owner",
+  "Veyra Nul",
+  "The Silent Bell",
+  "Terms of Restitution",
+  "The Ship That Remembered",
+  "A Crown Without a Name",
+  "The Expired Mandate",
+  "The Survivable Account",
+  "The Right to Remain",
 ];
 
 async function assertImagesLoaded(page: import("@playwright/test").Page) {
@@ -41,17 +57,47 @@ test("major routes render without console errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("homepage shows the core question and live stats", async ({ page }) => {
+test("homepage is a franchise portal without wiki chrome", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".hero-lockup")).toHaveText("NEXUS CHRONICLES");
   await expect(
     page.getByRole("heading", {
       name: /who has the right to decide which version survives/i,
     }),
   ).toBeVisible();
-  await expect(page.getByText("Indexed documents")).toBeVisible();
-  await page.getByLabel("Live lore statistics").scrollIntoViewIfNeeded();
-  const indexed = page.locator("[data-count]").first();
-  await expect(indexed).toHaveText((await indexed.getAttribute("data-count")) ?? "");
+  await expect(page.getByText("Lore is indexed from repository Markdown")).toHaveCount(0);
+  await expect(page.getByText("Continuity Archive")).toHaveCount(0);
+  await expect(page.getByText("Indexed documents")).toHaveCount(0);
+  await expect(page.getByLabel("Production status")).toContainText("3 SEASONS");
+  await expect(page.getByRole("heading", { name: "Signature Clashes" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hairline and First Severance" })).toBeVisible();
+
+  const premiere = page.locator(".premiere-bleed");
+  const cast = page.locator(".cast-band");
+  const gap = await premiere.evaluate((node, castNode) => {
+    const premiereBox = node.getBoundingClientRect();
+    const castBox = (castNode as HTMLElement).getBoundingClientRect();
+    return castBox.top - premiereBox.bottom;
+  }, await cast.elementHandle());
+  expect(gap).toBeLessThan(48);
+
+  const favicon = await page.locator('link[rel="icon"]').getAttribute("href");
+  expect(favicon).toBe("/favicon.svg");
+  const faviconResponse = await page.request.get("/favicon.svg");
+  expect(faviconResponse.ok()).toBe(true);
+  expect(await faviconResponse.text()).toContain("<svg");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    "NEXUS CHRONICLES — Official Franchise Portal",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "/media/hero-poster.jpg",
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
 });
 
 test("hero video, images, and lightbox work", async ({ page }) => {
@@ -90,6 +136,13 @@ test("hero video, images, and lightbox work", async ({ page }) => {
   await expect(premiere).toHaveJSProperty("muted", true);
   await expect(page.locator(".scroll-progress-bar")).toHaveCount(1);
 
+  await expect(page.getByText("PRE-ZIP INTEGRATION")).toHaveCount(0);
+  await expect(page.getByText("Prime Dossier")).toHaveCount(0);
+  await expect(page.getByText("char-kuroh-prime-001")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Saelith", exact: true }).click();
+  await expect(page.locator(".spotlight-copy").getByRole("heading", { name: "Saelith" })).toBeVisible();
+
   const images = page.locator("img");
   const count = await images.count();
   expect(count).toBeGreaterThan(4);
@@ -98,7 +151,6 @@ test("hero video, images, and lightbox work", async ({ page }) => {
   await page.getByRole("button", { name: /Kuroh — The Fractured One/i }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByText("char-kuroh-prime-001")).toBeVisible();
   await expect(dialog.getByRole("heading", { name: /Kuroh/i })).toBeVisible();
   await page.getByRole("button", { name: "Next artwork" }).click();
   await expect(dialog.getByRole("heading", { name: /Saelith/i })).toBeVisible();
@@ -114,15 +166,18 @@ test("hero video, images, and lightbox work", async ({ page }) => {
 
 test("character search and status filter work", async ({ page }) => {
   await page.goto("/characters");
+  await page.getByRole("button", { name: "Riven", exact: true }).click();
+  await expect(page.locator(".spotlight-copy").getByRole("heading", { name: "Riven" })).toBeVisible();
   await page.getByLabel("Search characters").fill("Riven");
-  await expect(page.getByRole("heading", { name: /Riven/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Riven/i }).first()).toBeVisible();
   await page.getByLabel("Search characters").fill("");
   await page.getByLabel("Filter by canon status").selectOption("roadmap-aligned-pending");
-  await expect(page.getByRole("heading", { name: /Riven/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Riven/i }).first()).toBeVisible();
 });
 
 test("archive search, faction explorer, and redaction toggle work", async ({ page }) => {
   await page.goto("/archive");
+  await expect(page.getByText(/indexed documents/i)).toBeVisible();
   await page.getByLabel("Search lore archive").fill("Silent Bell");
   await expect(page.getByText(/Silent Bell/i).first()).toBeVisible();
   await page.getByLabel("Search lore archive").fill("Repository Integration Audit");
@@ -140,11 +195,13 @@ test("archive search, faction explorer, and redaction toggle work", async ({ pag
   await expect(page.getByText(/CLASSIFIED CONTINUITY/i)).toBeVisible();
 });
 
-test("story explorer shows Season 3 bookends", async ({ page }) => {
+test("story explorer shows all twelve Season 3 titles", async ({ page }) => {
   await page.goto("/story");
   await expect(page.getByText("The Unwritten Testimony").first()).toBeVisible();
-  await expect(page.getByText("The Facts of You").first()).toBeVisible();
-  await expect(page.getByText("The Right to Remain").first()).toBeVisible();
+  for (const title of SEASON_THREE_TITLES) {
+    await expect(page.getByRole("heading", { name: title, exact: true }).first()).toBeVisible();
+  }
+  await expect(page.getByText("Title pending ZIP merge")).toHaveCount(0);
   await page.getByRole("button", { name: "Season 1" }).click();
   await expect(page.getByRole("heading", { name: "The Fracture", exact: true })).toBeVisible();
   await expect(page.getByText("The Sound Before Impact").first()).toBeVisible();
@@ -159,15 +216,11 @@ test("story explorer shows Season 3 bookends", async ({ page }) => {
   await expect(page.getByText("The Facts of You").first()).toBeVisible();
 });
 
-test("story explorer surfaces Episode 1 with the Pre-ZIP Integration badge", async ({
-  page,
-}) => {
+test("story explorer surfaces Episode 1", async ({ page }) => {
   await page.goto("/story");
-  await expect(page.getByText("Pre-ZIP Integration").first()).toBeVisible();
-  await page.getByRole("link", { name: "Open the Episode 1 package" }).click();
+  await page.getByRole("link", { name: "Read Episode 1" }).click();
   await expect(page).toHaveURL(/\/story\/s3-ep01/);
   await expect(page.getByRole("heading", { name: "The Facts of You", exact: true })).toBeVisible();
-  await expect(page.getByText("Pre-ZIP Integration").first()).toBeVisible();
   await page.getByRole("tab", { name: "Screenplay" }).click();
   await expect(page.getByText(/EPISODE 01: "THE FACTS OF YOU"/i)).toBeVisible();
   await page.getByRole("tab", { name: "Audit log" }).click();
@@ -198,10 +251,8 @@ test("Echo/Axiom V3 stepper and reduced-motion fallback work", async ({ page }) 
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".hero-copy h1")).toBeVisible();
-  await page.getByLabel("Live lore statistics").scrollIntoViewIfNeeded();
-  const reducedCount = page.locator("[data-count]").first();
-  await expect(reducedCount).toHaveText((await reducedCount.getAttribute("data-count")) ?? "");
+  await expect(page.locator(".hero-lockup")).toBeVisible();
+  await expect(page.getByLabel("Production status")).toBeVisible();
 
   expect(errors).toEqual([]);
 });

@@ -47,6 +47,23 @@ describe("lore parser", () => {
     expect(season3?.body).toContain("The Facts of You");
     expect(season3?.body).toContain("The Right to Remain");
     expect(season3?.body).toContain("Roadmap-Aligned / Pending ZIP Merge");
+    for (const title of [
+      "The Facts of You",
+      "The Voices Under Glass",
+      "No Single Witness",
+      "The Road Without an Owner",
+      "Veyra Nul",
+      "The Silent Bell",
+      "Terms of Restitution",
+      "The Ship That Remembered",
+      "A Crown Without a Name",
+      "The Expired Mandate",
+      "The Survivable Account",
+      "The Right to Remain",
+    ]) {
+      expect(season3?.body).toContain(title);
+    }
+    expect(season3?.body).not.toContain("Title pending ZIP merge");
   });
 
   it("excludes the repository integration audit from the public lore index", () => {

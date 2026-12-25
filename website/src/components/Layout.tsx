@@ -12,6 +12,7 @@ const links = [
   ["/systems", "Echo / Axiom"],
   ["/archive", "Archive"],
   ["/story", "Story"],
+  ["/trailers", "Trailers"],
 ] as const;
 
 export function Layout() {
@@ -27,7 +28,7 @@ export function Layout() {
             <span className="brand-mark">NC</span>
             <span>
               <strong>Nexus Chronicles</strong>
-              <em>Continuity Archive</em>
+              <em>Official Franchise Portal</em>
             </span>
           </NavLink>
           <button
@@ -58,12 +59,9 @@ export function Layout() {
           </div>
         </main>
         <footer className="footer">
-          <p>
-            Presentation layer. Lore is indexed from repository Markdown at build
-            time.
-          </p>
-          <p className="mono">
-            Tier-0 Bible → Systems → Worlds/Factions → Characters → Chronology/Events → Story → Presentation
+          <p>NEXUS CHRONICLES. The Narrative Throne remains vacant.</p>
+          <p className="footer-colophon">
+            Continuity records and production notes live in the Archive.
           </p>
         </footer>
       </div>

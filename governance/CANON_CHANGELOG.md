@@ -6,6 +6,12 @@ status: governance
 
 # Canon Changelog
 
+## 2026-12-25 — Season 3 roadmap titles restored
+
+- Restored all twelve Season 3 episode titles from the master roadmap in `story/season-3/README.md` and `story/season-3/EPISODE_INDEX.md`.
+- Titles only. No synopses were invented for episodes without a committed script package.
+- Episode 1 remains the only completed script package, tagged Pre-ZIP Integration.
+
 ## 2026-12-25 — Season 3 Episode 1 package filed
 
 - Added `story/season-3/ep01-the-facts-of-you/` with the treatment, scene outline, Draft 2 screenplay, and critical audit.

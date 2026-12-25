@@ -52,6 +52,9 @@ export function ArchivePage() {
       <header className="page-head">
         <p className="kicker mono">Searchable lore archive</p>
         <h1>Full-text continuity search</h1>
+        <p className="mono">
+          {lore.stats.documents} indexed documents · {lore.stats.characters} character files · {lore.stats.events} registered events · {lore.stats.redactions} controlled redactions
+        </p>
       </header>
       <div className="toolbar">
         <input

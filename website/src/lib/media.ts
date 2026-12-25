@@ -17,7 +17,7 @@ export const MEDIA = {
     src: "/media/char-kuroh.webp",
     title: "Kuroh — The Fractured One",
     caption:
-      "Key visual. Kuroh holds a living seam of light above a rain-dark city. Presentation art for the prime dossier.",
+      "Kuroh holds a living seam of light above a rain-dark city, listening for the fracture no ledger will admit.",
     canonId: "char-kuroh-prime-001",
   },
   saelith: {
@@ -25,7 +25,7 @@ export const MEDIA = {
     src: "/media/char-saelith.webp",
     title: "Saelith — The Silent Flame",
     caption:
-      "Key visual. Saelith stands inside concentric causal rings. Presentation art for the prime dossier.",
+      "Saelith stands inside concentric causal rings, hearing the rhythm of a consequence that has not yet resolved.",
     canonId: "char-saelith-prime-001",
   },
   orion: {
@@ -33,7 +33,7 @@ export const MEDIA = {
     src: "/media/char-orion.webp",
     title: "Orion — Horizon Navigator",
     caption:
-      "Key visual. Orion charts a forbidden route beyond the mapped horizon. Presentation art for the prime dossier.",
+      "Orion charts a forbidden route past the mapped horizon, where every open road takes a safeguard with it.",
     canonId: "char-orion-prime-001",
   },
   nyx: {
@@ -41,7 +41,7 @@ export const MEDIA = {
     src: "/media/char-nyx.webp",
     title: "Nyx — Embodied Reality Witness",
     caption:
-      "Key visual. Nyx stands as a finite witness inside an omitted district. Presentation art for the prime dossier.",
+      "Nyx stands as a finite witness in an omitted district, where a wound to her body can crack the street itself.",
     canonId: "char-nyx-prime-001",
   },
   veyra: {
@@ -49,7 +49,7 @@ export const MEDIA = {
     src: "/media/char-veyra-nul.webp",
     title: "Veyra Nul — Margin Catalyst",
     caption:
-      "Key visual. Veyra Nul occupies the scraped margin of an official record. Presentation art for the prime dossier.",
+      "Veyra Nul waits in the scraped margin of an official record, still shaping the story that tried to erase her.",
     canonId: "char-veyra-nul-prime-001",
   },
   chronicler: {
@@ -57,7 +57,7 @@ export const MEDIA = {
     src: "/media/char-chronicler.webp",
     title: "The Modern Chronicler — Institutional Antagonist",
     caption:
-      "Key visual. The Chronicler edits continuity from an unlawful emergency protocol. Presentation art for the prime dossier.",
+      "The Modern Chronicler edits continuity from an expired emergency protocol, choosing which truths remain dominant.",
     canonId: "char-chronicler-prime-001",
   },
   riven: {
@@ -65,7 +65,7 @@ export const MEDIA = {
     src: "/media/char-riven.webp",
     title: "Riven — Abdicated Monarch",
     caption:
-      "Key visual. Riven holds a constructed crown above Vael. Presentation art for the prime dossier.",
+      "Riven holds a constructed crown above Vael, where a stabilizing lie still collects its debt from the excluded.",
     canonId: "char-riven-prime-001",
   },
   archiveCitadel: {

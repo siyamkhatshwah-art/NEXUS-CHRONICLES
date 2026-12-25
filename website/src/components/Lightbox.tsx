@@ -74,7 +74,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
             <img key={asset.id} src={asset.src} alt={asset.title} />
             <div className="lightbox-meta" key={`${asset.id}-meta`}>
               <p className="kicker mono">
-                {asset.canonId} · {index + 1} / {GALLERY.length}
+                {index + 1} / {GALLERY.length}
               </p>
               <h2>{asset.title}</h2>
               <p>{asset.caption}</p>

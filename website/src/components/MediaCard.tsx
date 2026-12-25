@@ -20,7 +20,6 @@ export function MediaCard({
     >
       <img src={asset.src} alt={asset.title} />
       <span className="media-card-meta">
-        <span className="mono">{asset.canonId}</span>
         <strong>{asset.title}</strong>
       </span>
     </button>

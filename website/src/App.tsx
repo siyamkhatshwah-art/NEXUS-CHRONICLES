@@ -9,6 +9,7 @@ import { EpisodePage } from "./pages/EpisodePage";
 import { StoryPage } from "./pages/StoryPage";
 import { SystemsPage } from "./pages/SystemsPage";
 import { TimelinePage } from "./pages/TimelinePage";
+import { TrailersPage } from "./pages/TrailersPage";
 import { WorldsPage } from "./pages/WorldsPage";
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
           <Route path="/archive/:id" element={<ArchiveDetailPage />} />
           <Route path="/story" element={<StoryPage />} />
           <Route path="/story/s3-ep01" element={<EpisodePage />} />
+          <Route path="/trailers" element={<TrailersPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

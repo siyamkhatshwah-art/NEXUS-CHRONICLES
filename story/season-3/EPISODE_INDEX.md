@@ -8,7 +8,19 @@ status: roadmap-aligned-pending
 
 Status: **Roadmap-Aligned / Pending ZIP Merge**.
 
-Episode 1: **The Facts of You** — Pre-ZIP Integration. Package: [[story-s3-ep01-index-001]].
-Episode 12: **The Right to Remain**
+Official roadmap titles for the twelve-episode cour:
 
-Episodes 2–11 remain untitled until creator packages are merged. See [[story-season-3-index-001]].
+1. The Facts of You — package: [[story-s3-ep01-index-001]]
+2. The Voices Under Glass
+3. No Single Witness
+4. The Road Without an Owner
+5. Veyra Nul
+6. The Silent Bell
+7. Terms of Restitution
+8. The Ship That Remembered
+9. A Crown Without a Name
+10. The Expired Mandate
+11. The Survivable Account
+12. The Right to Remain
+
+Episode 1 has a completed script-development package. Episodes 2–12 carry roadmap titles; full scripts remain pending ZIP merge. See [[story-season-3-index-001]].

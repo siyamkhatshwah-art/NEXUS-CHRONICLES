@@ -77,3 +77,11 @@ export function statusLabel(status: string): string {
 export function displayTitle(doc: LoreDocument): string {
   return doc.title.replace(/`/g, "");
 }
+
+export function publicName(doc: LoreDocument): string {
+  return displayTitle(doc)
+    .replace(/:\s*Prime Dossier$/i, "")
+    .replace(/\s+[—-]\s+Prime Dossier$/i, "")
+    .replace(/\s+Prime Dossier$/i, "")
+    .trim();
+}

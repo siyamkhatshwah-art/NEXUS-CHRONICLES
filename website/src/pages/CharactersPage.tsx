@@ -1,54 +1,37 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { CharacterSpotlight } from "../components/CharacterSpotlight";
 import { Reveal } from "../components/Reveal";
-import { StatusBadge } from "../components/StatusBadge";
 import { useTilt } from "../hooks/useTilt";
-import {
-  FEATURED_CHARACTER_IDS,
-  displayTitle,
-  getDoc,
-} from "../lib/lore";
 import { castProfile } from "../lib/cast";
+import { FEATURED_CHARACTER_IDS, getDoc, publicName } from "../lib/lore";
 import { characterArt } from "../lib/media";
 
-function DossierCard({
-  id,
-  title,
-  excerpt,
-  status,
-  delay,
-}: {
-  id: string;
-  title: string;
-  excerpt: string;
-  status: string;
-  delay: number;
-}) {
+function CastCard({ id, delay }: { id: string; delay: number }) {
   const tilt = useTilt<HTMLAnchorElement>();
+  const doc = getDoc(id);
   const art = characterArt(id);
   const profile = castProfile(id);
+  if (!doc) return null;
+  const name = publicName(doc);
   return (
     <Reveal delay={delay}>
       <Link className="card cast-card tilt-card" to={`/characters/${id}`} {...tilt}>
         {art ? (
-          <img src={art.src} alt={art.title} />
+          <img src={art.src} alt={name} />
         ) : (
           <div className="cast-fallback" aria-hidden="true">
-            {title.slice(0, 1)}
+            {name.slice(0, 1)}
           </div>
         )}
-        <StatusBadge status={status} />
         {profile ? <p className="cast-role mono">{profile.role}</p> : null}
-        <h3>{title}</h3>
+        <h3>{name}</h3>
         {profile ? (
           <>
-            <p>Ability: {profile.ability}</p>
+            <p>Axiom: {profile.ability}</p>
             <p>Debt: {profile.debt}</p>
           </>
-        ) : (
-          <p>{excerpt}</p>
-        )}
-        <span className="mono">{id}</span>
+        ) : null}
       </Link>
     </Reveal>
   );
@@ -73,10 +56,11 @@ export function CharactersPage() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="kicker mono">Character database</p>
-        <h1>Dossiers</h1>
-        <p>Filter the core cast. Relationship links resolve through the repository matrix.</p>
+        <p className="kicker mono">The cast</p>
+        <h1>Leads and antagonists</h1>
+        <p>Seven lives bound by unpaid debts, omitted names, and a vacant throne.</p>
       </header>
+      <CharacterSpotlight />
       <div className="toolbar">
         <input
           value={query}
@@ -96,17 +80,10 @@ export function CharactersPage() {
       </div>
       <div className="card-grid">
         {filtered.map((doc, index) => (
-          <DossierCard
-            key={doc.id}
-            id={doc.id}
-            title={displayTitle(doc)}
-            excerpt={doc.excerpt}
-            status={doc.status}
-            delay={index * 50}
-          />
+          <CastCard key={doc.id} id={doc.id} delay={index * 50} />
         ))}
       </div>
-      {filtered.length === 0 ? <p>No dossiers match that filter.</p> : null}
+      {filtered.length === 0 ? <p>No cast members match that search.</p> : null}
     </div>
   );
 }

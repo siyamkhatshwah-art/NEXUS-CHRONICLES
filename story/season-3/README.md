@@ -13,24 +13,24 @@ Archived earlier title: **Echo Wars** ([[legacy-timelines-season-architecture-00
 
 Episode 1 now has a completed script-development package, tagged **Pre-ZIP Integration**: [[story-s3-ep01-index-001]].
 
-The Season 3 master outline, episode guide, screenwriter bible, and writer-room package are still absent. Intermediate episode titles are not invented.
+The Season 3 master outline, episode guide, screenwriter bible, and writer-room package are still absent. Episode titles below are the official master-roadmap titles. No plot synopses are invented for episodes that do not yet have a committed script package.
 
 ## Twelve-episode index
 
 | Ep | Title | Status |
 |---|---|---|
 | 1 | The Facts of You | Pre-ZIP Integration — [[story-s3-ep01-index-001]] |
-| 2 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 3 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 4 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 5 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 6 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 7 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 8 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 9 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 10 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 11 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
-| 12 | The Right to Remain | Roadmap-Aligned / Pending ZIP Merge |
+| 2 | The Voices Under Glass | Roadmap title / script pending ZIP merge |
+| 3 | No Single Witness | Roadmap title / script pending ZIP merge |
+| 4 | The Road Without an Owner | Roadmap title / script pending ZIP merge |
+| 5 | Veyra Nul | Roadmap title / script pending ZIP merge |
+| 6 | The Silent Bell | Roadmap title / script pending ZIP merge |
+| 7 | Terms of Restitution | Roadmap title / script pending ZIP merge |
+| 8 | The Ship That Remembered | Roadmap title / script pending ZIP merge |
+| 9 | A Crown Without a Name | Roadmap title / script pending ZIP merge |
+| 10 | The Expired Mandate | Roadmap title / script pending ZIP merge |
+| 11 | The Survivable Account | Roadmap title / script pending ZIP merge |
+| 12 | The Right to Remain | Roadmap title / script pending ZIP merge |
 
 ## Guardrails carried forward
 - The Modern Chronicler is not the lawful Seventh Chronicler.

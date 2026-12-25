@@ -71,10 +71,9 @@ export function HeroReel() {
       </video>
       <div className="hero-vignette" />
       <div className="hero-copy hero-enter">
-        <p className="kicker mono">Nexus Chronicles · Continuity Archive</p>
+        <p className="hero-lockup">NEXUS CHRONICLES</p>
         <h1>If reality can be rewritten, who has the right to decide which version survives?</h1>
         <p className="lede">
-          A cinematic franchise portal. Lore is indexed from repository Markdown.
           The Engine of Echoes turns. The Narrative Throne remains vacant.
         </p>
         <div className="hero-actions">
@@ -85,11 +84,11 @@ export function HeroReel() {
           >
             Watch Trailer
           </button>
-          <Link className="button ghost" to="/story/s3-ep01">
-            Watch the premiere dossier
+          <Link className="button ghost hero-secondary" to="/story">
+            Explore the Saga
           </Link>
-          <Link className="button ghost" to="/archive">
-            Enter the archive
+          <Link className="button ghost hero-desktop-cta" to="/story/s3-ep01">
+            Watch the Premiere
           </Link>
         </div>
       </div>

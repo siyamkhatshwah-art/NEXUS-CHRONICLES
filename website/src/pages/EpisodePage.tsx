@@ -2,7 +2,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
 import { SlidingPills } from "../components/SlidingPills";
-import { StatusBadge } from "../components/StatusBadge";
 import { getDoc } from "../lib/lore";
 import { MEDIA } from "../lib/media";
 
@@ -34,11 +33,9 @@ export function EpisodePage() {
         <MediaCard asset={MEDIA.ep01} featured />
       </div>
       <p className="kicker mono">Season 3 · Episode 1</p>
-      <StatusBadge status={index.status} />
       <h1>The Facts of You</h1>
       <p>
-        Pre-ZIP Integration draft. Pending reconciliation with the Season 2/3 ZIP
-        packages.
+        When only the facts survive, what makes a life or a bond still real?
       </p>
       <SlidingPills
         className="tab-row"
@@ -60,8 +57,6 @@ export function EpisodePage() {
         </div>
       </SlidingPills>
       <article className="paper tab-stage" key={selected.id}>
-        <StatusBadge status={selected.status} />
-        <p className="mono">{selected.path}</p>
         <MarkdownBody source={selected.body} skipTitle />
       </article>
       <p>

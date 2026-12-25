@@ -1,7 +1,15 @@
 import { useRef, useState } from "react";
 import { MEDIA } from "../lib/media";
 
-export function PremierePlayer() {
+export function PremierePlayer({
+  src = MEDIA.premiereTeaser,
+  poster = MEDIA.ep01.src,
+  playLabel = "Play premiere trailer",
+}: {
+  src?: string;
+  poster?: string;
+  playLabel?: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -23,8 +31,8 @@ export function PremierePlayer() {
 
   const fullscreen = () => {
     const video = videoRef.current;
-    if (!video) return;
-    if (video.requestFullscreen) void video.requestFullscreen();
+    if (!video?.requestFullscreen) return;
+    void video.requestFullscreen();
   };
 
   return (
@@ -32,8 +40,8 @@ export function PremierePlayer() {
       <video
         ref={videoRef}
         className="premiere-video"
-        src={MEDIA.premiereTeaser}
-        poster={MEDIA.ep01.src}
+        src={src}
+        poster={poster}
         playsInline
         preload="metadata"
         controls={started}
@@ -41,7 +49,7 @@ export function PremierePlayer() {
       />
       {!started ? (
         <button type="button" className="premiere-play" onClick={play}>
-          Play premiere trailer
+          {playLabel}
         </button>
       ) : null}
       <div className="premiere-controls">
