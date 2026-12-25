@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { readWitnessSession, WITNESS_EVENT, type WitnessSession } from "../lib/witness-pass";
 import { LensProvider } from "./LensProvider";
 import { useLens } from "./lens-context";
 import { LightboxProvider } from "./Lightbox";
@@ -16,6 +17,7 @@ const links = [
   ["/story", "Story"],
   ["/chapter-0", "Chapter 0"],
   ["/trailers", "Trailers"],
+  ["/login", "Witness Pass"],
 ] as const;
 
 function LensToggle() {
@@ -47,8 +49,20 @@ function LensToggle() {
 
 export function Layout() {
   const [open, setOpen] = useState(false);
+  const [session, setSession] = useState<WitnessSession | null>(null);
   const location = useLocation();
   const home = location.pathname === "/";
+
+  useEffect(() => {
+    const sync = () => setSession(readWitnessSession());
+    sync();
+    window.addEventListener(WITNESS_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(WITNESS_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   return (
     <LensProvider>
@@ -79,7 +93,7 @@ export function Layout() {
                   end={to === "/"}
                   onClick={() => setOpen(false)}
                 >
-                  {label}
+                  {to === "/login" && session ? session.callsign : label}
                 </NavLink>
               ))}
             </SlidingPills>

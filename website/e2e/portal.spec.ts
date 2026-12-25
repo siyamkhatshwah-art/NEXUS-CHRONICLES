@@ -12,6 +12,8 @@ const routes = [
   "/trailers",
   "/chapter-0",
   "/overture",
+  "/login",
+  "/witness-pass",
 ];
 
 const SEASON_THREE_TITLES = [
@@ -384,6 +386,67 @@ test("Echo/Axiom V3 stepper and reduced-motion fallback work", async ({ page }) 
   await page.goto("/");
   await expect(page.locator(".hero-lockup")).toBeVisible();
   await expect(page.getByLabel("Production status")).toBeVisible();
+
+  expect(errors).toEqual([]);
+});
+
+test("Witness Pass login and register stay local and leave the portal public", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu" });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole("link", { name: "Witness Pass" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+  await expect(page.getByText("Witness Pass", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".witness-rain")).toBeVisible();
+  await expect(page.locator(".witness-art")).toHaveAttribute("src", /char-kuroh\.webp$/);
+  await expect(page.getByLabel("Username")).toBeVisible();
+  await expect(page.getByLabel("Password")).toBeVisible();
+  await expect(page.getByLabel("Full Name")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Register" }).click();
+  await expect(page.getByRole("heading", { name: "Register" })).toBeVisible();
+  await page.getByLabel("Full Name").fill("Mira Vale");
+  await page.getByLabel("Username").fill("mira-vale");
+  await page.getByLabel("Password").fill("rainlight");
+  await page.getByRole("button", { name: "Create" }).click();
+  await expect(page.getByRole("heading", { name: "Mira Vale" })).toBeVisible();
+  await expect(page.getByText("mira-vale")).toBeVisible();
+  await expect(page.getByText(/stored only in this browser/i)).toBeVisible();
+
+  const stored = await page.evaluate(() => localStorage.getItem("nexus-witness-accounts") || "");
+  expect(stored).toContain("mira-vale");
+  expect(stored).not.toContain("rainlight");
+
+  await page.getByRole("link", { name: "Return to portal" }).first().click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".hero-lockup")).toHaveText("NEXUS CHRONICLES");
+  if (await menu.isVisible()) await menu.click();
+  await expect(page.getByRole("link", { name: "mira-vale" })).toBeVisible();
+
+  await page.goto("/characters");
+  await expect(page.getByRole("heading").first()).toBeVisible();
+
+  await page.goto("/witness-pass");
+  await expect(page.getByRole("heading", { name: "Mira Vale" })).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+
+  await page.getByLabel("Username").fill("mira-vale");
+  await page.getByLabel("Password").fill("rainlight");
+  await page.getByRole("button", { name: "Login" }).click();
+  await expect(page.getByRole("heading", { name: "Mira Vale" })).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Mira Vale" })).toBeVisible();
+  await expect(page.locator(".witness-rain")).toBeVisible();
 
   expect(errors).toEqual([]);
 });

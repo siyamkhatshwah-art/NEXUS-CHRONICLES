@@ -14,6 +14,7 @@ import { TimelinePage } from "./pages/TimelinePage";
 import { TrailersPage } from "./pages/TrailersPage";
 import { WorldsPage } from "./pages/WorldsPage";
 import { OverturePage } from "./pages/OverturePage";
+import { WitnessPassPage } from "./pages/WitnessPassPage";
 import { routerBasename } from "./lib/asset";
 
 function HashOvertureRedirect() {
@@ -30,6 +31,8 @@ export function App() {
       <HashOvertureRedirect />
       <Routes>
         <Route path="/overture" element={<OverturePage />} />
+        <Route path="/login" element={<WitnessPassPage />} />
+        <Route path="/witness-pass" element={<WitnessPassPage />} />
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/characters" element={<CharactersPage />} />
