@@ -1,0 +1,51 @@
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  CANON_FOLDERS,
+  buildIndex,
+  findRepoRoot,
+  parseFrontmatter,
+  walkMarkdown,
+} from "../scripts/lore-parser.ts";
+
+const repoRoot = findRepoRoot(path.resolve(__dirname, ".."));
+
+describe("lore parser", () => {
+  it("parses frontmatter ids", () => {
+    const parsed = parseFrontmatter("---\nid: demo-001\nstatus: tier-a-canon\n---\n# Title\n");
+    expect(parsed.data.id).toBe("demo-001");
+    expect(parsed.body).toContain("# Title");
+  });
+
+  it("indexes every canon folder", () => {
+    const files = walkMarkdown(repoRoot);
+    for (const folder of CANON_FOLDERS) {
+      expect(files.some((file) => file.includes(`${path.sep}${folder}${path.sep}`))).toBe(
+        true,
+      );
+    }
+  });
+
+  it("builds an index with unique ids and no broken cross-references", () => {
+    const index = buildIndex(repoRoot);
+    const ids = index.documents.map((doc) => doc.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(index.stats.documents).toBeGreaterThan(80);
+    expect(index.documents.some((doc) => doc.id === "system-echo-axiom-v3-001")).toBe(
+      true,
+    );
+    expect(index.documents.some((doc) => doc.id === "char-kuroh-prime-001")).toBe(true);
+    expect(index.documents.some((doc) => doc.id === "char-riven-prime-001")).toBe(true);
+    expect(index.stats.events).toBeGreaterThanOrEqual(12);
+    expect(index.stats.redactions).toBeGreaterThanOrEqual(3);
+  });
+
+  it("keeps Season 3 pending and names the bookend episodes", () => {
+    const index = buildIndex(repoRoot);
+    const season3 = index.documents.find((doc) => doc.id === "story-season-3-index-001");
+    expect(season3?.status).toBe("roadmap-aligned-pending");
+    expect(season3?.body).toContain("The Facts of You");
+    expect(season3?.body).toContain("The Right to Remain");
+    expect(season3?.body).toContain("Roadmap-Aligned / Pending ZIP Merge");
+  });
+});

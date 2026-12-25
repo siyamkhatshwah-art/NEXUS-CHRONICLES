@@ -1,3 +1,9 @@
+---
+id: char-chronicler-prime-001
+type: character
+status: tier-a-canon
+---
+
 # The Chronicler — Prime Dossier
 
 ## Canon Status
@@ -96,6 +102,8 @@ The Last Reader represents independent memory beyond official continuity.
 The Chronicler initially seeks recruitment and later containment.
 
 ## Season Architecture
+Provenance note: this six-season architecture predates the working Seasons 1–3 plan. Season 3 in the working plan is **The Unwritten Testimony**. These notes remain until a creator decision revises them.
+
 Season 1: Hidden influence.
 Season 2: Legitimacy through continuity.
 Season 3: Public emergence.

@@ -1,0 +1,59 @@
+---
+id: canon-changelog-001
+type: changelog
+status: governance
+---
+
+# Canon Changelog
+
+## 2026-12-25 — Repository canon reconciliation
+
+Actor: continuity integration pass against `REPOSITORY_INTEGRATION_AUDIT.md` and `main` at `f9bdbb4`.
+
+### Added
+
+- `REPOSITORY_INTEGRATION_AUDIT.md` at repository root.
+- `systems/ECHO_AND_AXIOM_SYSTEM_V3.md` (`system-echo-axiom-v3-001`): five activation requirements, five-stage progression, Tier-0 absolute restrictions.
+- `events/` registry and verified core events.
+- `archive/` with legacy drafts and provenance.
+- `governance/CANON_GOVERNANCE.md` and this changelog.
+- `experimental/README.md` marking the sandbox non-canonical.
+- `story/season-1/`, `story/season-2/`, `story/season-3/` organization.
+- Season 3 index **The Unwritten Testimony**, tagged `Roadmap-Aligned / Pending ZIP Merge`.
+- `characters/KUROH_PRIME_DOSSIER.md` and `characters/RIVEN_PRIME_DOSSIER.md`.
+- `factions/vael-provisional-government/` as a roadmap-aligned naming layer over repository **Vael Crown**.
+
+### Reconciled live files (originals archived)
+
+| Live path | Change |
+|---|---|
+| `bible/GLOSSARY.md` | Echo, Axiom, Rewrite Cycle, and Chronicler definitions aligned to V2/V3 and Great Rewrite Cycle. |
+| `bible/FRANCHISE_BIBLE.md` | Working season plan updated to Seasons 1–3; six-season Echo Wars plan archived. |
+| `bible/WORLD_HISTORY.md` | Era list aligned to modular chronology; Echo Wars retained only as archived historical naming. |
+| `worlds/NEXUS_CORE.md` | Engine described as contradiction reconciliation, not an Axiom factory. |
+| `worlds/KAIZOKU.md` | Dream-alteration claim bounded by V3 requirements and Narrative Debt. |
+| `worlds/KYOKA.md` | Memory survival distinguished from resurrection of completed death. |
+| `worlds/SHINRA.md` | Suffering-to-power claim bounded; not uncaused creation. |
+| `worlds/VOID.md` | Void memory of erased realities no longer attributed solely to Chronicler rewrites. |
+| `characters/KUROH.md` | Stub now points to the prime dossier; Engine-origin theory remains unconfirmed. |
+| `characters/SAELITH.md` | Future-hearing claim replaced with causal-rhythm perception; prime dossier governs. |
+| `characters/NYX.md` | Finite embodied witness; cannot replace the Engine. |
+| `characters/ORION.md` | Dimensional navigation bounded by Horizon Cut debt. |
+| `systems/ECHO_AND_AXIOM_SYSTEM.md` | Marked superseded V1; pointer to V2 and V3. |
+| `systems/ECHO_CLASSES.md` | Sovereign Echoes cannot perform unrestricted reality manipulation. |
+| `factions/ASTRAL_CHOIR.md` and three sibling stubs | Marked legacy/unindexed; not core factions. |
+| `timelines/SEASON_ARCHITECTURE.md` | Working plan Seasons 1–3; Season 3 titled The Unwritten Testimony. |
+| `timelines/MASTER_TIMELINE.md` | Aligned to modular era order. |
+| `chronology/CHRONOLOGY_INDEX.md` | Authority chain locked to the governance chain. |
+| `factions/FACTION_INDEX.md` | Authority chain locked; Vael naming note added. |
+| `characters/RELATIONSHIP_MATRIX.md` | Riven entry added as pending; six-season arc retained with provenance note. |
+
+### Not silently rewritten
+
+- Six-season character arcs in prime dossiers remain, with a note that they predate the Seasons 1–3 working plan.
+- Season 3 episode titles other than Episode 1 **The Facts of You** and Episode 12 **The Right to Remain** are not invented.
+- Recognition Debt, expired Chronicler mandate, Orion's pre-Fracture vessel, and Silent Bell as recurrent-anchor detection remain flagged as roadmap threads pending ZIP merge.
+
+### Mapping
+
+`Tier A Canon` on foundational cosmology documents is treated as Tier-0 equivalent. See [[canon-governance-001]].

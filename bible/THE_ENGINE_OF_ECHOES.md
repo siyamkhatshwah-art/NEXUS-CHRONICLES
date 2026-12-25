@@ -1,3 +1,9 @@
+---
+id: bible-engine-of-echoes-001
+type: bible
+status: tier-0-canon
+---
+
 # The Engine of Echoes
 
 ## Canon Status

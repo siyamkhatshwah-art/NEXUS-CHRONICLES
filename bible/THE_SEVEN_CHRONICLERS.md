@@ -1,3 +1,9 @@
+---
+id: bible-seven-chroniclers-001
+type: bible
+status: tier-0-canon
+---
+
 # The Seven Chroniclers
 
 ## Canon Status

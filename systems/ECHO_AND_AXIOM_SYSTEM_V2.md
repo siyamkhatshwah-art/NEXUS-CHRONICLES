@@ -1,3 +1,9 @@
+---
+id: system-echo-axiom-v2-001
+type: system
+status: tier-a-canon
+---
+
 # Echo and Axiom System V2
 
 ## Canon Status

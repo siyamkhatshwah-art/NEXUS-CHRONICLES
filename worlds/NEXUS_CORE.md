@@ -1,2 +1,15 @@
+---
+id: world-nexus-core-001
+type: world
+status: tier-a-canon
+---
+
 # Nexus Core
-The center of reality and the remains of the first civilization. Beneath the capital lies the Engine of Echoes, responsible for creating Axiom powers.
+
+The center of the original civilization and the remains of the first unified world.
+
+Beneath the later capital, the First Archivists discovered the Engine of Echoes. The Engine reconciles contradictions. It is not a mana source and it does not manufacture Axiom powers. Axioms are correction laws. Echoes are residual fragments of incomplete reconciliation.
+
+Nexus civilization built infrastructure around the Engine. The Engine itself predates Nexus.
+
+See [[bible-engine-of-echoes-001]]. Original contradictory wording: [[legacy-worlds-nexus-core-001]].

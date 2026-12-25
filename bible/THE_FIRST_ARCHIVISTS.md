@@ -1,3 +1,9 @@
+---
+id: bible-first-archivists-001
+type: bible
+status: tier-0-canon
+---
+
 # The First Archivists
 
 ## Canon Status
