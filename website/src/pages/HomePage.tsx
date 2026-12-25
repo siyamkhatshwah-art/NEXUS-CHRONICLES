@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import { CountUp } from "../components/CountUp";
 import { HeroReel } from "../components/HeroReel";
 import { MediaCard } from "../components/MediaCard";
+import { PremierePlayer } from "../components/PremierePlayer";
 import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
 import { useTilt } from "../hooks/useTilt";
+import { castProfile } from "../lib/cast";
 import {
   FEATURED_CHARACTER_IDS,
   displayTitle,
@@ -16,31 +18,36 @@ import { GALLERY, MEDIA, characterArt } from "../lib/media";
 function CastCard({
   id,
   title,
-  excerpt,
   status,
   delay,
 }: {
   id: string;
   title: string;
-  excerpt: string;
   status: string;
   delay: number;
 }) {
   const tilt = useTilt<HTMLAnchorElement>();
   const art = characterArt(id);
+  const profile = castProfile(id);
   return (
     <Reveal delay={delay}>
       <Link className="card cast-card tilt-card" to={`/characters/${id}`} {...tilt}>
         {art ? (
-          <img src={art.src} alt="" />
+          <img src={art.src} alt={art.title} />
         ) : (
           <div className="cast-fallback" aria-hidden="true">
             {title.slice(0, 1)}
           </div>
         )}
         <StatusBadge status={status} />
+        {profile ? <p className="cast-role mono">{profile.role}</p> : null}
         <h3>{title}</h3>
-        <p>{excerpt}</p>
+        {profile ? (
+          <>
+            <p>Ability: {profile.ability}</p>
+            <p>Debt: {profile.debt}</p>
+          </>
+        ) : null}
         <span className="mono">{id}</span>
       </Link>
     </Reveal>
@@ -79,9 +86,64 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="band pitch-band">
+        <div className="band-inner">
+          <Reveal className="section-head">
+            <div>
+              <p className="kicker mono">Franchise pitch</p>
+              <h2>Why Nexus Chronicles</h2>
+            </div>
+            <Link to="/story">Open the 36-episode saga</Link>
+          </Reveal>
+          <div className="pitch-grid">
+            <Reveal>
+              <article className="card static">
+                <span className="mono">01</span>
+                <h3>36-episode mapped saga</h3>
+                <p>
+                  Three prestige cours: The Fracture, The Constructed Crown, and
+                  The Unwritten Testimony.
+                </p>
+              </article>
+            </Reveal>
+            <Reveal delay={60}>
+              <article className="card static">
+                <span className="mono">02</span>
+                <h3>7 leads and antagonists</h3>
+                <p>
+                  Kuroh, Saelith, Orion, and Nyx face Veyra Nul, the Modern
+                  Chronicler, and the abdicated monarch Riven.
+                </p>
+              </article>
+            </Reveal>
+            <Reveal delay={120}>
+              <article className="card static">
+                <span className="mono">03</span>
+                <h3>Echo/Axiom V3 combat</h3>
+                <p>
+                  Every fight is a Claim, Anchor, Witness, Boundary, and Debt.
+                  Signature moments include Hairline, First Severance, and
+                  Saelith&apos;s Recognition Debt.
+                </p>
+              </article>
+            </Reveal>
+            <Reveal delay={180}>
+              <article className="card static">
+                <span className="mono">04</span>
+                <h3>Single-source lore engine</h3>
+                <p>
+                  The portal indexes repository Markdown at build time, so the
+                  public archive and the saga stay on one continuity record.
+                </p>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="band premiere">
         <Reveal className="premiere-media">
-          <MediaCard asset={MEDIA.ep01} featured />
+          <PremierePlayer />
         </Reveal>
         <Reveal className="premiere-copy" delay={90}>
           {ep01 ? <StatusBadge status={ep01.status} /> : null}
@@ -105,24 +167,15 @@ export function HomePage() {
       <section className="band">
         <div className="band-inner">
           <Reveal className="section-head">
-            <h2>Character showcase</h2>
+            <h2>Cast and antagonists</h2>
             <Link to="/characters">Open character database</Link>
           </Reveal>
-          <div className="showcase-pair">
-            <Reveal>
-              <MediaCard asset={MEDIA.kuroh} featured />
-            </Reveal>
-            <Reveal delay={80}>
-              <MediaCard asset={MEDIA.saelith} featured />
-            </Reveal>
-          </div>
           <div className="card-grid cast-grid">
             {featured.map((doc, index) => (
               <CastCard
                 key={doc.id}
                 id={doc.id}
                 title={displayTitle(doc)}
-                excerpt={doc.excerpt}
                 status={doc.status}
                 delay={index * 55}
               />
@@ -156,7 +209,7 @@ export function HomePage() {
           </Reveal>
           <div className="gallery-grid">
             {GALLERY.map((asset, index) => (
-              <Reveal key={asset.id} delay={index * 50}>
+              <Reveal key={asset.id} delay={index * 40}>
                 <MediaCard asset={asset} />
               </Reveal>
             ))}

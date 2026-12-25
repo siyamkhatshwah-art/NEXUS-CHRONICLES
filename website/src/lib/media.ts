@@ -10,6 +10,8 @@ export const MEDIA = {
   heroPosterJpg: "/media/hero-poster.jpg",
   heroPosterWebp: "/media/hero-poster.webp",
   heroLoop: "/media/hero-loop.mp4",
+  heroReelAudio: "/media/hero-reel-audio.mp4",
+  premiereTeaser: "/media/s3-premiere-teaser.mp4",
   kuroh: {
     id: "media-char-kuroh",
     src: "/media/char-kuroh.webp",
@@ -25,6 +27,46 @@ export const MEDIA = {
     caption:
       "Key visual. Saelith stands inside concentric causal rings. Presentation art for the prime dossier.",
     canonId: "char-saelith-prime-001",
+  },
+  orion: {
+    id: "media-char-orion",
+    src: "/media/char-orion.webp",
+    title: "Orion — Horizon Navigator",
+    caption:
+      "Key visual. Orion charts a forbidden route beyond the mapped horizon. Presentation art for the prime dossier.",
+    canonId: "char-orion-prime-001",
+  },
+  nyx: {
+    id: "media-char-nyx",
+    src: "/media/char-nyx.webp",
+    title: "Nyx — Embodied Reality Witness",
+    caption:
+      "Key visual. Nyx stands as a finite witness inside an omitted district. Presentation art for the prime dossier.",
+    canonId: "char-nyx-prime-001",
+  },
+  veyra: {
+    id: "media-char-veyra-nul",
+    src: "/media/char-veyra-nul.webp",
+    title: "Veyra Nul — Margin Catalyst",
+    caption:
+      "Key visual. Veyra Nul occupies the scraped margin of an official record. Presentation art for the prime dossier.",
+    canonId: "char-veyra-nul-prime-001",
+  },
+  chronicler: {
+    id: "media-char-chronicler",
+    src: "/media/char-chronicler.webp",
+    title: "The Modern Chronicler — Institutional Antagonist",
+    caption:
+      "Key visual. The Chronicler edits continuity from an unlawful emergency protocol. Presentation art for the prime dossier.",
+    canonId: "char-chronicler-prime-001",
+  },
+  riven: {
+    id: "media-char-riven",
+    src: "/media/char-riven.webp",
+    title: "Riven — Abdicated Monarch",
+    caption:
+      "Key visual. Riven holds a constructed crown above Vael. Presentation art for the prime dossier.",
+    canonId: "char-riven-prime-001",
   },
   archiveCitadel: {
     id: "media-world-archive-citadel",
@@ -64,13 +106,25 @@ export const GALLERY: MediaAsset[] = [
   MEDIA.heroPoster,
   MEDIA.kuroh,
   MEDIA.saelith,
+  MEDIA.orion,
+  MEDIA.nyx,
+  MEDIA.veyra,
+  MEDIA.chronicler,
+  MEDIA.riven,
   MEDIA.archiveCitadel,
   MEDIA.vaelDistrict,
   MEDIA.ep01,
 ];
 
 export function characterArt(id: string): MediaAsset | undefined {
-  if (id === "char-kuroh-prime-001") return MEDIA.kuroh;
-  if (id === "char-saelith-prime-001") return MEDIA.saelith;
-  return undefined;
+  const map: Record<string, MediaAsset> = {
+    "char-kuroh-prime-001": MEDIA.kuroh,
+    "char-saelith-prime-001": MEDIA.saelith,
+    "char-orion-prime-001": MEDIA.orion,
+    "char-nyx-prime-001": MEDIA.nyx,
+    "char-veyra-nul-prime-001": MEDIA.veyra,
+    "char-chronicler-prime-001": MEDIA.chronicler,
+    "char-riven-prime-001": MEDIA.riven,
+  };
+  return map[id];
 }

@@ -284,13 +284,94 @@ select {
   color: var(--gold-2);
 }
 
-.reel-toggle {
+.hero-controls {
   position: absolute;
   right: 1.2rem;
   bottom: 1.2rem;
   z-index: 3;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.reel-toggle {
   background: rgba(7, 8, 12, 0.55);
   backdrop-filter: blur(12px);
+}
+
+.trailer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: rgba(4, 5, 8, 0.86);
+  backdrop-filter: blur(18px);
+}
+
+.trailer-panel {
+  position: relative;
+  width: min(1100px, 100%);
+  background: #05060a;
+  border: 1px solid var(--line);
+}
+
+.trailer-video,
+.premiere-video {
+  display: block;
+  width: 100%;
+  background: #05060a;
+}
+
+.premiere-player {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #05060a;
+}
+
+.premiere-play {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--gold-2);
+  background: rgba(7, 8, 12, 0.72);
+  color: var(--paper);
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+
+.premiere-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.7rem;
+}
+
+.premiere-controls button {
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--paper);
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.pitch-grid,
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cast-role {
+  color: var(--gold-2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.episode-card h3 {
+  margin: 0.4rem 0;
 }
 
 .band {
@@ -1032,6 +1113,17 @@ blockquote {
   .stepper-rail::before,
   .stepper-rail-fill {
     display: none;
+  }
+
+  .pitch-grid,
+  .episode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-controls {
+    left: 1rem;
+    right: 1rem;
+    justify-content: flex-end;
   }
 
   .lightbox {

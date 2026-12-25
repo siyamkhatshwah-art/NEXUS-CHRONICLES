@@ -171,7 +171,9 @@ export function walkMarkdown(repoRoot: string): string[] {
     visit(path.join(repoRoot, folder));
   }
 
-  for (const name of ["README.md", "REPOSITORY_INTEGRATION_AUDIT.md"]) {
+  // The integration audit stays in the repository root for continuity work,
+  // but it is operational account material and is excluded from the public index.
+  for (const name of ["README.md"]) {
     const abs = path.join(repoRoot, name);
     if (fs.existsSync(abs)) files.push(abs);
   }

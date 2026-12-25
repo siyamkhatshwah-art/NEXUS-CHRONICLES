@@ -49,6 +49,33 @@ describe("lore parser", () => {
     expect(season3?.body).toContain("Roadmap-Aligned / Pending ZIP Merge");
   });
 
+  it("excludes the repository integration audit from the public lore index", () => {
+    const files = walkMarkdown(repoRoot);
+    expect(files.some((file) => file.endsWith("REPOSITORY_INTEGRATION_AUDIT.md"))).toBe(
+      false,
+    );
+    const index = buildIndex(repoRoot);
+    expect(
+      index.documents.some((doc) => doc.id === "audit-repository-integration-001"),
+    ).toBe(false);
+    expect(
+      index.documents.some((doc) =>
+        doc.searchText.includes("read-only inspection of github and gmail"),
+      ),
+    ).toBe(false);
+  });
+
+  it("indexes the Season 1–2 arc designs and the saga continuity bridge", () => {
+    const index = buildIndex(repoRoot);
+    expect(index.documents.some((doc) => doc.id === "story-s1-arc-design-001")).toBe(
+      true,
+    );
+    expect(index.documents.some((doc) => doc.id === "story-s2-arc-design-001")).toBe(
+      true,
+    );
+    expect(index.documents.some((doc) => doc.id === "story-saga-bridge-001")).toBe(true);
+  });
+
   it("indexes the Season 3 Episode 1 package as Pre-ZIP Integration", () => {
     const index = buildIndex(repoRoot);
     const ep01 = index.documents.find((doc) => doc.id === "story-s3-ep01-index-001");

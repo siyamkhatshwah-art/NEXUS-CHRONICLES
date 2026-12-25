@@ -8,6 +8,7 @@ import {
   displayTitle,
   getDoc,
 } from "../lib/lore";
+import { castProfile } from "../lib/cast";
 import { characterArt } from "../lib/media";
 
 function DossierCard({
@@ -25,6 +26,7 @@ function DossierCard({
 }) {
   const tilt = useTilt<HTMLAnchorElement>();
   const art = characterArt(id);
+  const profile = castProfile(id);
   return (
     <Reveal delay={delay}>
       <Link className="card cast-card tilt-card" to={`/characters/${id}`} {...tilt}>
@@ -36,8 +38,16 @@ function DossierCard({
           </div>
         )}
         <StatusBadge status={status} />
+        {profile ? <p className="cast-role mono">{profile.role}</p> : null}
         <h3>{title}</h3>
-        <p>{excerpt}</p>
+        {profile ? (
+          <>
+            <p>Ability: {profile.ability}</p>
+            <p>Debt: {profile.debt}</p>
+          </>
+        ) : (
+          <p>{excerpt}</p>
+        )}
         <span className="mono">{id}</span>
       </Link>
     </Reveal>

@@ -50,7 +50,8 @@ test("homepage shows the core question and live stats", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText("Indexed documents")).toBeVisible();
   await page.getByLabel("Live lore statistics").scrollIntoViewIfNeeded();
-  await expect(page.locator("[data-count='139']")).toHaveText("139");
+  const indexed = page.locator("[data-count]").first();
+  await expect(indexed).toHaveText((await indexed.getAttribute("data-count")) ?? "");
 });
 
 test("hero video, images, and lightbox work", async ({ page }) => {
@@ -66,8 +67,27 @@ test("hero video, images, and lightbox work", async ({ page }) => {
   await expect(video).toHaveAttribute("poster", "/media/hero-poster.jpg");
   await expect(page.locator("video.hero-video source")).toHaveAttribute(
     "src",
-    "/media/hero-loop.mp4",
+    "/media/hero-reel-audio.mp4",
   );
+  await expect(page.locator("video.hero-video")).toHaveJSProperty("muted", true);
+  await page.getByRole("button", { name: "Enable Sound" }).click();
+  await expect(page.locator("video.hero-video")).toHaveJSProperty("muted", false);
+  await page.getByRole("button", { name: "Watch Trailer" }).click();
+  const trailer = page.getByRole("dialog", { name: "Nexus Chronicles trailer" });
+  await expect(trailer).toBeVisible();
+  await expect(trailer.locator("video")).toHaveAttribute(
+    "src",
+    "/media/hero-reel-audio.mp4",
+  );
+  await page.getByRole("button", { name: "Close trailer" }).click();
+  await expect(trailer).toHaveCount(0);
+  const premiere = page.locator("video.premiere-video").first();
+  await premiere.scrollIntoViewIfNeeded();
+  await expect(premiere).toHaveAttribute("src", "/media/s3-premiere-teaser.mp4");
+  await expect(premiere).toHaveAttribute("poster", "/media/ep01-facts-of-you.webp");
+  await page.getByRole("button", { name: "Play premiere trailer" }).first().click();
+  await page.getByRole("button", { name: "Mute trailer" }).first().click();
+  await expect(premiere).toHaveJSProperty("muted", true);
   await expect(page.locator(".scroll-progress-bar")).toHaveCount(1);
 
   const images = page.locator("img");
@@ -83,7 +103,7 @@ test("hero video, images, and lightbox work", async ({ page }) => {
   await page.getByRole("button", { name: "Next artwork" }).click();
   await expect(dialog.getByRole("heading", { name: /Saelith/i })).toBeVisible();
   await page.keyboard.press("ArrowRight");
-  await expect(dialog.getByRole("heading", { name: /Archive Ascendant Citadel/i })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: /Orion/i })).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await expect(dialog.getByRole("heading", { name: /Saelith/i })).toBeVisible();
   await page.getByRole("button", { name: "Close" }).click();
@@ -105,6 +125,9 @@ test("archive search, faction explorer, and redaction toggle work", async ({ pag
   await page.goto("/archive");
   await page.getByLabel("Search lore archive").fill("Silent Bell");
   await expect(page.getByText(/Silent Bell/i).first()).toBeVisible();
+  await page.getByLabel("Search lore archive").fill("Repository Integration Audit");
+  await expect(page.getByText("audit-repository-integration-001")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Repository Integration Audit/i })).toHaveCount(0);
 
   await page.goto("/worlds");
   await page.getByRole("button", { name: "Witness Collective" }).click();
@@ -122,6 +145,18 @@ test("story explorer shows Season 3 bookends", async ({ page }) => {
   await expect(page.getByText("The Unwritten Testimony").first()).toBeVisible();
   await expect(page.getByText("The Facts of You").first()).toBeVisible();
   await expect(page.getByText("The Right to Remain").first()).toBeVisible();
+  await page.getByRole("button", { name: "Season 1" }).click();
+  await expect(page.getByRole("heading", { name: "The Fracture", exact: true })).toBeVisible();
+  await expect(page.getByText("The Sound Before Impact").first()).toBeVisible();
+  await page.getByRole("button", { name: "Season 2" }).click();
+  await expect(
+    page.getByRole("heading", { name: "The Constructed Crown", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("The Shelter King").first()).toBeVisible();
+  await page.getByRole("button", { name: "Saga Pitch" }).click();
+  await expect(page.getByText("Seven-Character Three-Season Arc Matrix")).toBeVisible();
+  await page.getByRole("button", { name: "Season 3" }).click();
+  await expect(page.getByText("The Facts of You").first()).toBeVisible();
 });
 
 test("story explorer surfaces Episode 1 with the Pre-ZIP Integration badge", async ({
@@ -130,7 +165,8 @@ test("story explorer surfaces Episode 1 with the Pre-ZIP Integration badge", asy
   await page.goto("/story");
   await expect(page.getByText("Pre-ZIP Integration").first()).toBeVisible();
   await page.getByRole("link", { name: "Open the Episode 1 package" }).click();
-  await expect(page.getByRole("heading", { name: "The Facts of You" })).toBeVisible();
+  await expect(page).toHaveURL(/\/story\/s3-ep01/);
+  await expect(page.getByRole("heading", { name: "The Facts of You", exact: true })).toBeVisible();
   await expect(page.getByText("Pre-ZIP Integration").first()).toBeVisible();
   await page.getByRole("tab", { name: "Screenplay" }).click();
   await expect(page.getByText(/EPISODE 01: "THE FACTS OF YOU"/i)).toBeVisible();
@@ -164,7 +200,8 @@ test("Echo/Axiom V3 stepper and reduced-motion fallback work", async ({ page }) 
   await page.goto("/");
   await expect(page.locator(".hero-copy h1")).toBeVisible();
   await page.getByLabel("Live lore statistics").scrollIntoViewIfNeeded();
-  await expect(page.locator("[data-count='139']")).toHaveText("139");
+  const reducedCount = page.locator("[data-count]").first();
+  await expect(reducedCount).toHaveText((await reducedCount.getAttribute("data-count")) ?? "");
 
   expect(errors).toEqual([]);
 });

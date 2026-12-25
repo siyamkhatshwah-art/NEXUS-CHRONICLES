@@ -4,6 +4,7 @@ import { MediaCard } from "../components/MediaCard";
 import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
 import { FEATURED_CHARACTER_IDS, getDoc } from "../lib/lore";
+import { castProfile } from "../lib/cast";
 import { characterArt } from "../lib/media";
 
 export function CharacterDetailPage() {
@@ -25,6 +26,7 @@ export function CharacterDetailPage() {
     .filter((item) => item !== undefined);
 
   const art = characterArt(doc.id);
+  const profile = castProfile(doc.id);
 
   return (
     <div className="page">
@@ -39,7 +41,13 @@ export function CharacterDetailPage() {
       )}
       <p className="kicker mono">{doc.path}</p>
       <StatusBadge status={doc.status} />
+      {profile ? <p className="cast-role mono">{profile.role}</p> : null}
       <h1>{doc.title}</h1>
+      {profile ? (
+        <p>
+          Ability: {profile.ability}. Persistent debt: {profile.debt}.
+        </p>
+      ) : null}
       <MarkdownBody source={doc.body} skipTitle />
       {matrix ? (
         <p>

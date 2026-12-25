@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { MEDIA } from "../lib/media";
+import { TrailerModal } from "./TrailerModal";
 
 export function HeroReel() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [trailerOpen, setTrailerOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -18,6 +21,7 @@ export function HeroReel() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    video.muted = true;
     if (reducedMotion) {
       video.pause();
       setPlaying(false);
@@ -40,6 +44,17 @@ export function HeroReel() {
     }
   };
 
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setMuted(nextMuted);
+    if (!nextMuted && video.paused) {
+      void video.play().then(() => setPlaying(true));
+    }
+  };
+
   return (
     <section className="hero-reel" aria-label="Cinematic hero">
       <video
@@ -52,7 +67,7 @@ export function HeroReel() {
         poster={MEDIA.heroPosterJpg}
         preload="metadata"
       >
-        <source src={MEDIA.heroLoop} type="video/mp4" />
+        <source src={MEDIA.heroReelAudio} type="video/mp4" />
       </video>
       <div className="hero-vignette" />
       <div className="hero-copy hero-enter">
@@ -63,7 +78,14 @@ export function HeroReel() {
           The Engine of Echoes turns. The Narrative Throne remains vacant.
         </p>
         <div className="hero-actions">
-          <Link className="button primary" to="/story/s3-ep01">
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => setTrailerOpen(true)}
+          >
+            Watch Trailer
+          </button>
+          <Link className="button ghost" to="/story/s3-ep01">
             Watch the premiere dossier
           </Link>
           <Link className="button ghost" to="/archive">
@@ -71,14 +93,32 @@ export function HeroReel() {
           </Link>
         </div>
       </div>
-      <button
-        type="button"
-        className="reel-toggle"
-        onClick={toggle}
-        aria-pressed={playing}
-      >
-        {playing ? "Pause reel" : "Play reel"}
-      </button>
+      <div className="hero-controls">
+        <button
+          type="button"
+          className="reel-toggle"
+          onClick={toggleSound}
+          aria-pressed={!muted}
+        >
+          {muted ? "Enable Sound" : "Mute"}
+        </button>
+        <button
+          type="button"
+          className="reel-toggle"
+          onClick={toggle}
+          aria-pressed={playing}
+        >
+          {playing ? "Pause reel" : "Play reel"}
+        </button>
+      </div>
+      {trailerOpen ? (
+        <TrailerModal
+          src={MEDIA.heroReelAudio}
+          poster={MEDIA.heroPosterJpg}
+          title="Nexus Chronicles trailer"
+          onClose={() => setTrailerOpen(false)}
+        />
+      ) : null}
     </section>
   );
 }
