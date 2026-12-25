@@ -118,6 +118,8 @@ export function StoryPage() {
               </div>
               <p>
                 <Link to="/story/s3-ep01">Read Episode 1</Link>
+            {" · "}
+            <Link to="/chapter-0">Read Chapter 0</Link>
               </p>
             </article>
           ) : null}

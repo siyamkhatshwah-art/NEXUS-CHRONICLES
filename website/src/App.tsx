@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ArchiveDetailPage } from "./pages/ArchiveDetailPage";
 import { ArchivePage } from "./pages/ArchivePage";
+import { ChapterZeroPage } from "./pages/ChapterZeroPage";
 import { CharacterDetailPage } from "./pages/CharacterDetailPage";
 import { CharactersPage } from "./pages/CharactersPage";
 import { HomePage } from "./pages/HomePage";
@@ -28,6 +29,7 @@ export function App() {
           <Route path="/story" element={<StoryPage />} />
           <Route path="/story/s3-ep01" element={<EpisodePage />} />
           <Route path="/trailers" element={<TrailersPage />} />
+          <Route path="/chapter-0" element={<ChapterZeroPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

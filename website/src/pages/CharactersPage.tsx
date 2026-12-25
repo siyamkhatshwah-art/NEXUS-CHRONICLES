@@ -18,7 +18,11 @@ function CastCard({ id, delay }: { id: string; delay: number }) {
     <Reveal delay={delay}>
       <Link className="card cast-card tilt-card" to={`/characters/${id}`} {...tilt}>
         {art ? (
-          <img src={art.src} alt={name} />
+          <img
+            src={art.src}
+            alt={name}
+            style={{ objectPosition: profile?.thumbFocal ?? "50% 18%" }}
+          />
         ) : (
           <div className="cast-fallback" aria-hidden="true">
             {name.slice(0, 1)}

@@ -10,6 +10,7 @@ const routes = [
   "/story",
   "/story/s3-ep01",
   "/trailers",
+  "/chapter-0",
 ];
 
 const SEASON_THREE_TITLES = [
@@ -73,13 +74,14 @@ test("homepage is a franchise portal without wiki chrome", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Hairline and First Severance" })).toBeVisible();
 
   const premiere = page.locator(".premiere-bleed");
-  const cast = page.locator(".cast-band");
-  const gap = await premiere.evaluate((node, castNode) => {
+  const chapter = page.locator(".chapter-teaser");
+  const gap = await premiere.evaluate((node, chapterNode) => {
     const premiereBox = node.getBoundingClientRect();
-    const castBox = (castNode as HTMLElement).getBoundingClientRect();
-    return castBox.top - premiereBox.bottom;
-  }, await cast.elementHandle());
+    const chapterBox = (chapterNode as HTMLElement).getBoundingClientRect();
+    return chapterBox.top - premiereBox.bottom;
+  }, await chapter.elementHandle());
   expect(gap).toBeLessThan(48);
+  await expect(page.getByRole("link", { name: "Read Chapter 0" }).first()).toBeVisible();
 
   const favicon = await page.locator('link[rel="icon"]').getAttribute("href");
   expect(favicon).toBe("/favicon.svg");
@@ -110,7 +112,7 @@ test("hero video, images, and lightbox work", async ({ page }) => {
   await page.goto("/");
   const video = page.locator("video.hero-video");
   await expect(video).toBeVisible();
-  await expect(video).toHaveAttribute("poster", "/media/hero-poster.jpg");
+  await expect(video).toHaveAttribute("poster", "/media/hero-poster-4k.webp");
   await expect(page.locator("video.hero-video source")).toHaveAttribute(
     "src",
     "/media/hero-reel-audio.mp4",
@@ -189,10 +191,68 @@ test("archive search, faction explorer, and redaction toggle work", async ({ pag
   await expect(page.getByText(/No single account should monopolize truth/i)).toBeVisible();
 
   await page.goto("/archive/event-silent-bell-001");
+  await expect(page.getByText(/recurrent-anchor detection/i)).toBeVisible();
+  await page.getByRole("button", { name: "Archive View" }).click();
+  await expect(page.getByText("[REDACTED BY ARCHIVE CONTINUITY ORDER]")).toBeVisible();
   await page.getByRole("button", { name: "Inspect redaction" }).click();
   await expect(page.getByText(/recurrent-anchor detection/i)).toBeVisible();
   await page.getByRole("button", { name: "Reseal redaction" }).click();
-  await expect(page.getByText(/CLASSIFIED CONTINUITY/i)).toBeVisible();
+  await expect(page.getByText("[REDACTED BY ARCHIVE CONTINUITY ORDER]")).toBeVisible();
+});
+
+test("chapter 0 reader, continuity lens, and clash art work", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.goto("/");
+  await expect(page.getByText("The Engine of Echoes turns. The Narrative Throne remains vacant.")).toBeVisible();
+  await page.getByRole("button", { name: "Archive View" }).click();
+  await expect(page.getByText("OFFICIAL CONTINUITY RECORD")).toBeVisible();
+  await page.getByRole("button", { name: "The Modern Chronicler", exact: true }).click();
+  await expect(page.getByText("Custodian of Official Continuity")).toBeVisible();
+  const chronicler = page.locator(".spotlight-stage img");
+  await expect(chronicler).toHaveCSS("object-position", "50% 10%");
+  await page.getByRole("button", { name: "Inspect Key Visual (HD)" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Zoom artwork" }).click();
+  await expect(page.getByRole("button", { name: "Fit artwork" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.keyboard.press("l");
+  await expect(page.locator(".spotlight-epithet")).toContainText("The Chronicler cannot create truth.");
+  await page.getByRole("button", { name: "Orion", exact: true }).click();
+  await expect(page.locator(".spotlight-epithet")).toContainText("A denied road remains a road");
+  await page.getByRole("button", { name: "Nyx", exact: true }).click();
+  await expect(page.locator(".spotlight-epithet")).toContainText("Reality survives through relationships");
+  await page.getByRole("button", { name: "Riven", exact: true }).click();
+  await expect(page.locator(".spotlight-epithet")).toContainText("constructed crown still collects");
+
+  const clashArt = page.locator(".clash-card img").first();
+  await clashArt.scrollIntoViewIfNeeded();
+  const loaded = await clashArt.evaluate(async (node: HTMLImageElement) => {
+    if (!node.complete) await node.decode().catch(() => undefined);
+    return node.complete && node.naturalWidth > 0;
+  });
+  expect(loaded).toBe(true);
+
+  await page.goto("/chapter-0");
+  await expect(page.locator(".manga-panel")).toHaveCount(4);
+  await expect(page.locator(".rain-rings")).toHaveCount(4);
+  await page.getByRole("button", { name: "Rain Acoustic Mode: OFF" }).click();
+  await expect(page.getByRole("button", { name: /Rain Acoustic Mode:/ })).toBeVisible();
+  await page.getByRole("button", { name: "Panel focus" }).click();
+  await page.getByRole("button", { name: "Next panel" }).click();
+  await page.getByRole("button", { name: "Next panel" }).click();
+  await expect(page.locator(".manga-panel.focus")).toHaveAttribute("data-panel", "3");
+  await expect(page.getByRole("button", { name: "Rain Acoustic Mode: SILENCE" })).toBeVisible();
+  await expect(page.locator(".chapter-status")).toHaveText("ALL SOUND DROPS OUT. NOT MUFFLED. EXCISED.");
+  await page.getByRole("button", { name: "Next panel" }).click();
+  await expect(page.getByText(/who kept the facts of you/i)).toBeVisible();
+
+  expect(errors).toEqual([]);
 });
 
 test("story explorer shows all twelve Season 3 titles", async ({ page }) => {
@@ -228,6 +288,34 @@ test("story explorer surfaces Episode 1", async ({ page }) => {
     "aria-selected",
     "true",
   );
+});
+
+test("mobile hero controls stay centered and navbar stays clean", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const pill = page.locator(".hero-controls");
+  await expect(pill).toBeVisible();
+  const box = await pill.boundingBox();
+  expect(box).toBeTruthy();
+  if (box) {
+    const center = box.x + box.width / 2;
+    expect(Math.abs(center - 195)).toBeLessThan(18);
+  }
+  await page.evaluate(() => window.scrollTo(0, 900));
+  const topbar = page.locator(".topbar");
+  await expect(topbar).toHaveCSS("isolation", "isolate");
+  const bg = await topbar.evaluate((node) => getComputedStyle(node).backgroundColor);
+  expect(bg).not.toMatch(/255,\s*255,\s*255/);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByRole("link", { name: "Chapter 0", exact: true })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  expect(overflow).toBe(false);
+  await page.goto("/chapter-0");
+  const chapterOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  );
+  expect(chapterOverflow).toBe(false);
+  await expect(page.getByRole("button", { name: /Rain Acoustic Mode:/ })).toBeVisible();
 });
 
 test("Echo/Axiom V3 stepper and reduced-motion fallback work", async ({ page }) => {

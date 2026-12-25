@@ -4,7 +4,9 @@ import { HeroReel } from "../components/HeroReel";
 import { MediaCard } from "../components/MediaCard";
 import { PremierePlayer } from "../components/PremierePlayer";
 import { Reveal } from "../components/Reveal";
+import { LENS_COPY } from "../lib/lens-copy";
 import { GALLERY, MEDIA } from "../lib/media";
+import { useLens } from "../components/lens-context";
 
 const CLASHES = [
   {
@@ -13,6 +15,7 @@ const CLASHES = [
     axiom: "Hairline and First Severance",
     boundary: "Perception identifies seams. Severance cuts false couplings and never creates from nothing.",
     debt: "Sensory bleed and the left-knuckle Echo Scar",
+    art: MEDIA.kuroh.src,
   },
   {
     title: "Counterbeat and Recognition Debt",
@@ -20,6 +23,7 @@ const CLASHES = [
     axiom: "Counterbeat",
     boundary: "Delays a collapse. Cannot erase it or restore what the debt has taken.",
     debt: "Recognition Debt: the facts remain, the warmth does not",
+    art: MEDIA.saelith.src,
   },
   {
     title: "Horizon Cut",
@@ -27,6 +31,7 @@ const CLASHES = [
     axiom: "Horizon Cut",
     boundary: "A denied road remains a road only if someone accepts the cost of its boundary.",
     debt: "Every opened route removes a safeguard",
+    art: MEDIA.orion.src,
   },
   {
     title: "Omission and the Omitted Ledger",
@@ -34,16 +39,18 @@ const CLASHES = [
     axiom: "Omission and Editorial Continuity",
     boundary: "What a story excludes still shapes what remains. The Chronicler cannot create truth.",
     debt: "Protective omission removes a person from the record; every edit leaves rejected alternatives",
+    art: MEDIA.veyra.src,
   },
 ] as const;
 
 export function HomePage() {
+  const { lens } = useLens();
   return (
     <div className="home">
       <HeroReel />
 
       <section className="production-ticker" aria-label="Production status">
-        <p>SEASON 3 IN SCREENPLAY DEVELOPMENT · EPISODE 1 SCRIPT DRAFT COMPLETE · 3 SEASONS · 36 EPISODES</p>
+        <p>ORIGINAL ANIME & MANGA IP · 3 SEASONS · 36 EPISODES · CHAPTER 0 PROLOGUE & EPISODE 1 LIVE</p>
       </section>
 
       <section className="band premiere premiere-bleed">
@@ -53,10 +60,7 @@ export function HomePage() {
         <Reveal className="premiere-copy" delay={90}>
           <p className="kicker mono">Season 3 premiere</p>
           <h2>The Facts of You</h2>
-          <p>
-            When only the facts survive—without warmth, consent, or official
-            recognition—what makes a life or a bond still real?
-          </p>
+          <p>{LENS_COPY.premiere[lens]}</p>
           <div className="hero-actions">
             <Link className="button primary" to="/story/s3-ep01?doc=story-s3-ep01-screenplay-001">
               Read Episode 1
@@ -66,6 +70,32 @@ export function HomePage() {
             </Link>
           </div>
         </Reveal>
+      </section>
+
+      <section className="band chapter-teaser">
+        <div className="band-inner chapter-teaser-grid">
+          <Reveal>
+            <p className="kicker mono">Chapter 0</p>
+            <h2>The Facts of You — Prologue</h2>
+            <p>
+              Four ink-and-gold panels from the premiere cold open. Rain ticks. Then, on Saelith&apos;s
+              Recognition Debt beat, every sound is excised.
+            </p>
+            <div className="hero-actions">
+              <Link className="button primary" to="/chapter-0">
+                Read Chapter 0
+              </Link>
+              <Link className="button ghost" to="/story/s3-ep01?doc=story-s3-ep01-screenplay-001">
+                Read Episode 1
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <Link className="chapter-teaser-art" to="/chapter-0">
+              <img src="/media/manga/manga-ch0-p3.webp" alt="Saelith in the Chapter 0 prologue" />
+            </Link>
+          </Reveal>
+        </div>
       </section>
 
       <section className="band cast-band">
@@ -87,12 +117,15 @@ export function HomePage() {
           <div className="clash-grid">
             {CLASHES.map((clash, index) => (
               <Reveal key={clash.title} delay={index * 60}>
-                <Link className="card static clash-card" to="/systems">
+                <Link className="clash-card" to="/systems">
+                  <img src={clash.art} alt="" />
+                  <span className="clash-seam" aria-hidden="true" />
                   <span className="mono">{clash.user}</span>
                   <h3>{clash.title}</h3>
-                  <p>Axiom: {clash.axiom}</p>
-                  <p>Boundary: {clash.boundary}</p>
-                  <p>Debt: {clash.debt}</p>
+                  <p className="clash-pill">Axiom · {clash.axiom}</p>
+                  <p className="clash-pill">Boundary · {clash.boundary}</p>
+                  <p className="clash-pill">Permanent Debt · {clash.debt}</p>
+                  <span className="clash-lab">Open in V3 Lab →</span>
                 </Link>
               </Reveal>
             ))}
@@ -138,7 +171,10 @@ export function HomePage() {
           </Reveal>
           <div className="showcase-pair">
             <MediaCard asset={MEDIA.archiveCitadel} featured />
-            <MediaCard asset={MEDIA.vaelDistrict} featured />
+            <div>
+              <MediaCard asset={MEDIA.vaelDistrict} featured />
+              <p className="lens-caption">{LENS_COPY.vael[lens]}</p>
+            </div>
           </div>
         </div>
       </section>

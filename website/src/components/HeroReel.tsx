@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { LENS_COPY } from "../lib/lens-copy";
 import { MEDIA } from "../lib/media";
+import { useLens } from "./lens-context";
 import { TrailerModal } from "./TrailerModal";
 
 export function HeroReel() {
@@ -9,6 +11,8 @@ export function HeroReel() {
   const [muted, setMuted] = useState(true);
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [parallax, setParallax] = useState(0);
+  const { lens } = useLens();
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,6 +35,17 @@ export function HeroReel() {
     if (play) {
       play.then(() => setPlaying(true)).catch(() => setPlaying(false));
     }
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setParallax(0);
+      return;
+    }
+    const onScroll = () => setParallax(Math.min(window.scrollY, 420) * 0.16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [reducedMotion]);
 
   const toggle = () => {
@@ -64,17 +79,23 @@ export function HeroReel() {
         muted
         loop
         playsInline
-        poster={MEDIA.heroPosterJpg}
+        poster={MEDIA.heroPoster4k}
         preload="metadata"
+        style={
+          reducedMotion
+            ? undefined
+            : { transform: `translateY(${parallax}px) scale(1.06)` }
+        }
       >
         <source src={MEDIA.heroReelAudio} type="video/mp4" />
       </video>
       <div className="hero-vignette" />
+      <div className="hero-scrim" />
       <div className="hero-copy hero-enter">
         <p className="hero-lockup">NEXUS CHRONICLES</p>
         <h1>If reality can be rewritten, who has the right to decide which version survives?</h1>
         <p className="lede">
-          The Engine of Echoes turns. The Narrative Throne remains vacant.
+          {LENS_COPY.hero[lens]}
         </p>
         <div className="hero-actions">
           <button
@@ -84,11 +105,8 @@ export function HeroReel() {
           >
             Watch Trailer
           </button>
-          <Link className="button ghost hero-secondary" to="/story">
-            Explore the Saga
-          </Link>
-          <Link className="button ghost hero-desktop-cta" to="/story/s3-ep01">
-            Watch the Premiere
+          <Link className="button ghost" to="/chapter-0">
+            Read Chapter 0
           </Link>
         </div>
       </div>
@@ -99,6 +117,11 @@ export function HeroReel() {
           onClick={toggleSound}
           aria-pressed={!muted}
         >
+          <span className={muted ? "eq" : "eq live"} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
           {muted ? "Enable Sound" : "Mute"}
         </button>
         <button
@@ -113,7 +136,7 @@ export function HeroReel() {
       {trailerOpen ? (
         <TrailerModal
           src={MEDIA.heroReelAudio}
-          poster={MEDIA.heroPosterJpg}
+          poster={MEDIA.heroPoster4k}
           title="Nexus Chronicles trailer"
           onClose={() => setTrailerOpen(false)}
         />

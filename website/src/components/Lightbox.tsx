@@ -15,13 +15,21 @@ function galleryIndex(asset: MediaAsset): number {
 
 export function LightboxProvider({ children }: { children: ReactNode }) {
   const [asset, setAsset] = useState<MediaAsset | null>(null);
+  const [zoomed, setZoomed] = useState(false);
 
-  const open = useCallback((next: MediaAsset) => setAsset(next), []);
-  const close = useCallback(() => setAsset(null), []);
+  const open = useCallback((next: MediaAsset) => {
+    setZoomed(false);
+    setAsset(next);
+  }, []);
+  const close = useCallback(() => {
+    setZoomed(false);
+    setAsset(null);
+  }, []);
   const step = useCallback((delta: number) => {
     setAsset((current) => {
       if (!current) return current;
       const index = galleryIndex(current);
+      setZoomed(false);
       return GALLERY[(index + delta + GALLERY.length) % GALLERY.length];
     });
   }, []);
@@ -71,13 +79,21 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
             <button type="button" className="lightbox-close" onClick={close}>
               Close
             </button>
-            <img key={asset.id} src={asset.src} alt={asset.title} />
+            <img
+              key={asset.id}
+              className={zoomed ? "zoomed" : ""}
+              src={asset.src}
+              alt={asset.title}
+            />
             <div className="lightbox-meta" key={`${asset.id}-meta`}>
               <p className="kicker mono">
                 {index + 1} / {GALLERY.length}
               </p>
               <h2>{asset.title}</h2>
               <p>{asset.caption}</p>
+              <button type="button" className="chip" onClick={() => setZoomed((value) => !value)}>
+                {zoomed ? "Fit artwork" : "Zoom artwork"}
+              </button>
             </div>
           </div>
           <button

@@ -9,6 +9,7 @@ export type MediaAsset = {
 export const MEDIA = {
   heroPosterJpg: "/media/hero-poster.jpg",
   heroPosterWebp: "/media/hero-poster.webp",
+  heroPoster4k: "/media/hero-poster-4k.webp",
   heroLoop: "/media/hero-loop.mp4",
   heroReelAudio: "/media/hero-reel-audio.mp4",
   premiereTeaser: "/media/s3-premiere-teaser.mp4",
@@ -94,7 +95,7 @@ export const MEDIA = {
   },
   heroPoster: {
     id: "media-hero-poster",
-    src: "/media/hero-poster.webp",
+    src: "/media/hero-poster-4k.webp",
     title: "Engine of Echoes and the vacant Narrative Throne",
     caption:
       "Poster frame from the looping teaser. The Narrative Throne remains vacant.",

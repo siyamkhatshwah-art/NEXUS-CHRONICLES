@@ -44,22 +44,29 @@ export function PremierePlayer({
         poster={poster}
         playsInline
         preload="metadata"
-        controls={started}
         onPlay={() => setStarted(true)}
+        onClick={() => {
+          const video = videoRef.current;
+          if (!video) return;
+          if (video.paused) play();
+          else video.pause();
+        }}
       />
       {!started ? (
-        <button type="button" className="premiere-play" onClick={play}>
-          {playLabel}
+        <button type="button" className="premiere-play" onClick={play} aria-label={playLabel}>
+          <span aria-hidden="true" />
         </button>
       ) : null}
-      <div className="premiere-controls">
-        <button type="button" onClick={toggleMute}>
-          {muted ? "Unmute trailer" : "Mute trailer"}
-        </button>
-        <button type="button" onClick={fullscreen}>
-          Fullscreen trailer
-        </button>
-      </div>
+      {started ? (
+        <div className="premiere-controls">
+          <button type="button" onClick={toggleMute}>
+            {muted ? "Unmute trailer" : "Mute trailer"}
+          </button>
+          <button type="button" onClick={fullscreen}>
+            Fullscreen trailer
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

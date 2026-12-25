@@ -1,7 +1,8 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { getDoc } from "../lib/lore";
 import { useReducedMotion } from "../lib/motion";
+import { useLens } from "./lens-context";
 
 const REDACTION =
   /:::redaction\s+id="([^"]+)"\s+provenance="([^"]+)"\s*\n([\s\S]*?)\n:::/g;
@@ -162,9 +163,14 @@ function RedactionBlock({
   body: string;
 }) {
   const reduced = useReducedMotion();
+  const { lens } = useLens();
   const [phase, setPhase] = useState<"sealed" | "revealing" | "open" | "resealing">(
-    "sealed",
+    lens === "witness" ? "open" : "sealed",
   );
+
+  useEffect(() => {
+    setPhase(lens === "witness" ? "open" : "sealed");
+  }, [lens]);
   const open = phase === "open" || phase === "resealing";
 
   const toggle = () => {
@@ -210,7 +216,11 @@ function RedactionBlock({
           <Block text={body} />
         </div>
       ) : (
-        <p className="redaction-mask">CLASSIFIED CONTINUITY — toggle to inspect</p>
+        <p className="redaction-mask">
+          {lens === "archive"
+            ? "[REDACTED BY ARCHIVE CONTINUITY ORDER]"
+            : "CLASSIFIED CONTINUITY — toggle to inspect"}
+        </p>
       )}
     </aside>
   );
