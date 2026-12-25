@@ -8,7 +8,7 @@ status: roadmap-aligned-pending
 
 Status: **Roadmap-Aligned / Pending ZIP Merge**.
 
-Episode 1: **The Facts of You**
+Episode 1: **The Facts of You** — Pre-ZIP Integration. Package: [[story-s3-ep01-index-001]].
 Episode 12: **The Right to Remain**
 
 Episodes 2–11 remain untitled until creator packages are merged. See [[story-season-3-index-001]].

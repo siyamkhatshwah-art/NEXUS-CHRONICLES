@@ -305,10 +305,28 @@ td {
 }
 
 .badge-roadmap-aligned-pending,
+.badge-pre-zip-integration,
 .badge-legacy-unindexed,
 .badge-superseded,
 .badge-experimental {
   background: var(--rose);
+}
+
+.episode-feature {
+  margin: 1.5rem 0 2rem;
+}
+
+.episode-docs {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
 }
 
 .toolbar {

@@ -6,7 +6,10 @@ const REDACTION =
   /:::redaction\s+id="([^"]+)"\s+provenance="([^"]+)"\s*\n([\s\S]*?)\n:::/g;
 
 function renderInline(text: string) {
-  const cleaned = text.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
+  const cleaned = text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1");
   const parts: Array<string | { id: string }> = [];
   const regex = /\[\[([^\]]+)\]\]/g;
   let last = 0;

@@ -6,6 +6,12 @@ status: governance
 
 # Canon Changelog
 
+## 2026-12-25 — Season 3 Episode 1 package filed
+
+- Added `story/season-3/ep01-the-facts-of-you/` with the treatment, scene outline, Draft 2 screenplay, and critical audit.
+- Status: **Pre-ZIP Integration**. The package is not settled canon until Season 2/3 ZIP reconciliation.
+- Season 3 index now points Episode 1 at [[story-s3-ep01-index-001]].
+
 ## 2026-12-25 — Repository canon reconciliation
 
 Actor: continuity integration pass against `REPOSITORY_INTEGRATION_AUDIT.md` and `main` at `f9bdbb4`.

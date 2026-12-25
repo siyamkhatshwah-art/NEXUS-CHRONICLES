@@ -48,4 +48,16 @@ describe("lore parser", () => {
     expect(season3?.body).toContain("The Right to Remain");
     expect(season3?.body).toContain("Roadmap-Aligned / Pending ZIP Merge");
   });
+
+  it("indexes the Season 3 Episode 1 package as Pre-ZIP Integration", () => {
+    const index = buildIndex(repoRoot);
+    const ep01 = index.documents.find((doc) => doc.id === "story-s3-ep01-index-001");
+    const screenplay = index.documents.find(
+      (doc) => doc.id === "story-s3-ep01-screenplay-001",
+    );
+    expect(ep01?.status).toBe("pre-zip-integration");
+    expect(screenplay?.status).toBe("pre-zip-integration");
+    expect(screenplay?.body).toContain("THE FACTS OF YOU");
+    expect(ep01?.refs).toContain("story-s3-ep01-screenplay-001");
+  });
 });

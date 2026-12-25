@@ -63,6 +63,7 @@ export function statusLabel(status: string): string {
     "tier-0-canon": "Tier-0",
     "tier-a-canon": "Tier A / Tier-0 equivalent",
     "roadmap-aligned-pending": "Roadmap-Aligned / Pending ZIP Merge",
+    "pre-zip-integration": "Pre-ZIP Integration",
     superseded: "Superseded",
     "legacy-unindexed": "Legacy / unindexed",
     experimental: "Experimental / non-canon",

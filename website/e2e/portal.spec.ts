@@ -8,6 +8,7 @@ const routes = [
   "/systems",
   "/archive",
   "/story",
+  "/story/s3-ep01",
 ];
 
 test("major routes render without console errors", async ({ page }) => {
@@ -65,4 +66,16 @@ test("story explorer shows Season 3 bookends", async ({ page }) => {
   await expect(page.getByText("The Unwritten Testimony").first()).toBeVisible();
   await expect(page.getByText("The Facts of You").first()).toBeVisible();
   await expect(page.getByText("The Right to Remain").first()).toBeVisible();
+});
+
+test("story explorer surfaces Episode 1 with the Pre-ZIP Integration badge", async ({
+  page,
+}) => {
+  await page.goto("/story");
+  await expect(page.getByText("Pre-ZIP Integration").first()).toBeVisible();
+  await page.getByRole("link", { name: "Open the Episode 1 package" }).click();
+  await expect(page.getByRole("heading", { name: "The Facts of You" })).toBeVisible();
+  await expect(page.getByText("Pre-ZIP Integration").first()).toBeVisible();
+  await page.getByRole("tab", { name: "Screenplay" }).click();
+  await expect(page.getByText(/EPISODE 01: "THE FACTS OF YOU"/i)).toBeVisible();
 });

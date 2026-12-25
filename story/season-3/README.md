@@ -11,13 +11,15 @@ status: roadmap-aligned-pending
 Working title locked for presentation: **The Unwritten Testimony**.
 Archived earlier title: **Echo Wars** ([[legacy-timelines-season-architecture-001]]).
 
-The Season 3 master outline, episode guide, screenwriter bible, writer-room package, and Episode 1 beat sheet are not in GitHub. This index records only the bookend titles supplied for the integration pass. Intermediate titles are not invented.
+Episode 1 now has a completed script-development package, tagged **Pre-ZIP Integration**: [[story-s3-ep01-index-001]].
+
+The Season 3 master outline, episode guide, screenwriter bible, and writer-room package are still absent. Intermediate episode titles are not invented.
 
 ## Twelve-episode index
 
 | Ep | Title | Status |
 |---|---|---|
-| 1 | The Facts of You | Roadmap-Aligned / Pending ZIP Merge |
+| 1 | The Facts of You | Pre-ZIP Integration — [[story-s3-ep01-index-001]] |
 | 2 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
 | 3 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
 | 4 | Title pending ZIP merge | Roadmap-Aligned / Pending ZIP Merge |
@@ -38,5 +40,5 @@ The Season 3 master outline, episode guide, screenwriter bible, writer-room pack
 - Kuroh is not automatically the Last Reader.
 - Veyra cannot reclaim protagonist status by invalidating existing lives.
 
-## Pending threads (audit-listed, not staged as scenes)
-Recognition Debt, Saelith's recognition cost, Veyra's direct appearance, Orion's pre-Fracture vessel, Silent Bell as recurrent-anchor detection, Vael Provisional Government naming, Riven, and the Chronicler's expired emergency mandate.
+## Drafted in Episode 1, still pending ZIP reconciliation
+Recognition Debt, Saelith's recognition cost, Veyra's direct appearance, Orion's pre-Fracture vessel, Silent Bell as recurrent-anchor detection, Vael Provisional Government naming, and the Chronicler's expired emergency mandate are dramatized in the Episode 1 package. They remain draft until the Season 2/3 ZIPs are merged. Riven does not appear in Episode 1.
