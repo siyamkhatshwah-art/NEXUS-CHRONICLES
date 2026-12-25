@@ -3,8 +3,8 @@ import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
 import { Reveal } from "../components/Reveal";
 import { SlidingPills } from "../components/SlidingPills";
-import { StatusBadge } from "../components/StatusBadge";
 import { CORE_FACTION_IDS, WORLD_IDS, getDoc } from "../lib/lore";
+import { toFanMarkdown } from "../lib/fan-copy";
 import { MEDIA } from "../lib/media";
 
 export function WorldsPage() {
@@ -50,9 +50,8 @@ export function WorldsPage() {
         </SlidingPills>
         {world ? (
           <article className="paper tab-stage" key={world.id}>
-            <StatusBadge status={world.status} />
             <h3>{world.title}</h3>
-            <MarkdownBody source={world.body} skipTitle />
+            <MarkdownBody source={toFanMarkdown(world.body)} skipTitle fan />
           </article>
         ) : null}
       </section>
@@ -78,10 +77,8 @@ export function WorldsPage() {
         </SlidingPills>
         {faction ? (
           <article className="paper tab-stage" key={faction.id}>
-            <StatusBadge status={faction.status} />
-            <p className="mono">{faction.id}</p>
             <h3>{faction.title}</h3>
-            <MarkdownBody source={faction.body} skipTitle />
+            <MarkdownBody source={toFanMarkdown(faction.body)} skipTitle fan />
           </article>
         ) : null}
       </section>

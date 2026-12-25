@@ -43,7 +43,6 @@ function CastCard({ id, delay }: { id: string; delay: number }) {
 
 export function CharactersPage() {
   const [query, setQuery] = useState("");
-  const [status, setStatus] = useState("all");
   const dossiers = FEATURED_CHARACTER_IDS.map((id) => getDoc(id)).filter(
     (doc) => doc !== undefined,
   );
@@ -51,11 +50,12 @@ export function CharactersPage() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return dossiers.filter((doc) => {
-      if (status !== "all" && doc.status !== status) return false;
       if (!q) return true;
-      return doc.searchText.includes(q);
+      const profile = castProfile(doc.id);
+      const haystack = `${publicName(doc)} ${profile?.role ?? ""} ${profile?.ability ?? ""} ${doc.searchText}`.toLowerCase();
+      return haystack.includes(q);
     });
-  }, [dossiers, query, status]);
+  }, [dossiers, query]);
 
   return (
     <div className="page">
@@ -72,15 +72,6 @@ export function CharactersPage() {
           placeholder="Search Kuroh, Saelith, Riven…"
           aria-label="Search characters"
         />
-        <select
-          value={status}
-          onChange={(event) => setStatus(event.target.value)}
-          aria-label="Filter by canon status"
-        >
-          <option value="all">All statuses</option>
-          <option value="tier-a-canon">Tier A / Tier-0 equivalent</option>
-          <option value="roadmap-aligned-pending">Pending ZIP merge</option>
-        </select>
       </div>
       <div className="card-grid">
         {filtered.map((doc, index) => (

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   CANON_FOLDERS,
   buildIndex,
+  excerptFrom,
   findRepoRoot,
   parseFrontmatter,
   walkMarkdown,
@@ -11,6 +12,13 @@ import {
 const repoRoot = findRepoRoot(path.resolve(__dirname, ".."));
 
 describe("lore parser", () => {
+  it("turns markdown links in excerpts into plain text", () => {
+    expect(
+      excerptFrom("Public portal: [https://nexus-chronicles.apps.grok.bot](https://nexus-chronicles.apps.grok.bot)"),
+    ).toContain("Public portal: https://nexus-chronicles.apps.grok.bot");
+    expect(excerptFrom("Public portal: [site](https://example.com)")).not.toContain("](");
+  });
+
   it("parses frontmatter ids", () => {
     const parsed = parseFrontmatter("---\nid: demo-001\nstatus: tier-a-canon\n---\n# Title\n");
     expect(parsed.data.id).toBe("demo-001");

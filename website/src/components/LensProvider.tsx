@@ -3,13 +3,17 @@ import { useReducedMotion } from "../lib/motion";
 import { LensContext, type ContinuityLens } from "./lens-context";
 
 export function LensProvider({ children }: { children: ReactNode }) {
-  const [lens, setLensState] = useState<ContinuityLens>("witness");
+  const [lens, setLensState] = useState<ContinuityLens>(() => {
+    if (typeof window === "undefined") return "witness";
+    return window.localStorage.getItem("nexus-continuity-lens") === "archive" ? "archive" : "witness";
+  });
   const [sweep, setSweep] = useState(false);
   const reduced = useReducedMotion();
 
   const setLens = useCallback(
     (next: ContinuityLens) => {
       setLensState(next);
+      window.localStorage.setItem("nexus-continuity-lens", next);
       if (!reduced) {
         setSweep(true);
         window.setTimeout(() => setSweep(false), 350);

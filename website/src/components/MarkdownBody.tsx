@@ -9,9 +9,9 @@ const REDACTION =
 
 function renderInline(text: string) {
   const cleaned = text
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\*([^*]+)\*/g, "$1")
-    .replace(/`([^`]+)`/g, "$1");
+    .replace(/\*\*/g, "")
+    .replace(/\*/g, "")
+    .replace(/`/g, "");
   const parts: Array<string | { id: string }> = [];
   const regex = /\[\[([^\]]+)\]\]/g;
   let last = 0;
@@ -157,10 +157,12 @@ function RedactionBlock({
   id,
   provenance,
   body,
+  fan = false,
 }: {
   id: string;
   provenance: string;
   body: string;
+  fan?: boolean;
 }) {
   const reduced = useReducedMotion();
   const { lens } = useLens();
@@ -204,7 +206,7 @@ function RedactionBlock({
   return (
     <aside className={`redaction ${phase}`} data-redaction={id}>
       <div className="redaction-bar">
-        <span className="mono">{id}</span>
+        {fan ? <span className="mono">Sealed record</span> : <span className="mono">{id}</span>}
         <button type="button" onClick={toggle}>
           {label}
         </button>
@@ -212,7 +214,7 @@ function RedactionBlock({
       <span className="redaction-sweep" aria-hidden="true" />
       {open ? (
         <div className="redaction-body">
-          <p className="provenance mono">Provenance: {provenance}</p>
+          {fan ? null : <p className="provenance mono">Provenance: {provenance}</p>}
           <Block text={body} />
         </div>
       ) : (
@@ -226,12 +228,18 @@ function RedactionBlock({
   );
 }
 
+export function InlineMarkdown({ text }: { text: string }) {
+  return <>{renderInline(text)}</>;
+}
+
 export function MarkdownBody({
   source,
   skipTitle = false,
+  fan = false,
 }: {
   source: string;
   skipTitle?: boolean;
+  fan?: boolean;
 }) {
   const chunks = useMemo(() => {
     const result: Array<
@@ -268,6 +276,7 @@ export function MarkdownBody({
             id={chunk.id}
             provenance={chunk.provenance}
             body={chunk.body}
+            fan={fan}
           />
         ),
       )}

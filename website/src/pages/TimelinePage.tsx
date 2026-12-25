@@ -1,7 +1,7 @@
 import { MarkdownBody } from "../components/MarkdownBody";
 import { Reveal } from "../components/Reveal";
-import { StatusBadge } from "../components/StatusBadge";
 import { ERA_ORDER, getDoc, lore } from "../lib/lore";
+import { toFanMarkdown } from "../lib/fan-copy";
 
 export function TimelinePage() {
   const events = lore.documents.filter((doc) => doc.type === "event");
@@ -20,16 +20,13 @@ export function TimelinePage() {
             <Reveal key={eraId} as="li" className="timeline-era" delay={index * 60}>
               <div className="timeline-marker" />
               <div>
-                <p className="mono">{eraId}</p>
-                <h2>{era?.title ?? eraId}</h2>
+                <h2>{era?.title ?? "Era"}</h2>
                 {era ? <p>{era.excerpt}</p> : null}
                 <div className="stack">
                   {eraEvents.map((event) => (
                     <article key={event.id} className="paper">
-                      <StatusBadge status={event.status} />
-                      <p className="mono">{event.id}</p>
                       <h3>{event.title}</h3>
-                      <MarkdownBody source={event.body} skipTitle />
+                      <MarkdownBody source={toFanMarkdown(event.body)} skipTitle fan />
                     </article>
                   ))}
                 </div>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/sitemap.xml
+Sitemap: https://nexus-chronicles.apps.grok.bot/sitemap.xml

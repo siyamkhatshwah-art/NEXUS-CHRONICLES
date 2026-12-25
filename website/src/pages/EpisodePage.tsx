@@ -3,13 +3,13 @@ import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
 import { SlidingPills } from "../components/SlidingPills";
 import { getDoc } from "../lib/lore";
+import { toFanMarkdown } from "../lib/fan-copy";
 import { MEDIA } from "../lib/media";
 
 const EP01_DOCS = [
   ["story-s3-ep01-treatment-001", "Treatment"],
   ["story-s3-ep01-scene-outline-001", "Scene outline"],
   ["story-s3-ep01-screenplay-001", "Screenplay"],
-  ["story-s3-ep01-audit-001", "Audit log"],
 ] as const;
 
 export function EpisodePage() {
@@ -57,7 +57,7 @@ export function EpisodePage() {
         </div>
       </SlidingPills>
       <article className="paper tab-stage" key={selected.id}>
-        <MarkdownBody source={selected.body} skipTitle />
+        <MarkdownBody source={toFanMarkdown(selected.body)} skipTitle fan />
       </article>
       <p>
         <Link to="/story">Back to seasons</Link>
