@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { getDoc } from "../lib/lore";
+import { useReducedMotion } from "../lib/motion";
 
 const REDACTION =
   /:::redaction\s+id="([^"]+)"\s+provenance="([^"]+)"\s*\n([\s\S]*?)\n:::/g;
@@ -160,15 +161,49 @@ function RedactionBlock({
   provenance: string;
   body: string;
 }) {
-  const [open, setOpen] = useState(false);
+  const reduced = useReducedMotion();
+  const [phase, setPhase] = useState<"sealed" | "revealing" | "open" | "resealing">(
+    "sealed",
+  );
+  const open = phase === "open" || phase === "resealing";
+
+  const toggle = () => {
+    if (phase === "revealing" || phase === "resealing") return;
+    if (phase === "open") {
+      if (reduced) {
+        setPhase("sealed");
+        return;
+      }
+      setPhase("resealing");
+      window.setTimeout(() => setPhase("sealed"), 520);
+      return;
+    }
+    if (reduced) {
+      setPhase("open");
+      return;
+    }
+    setPhase("revealing");
+    window.setTimeout(() => setPhase("open"), 640);
+  };
+
+  const label =
+    phase === "open"
+      ? "Reseal redaction"
+      : phase === "revealing"
+        ? "Declassifying…"
+        : phase === "resealing"
+          ? "Resealing…"
+          : "Inspect redaction";
+
   return (
-    <aside className={`redaction ${open ? "open" : ""}`} data-redaction={id}>
+    <aside className={`redaction ${phase}`} data-redaction={id}>
       <div className="redaction-bar">
         <span className="mono">{id}</span>
-        <button type="button" onClick={() => setOpen((value) => !value)}>
-          {open ? "Reseal redaction" : "Inspect redaction"}
+        <button type="button" onClick={toggle}>
+          {label}
         </button>
       </div>
+      <span className="redaction-sweep" aria-hidden="true" />
       {open ? (
         <div className="redaction-body">
           <p className="provenance mono">Provenance: {provenance}</p>

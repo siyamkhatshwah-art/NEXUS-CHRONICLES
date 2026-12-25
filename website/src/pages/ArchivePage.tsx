@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
+import { useTilt } from "../hooks/useTilt";
 import { lore, searchDocs } from "../lib/lore";
 
 const folders = [
@@ -17,6 +19,25 @@ const folders = [
   "archive",
   "experimental",
 ];
+
+function ArchiveResult({
+  to,
+  children,
+  delay,
+}: {
+  to: string;
+  children: ReactNode;
+  delay: number;
+}) {
+  const tilt = useTilt<HTMLAnchorElement>();
+  return (
+    <Reveal delay={delay}>
+      <Link className="result tilt-card" to={to} {...tilt}>
+        {children}
+      </Link>
+    </Reveal>
+  );
+}
 
 export function ArchivePage() {
   const [query, setQuery] = useState("");
@@ -53,15 +74,15 @@ export function ArchivePage() {
       </div>
       <p className="mono">{results.length} records</p>
       <div className="stack">
-        {results.slice(0, 40).map((doc) => (
-          <Link key={doc.id} className="result" to={`/archive/${doc.id}`}>
+        {results.slice(0, 40).map((doc, index) => (
+          <ArchiveResult key={doc.id} to={`/archive/${doc.id}`} delay={Math.min(index, 8) * 35}>
             <StatusBadge status={doc.status} />
             <h3>{doc.title}</h3>
             <p>{doc.excerpt}</p>
             <span className="mono">
               {doc.id} · {doc.path}
             </span>
-          </Link>
+          </ArchiveResult>
         ))}
       </div>
       {results.length > 40 ? (
@@ -72,12 +93,16 @@ export function ArchivePage() {
         <h2>Controlled redactions</h2>
         <p>These blocks are indexed from repository Markdown. Open a record to inspect provenance.</p>
         <div className="stack">
-          {redactions.map(({ doc, redaction }) => (
-            <Link key={redaction.id} className="result" to={`/archive/${doc.id}`}>
+          {redactions.map(({ doc, redaction }, index) => (
+            <ArchiveResult
+              key={redaction.id}
+              to={`/archive/${doc.id}`}
+              delay={index * 40}
+            >
               <span className="mono">{redaction.id}</span>
               <h3>{doc.title}</h3>
               <p>Provenance: {redaction.provenance}</p>
-            </Link>
+            </ArchiveResult>
           ))}
         </div>
       </section>

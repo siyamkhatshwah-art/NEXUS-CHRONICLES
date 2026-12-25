@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
+import { SlidingPills } from "../components/SlidingPills";
 import { StatusBadge } from "../components/StatusBadge";
 import { getDoc } from "../lib/lore";
 import { MEDIA } from "../lib/media";
@@ -39,21 +40,26 @@ export function EpisodePage() {
         Pre-ZIP Integration draft. Pending reconciliation with the Season 2/3 ZIP
         packages.
       </p>
-      <div className="tab-row" role="tablist" aria-label="Episode 1 package documents">
-        {EP01_DOCS.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={selected.id === id}
-            className={selected.id === id ? "chip active" : "chip"}
-            onClick={() => setParams({ doc: id })}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <article className="paper">
+      <SlidingPills
+        className="tab-row"
+        activeKey={selected.id}
+      >
+        <div role="tablist" aria-label="Episode 1 package documents" className="tab-row-inner">
+          {EP01_DOCS.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={selected.id === id}
+              className={selected.id === id ? "chip active" : "chip"}
+              onClick={() => setParams({ doc: id })}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </SlidingPills>
+      <article className="paper tab-stage" key={selected.id}>
         <StatusBadge status={selected.status} />
         <p className="mono">{selected.path}</p>
         <MarkdownBody source={selected.body} skipTitle />

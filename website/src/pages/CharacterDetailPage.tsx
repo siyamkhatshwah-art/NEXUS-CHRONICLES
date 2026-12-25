@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
+import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
 import { FEATURED_CHARACTER_IDS, getDoc } from "../lib/lore";
 import { characterArt } from "../lib/media";
@@ -28,9 +29,9 @@ export function CharacterDetailPage() {
   return (
     <div className="page">
       {art ? (
-        <div className="detail-hero">
+        <Reveal className="detail-hero">
           <MediaCard asset={art} featured />
-        </div>
+        </Reveal>
       ) : (
         <div className="cast-fallback detail-fallback" aria-hidden="true">
           {doc.title.slice(0, 1)}

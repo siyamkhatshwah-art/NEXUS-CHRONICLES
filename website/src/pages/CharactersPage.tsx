@@ -1,12 +1,48 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
+import { useTilt } from "../hooks/useTilt";
 import {
   FEATURED_CHARACTER_IDS,
   displayTitle,
   getDoc,
 } from "../lib/lore";
 import { characterArt } from "../lib/media";
+
+function DossierCard({
+  id,
+  title,
+  excerpt,
+  status,
+  delay,
+}: {
+  id: string;
+  title: string;
+  excerpt: string;
+  status: string;
+  delay: number;
+}) {
+  const tilt = useTilt<HTMLAnchorElement>();
+  const art = characterArt(id);
+  return (
+    <Reveal delay={delay}>
+      <Link className="card cast-card tilt-card" to={`/characters/${id}`} {...tilt}>
+        {art ? (
+          <img src={art.src} alt={art.title} />
+        ) : (
+          <div className="cast-fallback" aria-hidden="true">
+            {title.slice(0, 1)}
+          </div>
+        )}
+        <StatusBadge status={status} />
+        <h3>{title}</h3>
+        <p>{excerpt}</p>
+        <span className="mono">{id}</span>
+      </Link>
+    </Reveal>
+  );
+}
 
 export function CharactersPage() {
   const [query, setQuery] = useState("");
@@ -49,24 +85,16 @@ export function CharactersPage() {
         </select>
       </div>
       <div className="card-grid">
-        {filtered.map((doc) => {
-          const art = characterArt(doc.id);
-          return (
-            <Link key={doc.id} className="card cast-card" to={`/characters/${doc.id}`}>
-              {art ? (
-                <img src={art.src} alt={art.title} />
-              ) : (
-                <div className="cast-fallback" aria-hidden="true">
-                  {displayTitle(doc).slice(0, 1)}
-                </div>
-              )}
-              <StatusBadge status={doc.status} />
-              <h3>{displayTitle(doc)}</h3>
-              <p>{doc.excerpt}</p>
-              <span className="mono">{doc.id}</span>
-            </Link>
-          );
-        })}
+        {filtered.map((doc, index) => (
+          <DossierCard
+            key={doc.id}
+            id={doc.id}
+            title={displayTitle(doc)}
+            excerpt={doc.excerpt}
+            status={doc.status}
+            delay={index * 50}
+          />
+        ))}
       </div>
       {filtered.length === 0 ? <p>No dossiers match that filter.</p> : null}
     </div>

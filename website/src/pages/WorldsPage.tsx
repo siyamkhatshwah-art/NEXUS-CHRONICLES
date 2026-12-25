@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
+import { Reveal } from "../components/Reveal";
+import { SlidingPills } from "../components/SlidingPills";
 import { StatusBadge } from "../components/StatusBadge";
 import { CORE_FACTION_IDS, WORLD_IDS, getDoc } from "../lib/lore";
 import { MEDIA } from "../lib/media";
@@ -23,26 +25,31 @@ export function WorldsPage() {
       </header>
 
       <section className="showcase-pair worlds-showcase">
-        <MediaCard asset={MEDIA.archiveCitadel} featured />
-        <MediaCard asset={MEDIA.vaelDistrict} featured />
+        <Reveal>
+          <MediaCard asset={MEDIA.archiveCitadel} featured />
+        </Reveal>
+        <Reveal delay={80}>
+          <MediaCard asset={MEDIA.vaelDistrict} featured />
+        </Reveal>
       </section>
 
       <section>
         <h2>Worlds</h2>
-        <div className="chip-row">
+        <SlidingPills className="chip-row" activeKey={worldId}>
           {worlds.map((doc) => (
             <button
               key={doc.id}
               type="button"
+              aria-selected={doc.id === worldId}
               className={doc.id === worldId ? "chip active" : "chip"}
               onClick={() => setWorldId(doc.id)}
             >
               {doc.title}
             </button>
           ))}
-        </div>
+        </SlidingPills>
         {world ? (
-          <article className="paper">
+          <article className="paper tab-stage" key={world.id}>
             <StatusBadge status={world.status} />
             <h3>{world.title}</h3>
             <MarkdownBody source={world.body} skipTitle />
@@ -56,20 +63,21 @@ export function WorldsPage() {
           Each faction is shown with its legitimate objective, internal
           disagreement, and moral limitation as recorded in the repository.
         </p>
-        <div className="chip-row">
+        <SlidingPills className="chip-row" activeKey={factionId}>
           {factions.map((doc) => (
             <button
               key={doc.id}
               type="button"
+              aria-selected={doc.id === factionId}
               className={doc.id === factionId ? "chip active" : "chip"}
               onClick={() => setFactionId(doc.id)}
             >
               {doc.title}
             </button>
           ))}
-        </div>
+        </SlidingPills>
         {faction ? (
-          <article className="paper">
+          <article className="paper tab-stage" key={faction.id}>
             <StatusBadge status={faction.status} />
             <p className="mono">{faction.id}</p>
             <h3>{faction.title}</h3>

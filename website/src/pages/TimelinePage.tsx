@@ -1,4 +1,5 @@
 import { MarkdownBody } from "../components/MarkdownBody";
+import { Reveal } from "../components/Reveal";
 import { StatusBadge } from "../components/StatusBadge";
 import { ERA_ORDER, getDoc, lore } from "../lib/lore";
 
@@ -12,11 +13,11 @@ export function TimelinePage() {
         <h1>Era-ordered event timeline</h1>
       </header>
       <ol className="timeline">
-        {ERA_ORDER.map((eraId) => {
+        {ERA_ORDER.map((eraId, index) => {
           const era = getDoc(eraId);
           const eraEvents = events.filter((event) => event.eraId === eraId);
           return (
-            <li key={eraId} className="timeline-era">
+            <Reveal key={eraId} as="li" className="timeline-era" delay={index * 60}>
               <div className="timeline-marker" />
               <div>
                 <p className="mono">{eraId}</p>
@@ -33,7 +34,7 @@ export function TimelinePage() {
                   ))}
                 </div>
               </div>
-            </li>
+            </Reveal>
           );
         })}
       </ol>

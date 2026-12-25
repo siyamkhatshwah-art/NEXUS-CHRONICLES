@@ -55,7 +55,7 @@ export function HeroReel() {
         <source src={MEDIA.heroLoop} type="video/mp4" />
       </video>
       <div className="hero-vignette" />
-      <div className="hero-copy">
+      <div className="hero-copy hero-enter">
         <p className="kicker mono">Nexus Chronicles · Continuity Archive</p>
         <h1>If reality can be rewritten, who has the right to decide which version survives?</h1>
         <p className="lede">

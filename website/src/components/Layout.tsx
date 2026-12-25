@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { LightboxProvider } from "./Lightbox";
+import { ScrollProgress } from "./ScrollProgress";
+import { SlidingPills } from "./SlidingPills";
 
 const links = [
   ["/", "Portal"],
@@ -36,7 +38,7 @@ export function Layout() {
           >
             Menu
           </button>
-          <nav className={open ? "nav open" : "nav"}>
+          <SlidingPills className={open ? "nav open" : "nav"} activeKey={location.pathname}>
             {links.map(([to, label]) => (
               <NavLink
                 key={to}
@@ -47,10 +49,13 @@ export function Layout() {
                 {label}
               </NavLink>
             ))}
-          </nav>
+          </SlidingPills>
+          <ScrollProgress />
         </header>
         <main className={home ? "main main-home" : "main"}>
-          <Outlet />
+          <div key={location.pathname} className="route-stage">
+            <Outlet />
+          </div>
         </main>
         <footer className="footer">
           <p>
