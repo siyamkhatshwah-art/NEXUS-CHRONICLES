@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/sitemap.xml

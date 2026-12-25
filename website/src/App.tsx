@@ -14,6 +14,7 @@ import { TimelinePage } from "./pages/TimelinePage";
 import { TrailersPage } from "./pages/TrailersPage";
 import { WorldsPage } from "./pages/WorldsPage";
 import { OverturePage } from "./pages/OverturePage";
+import { routerBasename } from "./lib/asset";
 
 function HashOvertureRedirect() {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ function HashOvertureRedirect() {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename()}>
       <HashOvertureRedirect />
       <Routes>
         <Route path="/overture" element={<OverturePage />} />

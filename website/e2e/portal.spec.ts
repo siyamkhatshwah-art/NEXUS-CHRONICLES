@@ -95,7 +95,7 @@ test("homepage is a franchise portal without wiki chrome", async ({ page }) => {
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "/media/hero-poster.jpg",
+    "https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/media/hero-poster.jpg",
   );
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
     "content",

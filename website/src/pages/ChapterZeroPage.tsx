@@ -1,29 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { assetUrl } from "../lib/asset";
 import { createRainEngine } from "../lib/rain-audio";
 
 const PANELS = [
   {
-    src: "/media/manga/manga-ch0-p1.webp",
+    src: assetUrl("media/manga/manga-ch0-p1.webp"),
     title: "Panel 1 — Acoustic rain",
     caption:
       "LOWER CISTERN WARD (ANNEX 14) · VAEL · 04:22. The Engine of Echoes turns around a vacant Narrative Throne. She does not hear weather. She hears sequence.",
   },
   {
-    src: "/media/manga/manga-ch0-p2.webp",
+    src: assetUrl("media/manga/manga-ch0-p2.webp"),
     title: "Panel 2 — The seam",
     caption:
       "Kuroh holds a living seam above the rain-dark city. A seam is not a flaw in the world. It is the place where someone refused to let a lie seal shut.",
   },
   {
-    src: "/media/manga/manga-ch0-p3.webp",
+    src: assetUrl("media/manga/manga-ch0-p3.webp"),
     title: "Panel 3 — Recognition Debt",
     caption:
       "I haven't lost the facts of you. ALL SOUND DROPS OUT. NOT MUFFLED. EXCISED.",
     silence: true,
   },
   {
-    src: "/media/manga/manga-ch0-p4.webp",
+    src: assetUrl("media/manga/manga-ch0-p4.webp"),
     title: "Panel 4 — The omitted plate",
     caption:
       "Veyra Nul lifts the omitted plate. You kept the facts of her, Kuroh. Now ask who kept the facts of you.",

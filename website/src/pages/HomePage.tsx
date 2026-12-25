@@ -5,6 +5,7 @@ import { MediaCard } from "../components/MediaCard";
 import { PremierePlayer } from "../components/PremierePlayer";
 import { Reveal } from "../components/Reveal";
 import { LENS_COPY } from "../lib/lens-copy";
+import { assetUrl } from "../lib/asset";
 import { GALLERY, MEDIA } from "../lib/media";
 import { useLens } from "../components/lens-context";
 
@@ -92,7 +93,7 @@ export function HomePage() {
           </Reveal>
           <Reveal delay={80}>
             <Link className="chapter-teaser-art" to="/chapter-0">
-              <img src="/media/manga/manga-ch0-p3.webp" alt="Saelith in the Chapter 0 prologue" />
+              <img src={assetUrl("media/manga/manga-ch0-p3.webp")} alt="Saelith in the Chapter 0 prologue" />
             </Link>
           </Reveal>
         </div>

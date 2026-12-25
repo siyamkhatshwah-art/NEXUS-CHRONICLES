@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { assetUrl } from "../lib/asset";
 import { createOvertureAudio } from "../lib/overture-audio";
 import { OvertureEngine, type OvertureMode } from "../lib/overture-engine";
 import { useReducedMotion } from "../lib/motion";
@@ -12,11 +13,11 @@ const LINES = [
 ];
 
 const FRAMES = [
-  { src: "/media/char-kuroh.webp", card: "THE FACTS REMAIN." },
-  { src: "/media/char-saelith.webp", card: "THE WARMTH DOES NOT." },
-  { src: "/media/char-veyra-nul.webp", card: "WHAT A STORY EXCLUDES STILL SHAPES WHAT REMAINS." },
-  { src: "/media/char-chronicler.webp", card: "THE CHRONICLER CANNOT CREATE TRUTH." },
-  { src: "/media/ep01-facts-of-you.webp", card: "SEASON 3 — THE UNWRITTEN TESTIMONY" },
+  { src: assetUrl("media/char-kuroh.webp"), card: "THE FACTS REMAIN." },
+  { src: assetUrl("media/char-saelith.webp"), card: "THE WARMTH DOES NOT." },
+  { src: assetUrl("media/char-veyra-nul.webp"), card: "WHAT A STORY EXCLUDES STILL SHAPES WHAT REMAINS." },
+  { src: assetUrl("media/char-chronicler.webp"), card: "THE CHRONICLER CANNOT CREATE TRUTH." },
+  { src: assetUrl("media/ep01-facts-of-you.webp"), card: "SEASON 3 — THE UNWRITTEN TESTIMONY" },
 ];
 
 type Act = "bell" | "engine" | "hairline" | "title" | "frames" | "end";
