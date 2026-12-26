@@ -1,25 +1,32 @@
+---
+id: bible-world-history-001
+type: bible
+status: tier-a-canon
+---
+
 # World History
 
-## Age of Unity
-Nexus existed as a single civilization.
+Reconciled to the modular chronology. The early era list is archived at [[legacy-bible-world-history-001]].
 
-## Age of Discovery
-Echoes and Axioms were first studied.
+Governing era order: [[chronology-index-001]].
 
-## Age of Convergence
-Competing philosophies emerged around reality manipulation.
+## Pre-Archive Age
+Poorly attested span before organized Archivist study. The Great Rewrite Cycle predates surviving states. The Engine of Echoes predates known civilization.
 
-## The Fracture
-Reality shattered and the realms separated.
+## First Archivists Era
+The First Archivists study the Engine and invent witness protocols.
 
-## Age of Realms
-Shinra, Kyoka and Kaizoku evolved independently.
+## Age of the Ancient Nexus Empire
+Nexus unifies. Echoes and Axioms are studied. The Archive Ascendant is founded.
 
-## Hidden Age
-The Chronicler began altering history.
+## Archive Ascendant Era
+Archive law formalizes continuity stewardship. Six Thrones operate. The Narrative Throne remains vacant.
 
-## Echo Wars
-The realms collide once more.
+## Fracture Era
+Visible continuity failure. Nexus fragments into Shinra, Kyoka, and Kaizoku. Echo Scars persist.
 
-## Final Rewrite
-The conclusion of the original saga.
+## Current Narrative Era
+The Age of Realms and the Hidden Age of record alteration. Season 1 and Season 2 are staged here. Later seasons are not settled history until approved.
+
+## Archived naming
+The early list used **Echo Wars** and **Final Rewrite** as saga-closing ages. Those labels remain in the archive and are not the working Season 3 title.

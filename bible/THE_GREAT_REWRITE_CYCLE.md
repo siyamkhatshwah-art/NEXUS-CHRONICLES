@@ -1,3 +1,9 @@
+---
+id: bible-great-rewrite-cycle-001
+type: bible
+status: tier-0-canon
+---
+
 # The Great Rewrite Cycle
 
 ## Canon Status

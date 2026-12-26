@@ -1,3 +1,9 @@
+---
+id: bible-ancient-nexus-empire-001
+type: bible
+status: tier-a-canon
+---
+
 # Ancient Nexus Empire
 
 ## Canon Status

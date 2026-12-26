@@ -1,3 +1,9 @@
+---
+id: char-saelith-prime-001
+type: character
+status: tier-a-canon
+---
+
 # Saelith — The Silent Flame: Prime Dossier
 
 ## Canon Status
@@ -65,6 +71,8 @@ She opposes continuity imposed without consent.
 Uses timing, positioning, and causal interruption rather than raw force.
 
 ## Six Season Arc
+Provenance note: this arc was written for the earlier six-season architecture. The working plan is Seasons 1–3. The notes remain until a creator decision revises them.
+
 Season 1: Conceals impossible patterns around Kuroh.
 Season 2: Exposes false legitimacy.
 Season 3: Faces consequences of displaced catastrophes.

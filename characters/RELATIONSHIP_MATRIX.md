@@ -1,3 +1,9 @@
+---
+id: char-relationship-matrix-001
+type: character-index
+status: tier-a-canon
+---
+
 # Relationship Matrix
 
 ## Canon Status
@@ -68,6 +74,13 @@ Both challenge the narrative assigned to them.
 
 ---
 
+## Riven
+Status: Roadmap-Aligned / Pending ZIP Merge. See [[char-riven-prime-001]].
+
+No relationship type is confirmed in prior repository canon. Riven must not be written as a device whose only function is to validate Kuroh.
+
+---
+
 ## The Chronicler ↔ The Last Reader
 Relationship Type: Official Continuity vs Independent Witness
 
@@ -106,11 +119,15 @@ Vacant Narrative Throne
 
 # Long-Term Emotional Arcs
 
+These six-season notes were written before the working Seasons 1–3 plan. They are retained pending a creator decision and are not silently rewritten.
+
 Season 1: Formation
 Season 2: Trust
 Season 3: Division
 Season 4: Isolation
 Season 5: Reconciliation
 Season 6: Final Choice
+
+Working Season 3 title: **The Unwritten Testimony**. See [[story-season-3-index-001]].
 
 Relationships remain a primary driver of character growth throughout the saga.

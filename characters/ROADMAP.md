@@ -1,3 +1,9 @@
+---
+id: char-roadmap-001
+type: roadmap
+status: roadmap-aligned-pending
+---
+
 # Character Roadmap
 
 ## Generation One

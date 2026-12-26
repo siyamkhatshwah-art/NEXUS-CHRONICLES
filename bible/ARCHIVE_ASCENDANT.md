@@ -1,3 +1,9 @@
+---
+id: bible-archive-ascendant-001
+type: bible
+status: tier-0-canon
+---
+
 # Archive Ascendant
 
 ## Motto

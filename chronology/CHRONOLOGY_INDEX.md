@@ -10,7 +10,7 @@ tags:
 # Chronology Index
 
 ## Authority Chain
-Bible → Systems → Worlds → Characters → Story
+Tier-0 Bible → Systems → Worlds/Factions → Characters → Chronology/Events → Story → Presentation
 
 ## Era Order
 1. Pre-Archive Age (`era-pre-archive-001`)

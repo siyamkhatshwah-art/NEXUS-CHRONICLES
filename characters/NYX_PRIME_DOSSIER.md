@@ -1,3 +1,9 @@
+---
+id: char-nyx-prime-001
+type: character
+status: tier-a-canon
+---
+
 # Nyx — Prime Dossier
 
 ## Canon Status
@@ -19,6 +25,8 @@ Injury to Nyx becomes geographic or historical damage.
 Reality versus personhood.
 
 ## Six Season Arc
+Provenance note: written for the earlier six-season architecture; retained pending creator review.
+
 Chooses finite embodiment over becoming a replacement Engine.
 
 ## Guardrails

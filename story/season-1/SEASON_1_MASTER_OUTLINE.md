@@ -1,3 +1,9 @@
+---
+id: story-s1-outline-001
+type: story
+status: tier-a-canon
+---
+
 # Season 1: The Fracture
 
 ## Canon Status

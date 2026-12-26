@@ -1,3 +1,9 @@
+---
+id: website-roadmap-001
+type: roadmap
+status: presentation
+---
+
 # Website Roadmap
 Phase 1: Lore Portal
 Phase 2: Interactive Map
