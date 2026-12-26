@@ -1,33 +1,44 @@
 ---
 id: char-riven-prime-001
 type: character
-status: roadmap-aligned-pending
+title: Riven — Prime Dossier
+status: tier-a-canon
+canon_status: canon
+version: 2.0.0
+related_documents:
+  - faction-vael-crown-001
+  - canon-decision-memo-001
+  - system-echo-axiom-v3-001
+last_reviewed: 2026-12-26
 ---
 
 # Riven — Prime Dossier
 
 ## Canon Status
-**Roadmap-Aligned / Pending ZIP Merge.**
+Tier 3 Character Canon (`canon`). Locked under [[canon-decision-memo-001]]. Do not invent an Axiom for Riven.
 
-Riven is named in prior repository canon only as a Generation One character in `characters/ROADMAP.md`. No prime dossier, Axiom, faction, or season arc existed on `main` at `f9bdbb4`.
+## Role
+Abdicated monarch of the **Vael Crown** (`[[faction-vael-crown-001]]`) and ideological counterweight on constructed legitimacy.
 
-## Prior repository canon
-- Name: Riven
-- Generation One roster, alongside Kuroh, Saelith, Orion, Nyx, Mei, Dante, and Zarek.
+## Axiom
+**Unconfirmed (intentional in-universe mystery).**
 
-## Roadmap-derived / Pending ZIP Merge
-The integration audit lists Riven among Season 3 threads with little or no repository support. No ability, allegiance, or relationship is confirmed.
+No verified witness, Archive registry, or surviving Crown record confirms whether Riven possesses an Axiom, conceals a sealed expression, or held Vael together without personal Axiom power at all. That silence is a deliberate in-universe mystery.
 
-Until ZIP merge or creator approval:
+## Principle
+Legitimacy may be constructed if it prevents larger civil collapse — yet every constructed shelter collects its cost from the excluded.
 
-- Do not invent an Axiom for Riven.
-- Do not assign Riven to a core faction.
-- Do not place Riven in a settled Season 1–2 scene.
-- Website presentation must badge this dossier as pending.
+## Narrative Debt
+Constructed legitimacy shifts instability onto omitted records and uncounted residents until the civic foundation fractures.
+
+## Relationship To Kuroh
+Institutional stability versus lived truth. Riven stands as an ideological counterweight with his own civic burden, never merely a foil to validate Kuroh.
+
+## Opening Trilogy & Larger Saga Arc
+- **Opening Trilogy (Seasons 1–3):** Envoys from Vael Crown appear in Season 1 (*The Fracture*); Riven stands at the center of Season 2 (*The Constructed Crown*), facing accountability for Vael's buried Shelter records rather than burning the city; his abdication shapes Vael's post-Crown fallout in Season 3 (*The Unwritten Testimony*).
+- **Later Cosmological Saga (Seasons 4–6):** Unmapped later seasons of the six-season cosmological saga.
 
 ## Guardrails
-Any future Riven material must obey [[system-echo-axiom-v3-001]] and [[canon-governance-001]].
-
-## Provenance
-- `characters/ROADMAP.md`
-- `REPOSITORY_INTEGRATION_AUDIT.md` §9 and §11
+- Riven's Axiom remains intentionally unconfirmed in-universe.
+- Any power associated with Riven remains bound by [[system-echo-axiom-v3-001]]: Claim, Anchor, Witness, Boundary, and Debt.
+- Constructed legitimacy cannot erase Narrative Debt, rewrite completed death, or manufacture retroactive consent.

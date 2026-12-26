@@ -58,19 +58,21 @@ This period transformed Nexus into the most advanced civilization in history.
 
 # The Engine of Echoes
 
-## Purpose
-The Engine of Echoes was constructed to stabilize and study reality.
+## Imperial Infrastructure Around the Engine
+The Engine of Echoes predates the Ancient Nexus Empire; it is a wound in reality, not a machine Nexus built or a mana source (see [[bible-engine-of-echoes-001]]).
 
-The Engine was never intended as a weapon.
+Nexus civilization constructed research, containment, and Archive infrastructure around the Engine to stabilize and study reality. That imperial infrastructure was never intended as a weapon.
 
-It served as:
+The Engine complex served as:
 - Research center
 - Reality anchor
 - Archive infrastructure core
-- Axiom calibration system
+- Axiom calibration facility
 
 ## Consequences
-The Engine accelerated understanding of reality but also exposed anomalies that later contributed to the Fracture.
+Imperial infrastructure around the Engine accelerated understanding of reality, while also exposing anomalies and contradiction strain that later contributed to the Fracture.
+
+Early wording that described the Engine itself as Nexus-constructed is archived at [[legacy-bible-ancient-nexus-empire-001]].
 
 ---
 
@@ -187,7 +189,7 @@ The Ancient Nexus Empire left behind:
 - Echo research
 - Axiom theory
 - Ancient artifacts
-- The Engine of Echoes
+- Imperial infrastructure built around the Engine of Echoes (the Engine itself predates Nexus)
 - The Seven Pillars framework
 
 Most surviving civilizations unknowingly depend on systems created during the Nexus period.

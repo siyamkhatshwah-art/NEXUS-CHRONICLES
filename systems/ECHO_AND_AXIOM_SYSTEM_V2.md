@@ -23,7 +23,7 @@ last_reviewed: 2026-12-25
 Governing framework: [[system-echo-axiom-v3-001]].
 Superseded predecessor: [[system-echo-axiom-v1-001]].
 
-V2 remains compatible supporting reference for Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms. Where V2 and V3 differ in authority, V3 governs after creator lock; until then V3 itself remains `under-review`.
+V2 remains compatible supporting reference for Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms. Where V2 and V3 differ in authority, [[system-echo-axiom-v3-001]] governs as locked Tier 1 canon ([[canon-decision-memo-001]]).
 
 ## Design Mandate
 
@@ -122,4 +122,4 @@ The Narrative Throne remains vacant awaiting the Last Reader.
 
 This document must remain compatible with Archive Ascendant and Ancient Nexus Empire canon.
 
-The Engine of Echoes is a stabilization and research system rather than a mana generator.
+The Engine of Echoes predates Nexus as a wound in reality and is not a mana generator.

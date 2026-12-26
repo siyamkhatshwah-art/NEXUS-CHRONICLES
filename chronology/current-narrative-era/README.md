@@ -2,6 +2,8 @@
 id: era-current-narrative-001
 type: era-index
 status: tier-a-canon
+canon_status: canon
+last_reviewed: 2026-12-26
 ---
 # Current Narrative Era
-Season 1 and Season 2 events occur here. Future seasons are not settled history until approved.
+The active story era of the Opening Trilogy (Seasons 1–3: *The Fracture*, *The Constructed Crown*, and *The Unwritten Testimony*). Seasons 4–6 remain unmapped later seasons of the six-season cosmological saga.

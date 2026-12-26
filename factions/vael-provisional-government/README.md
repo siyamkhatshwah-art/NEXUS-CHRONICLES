@@ -1,53 +1,24 @@
 ---
 id: faction-vael-provisional-001
 type: faction
-title: Vael Provisional Government
-status: roadmap-aligned-pending
-canon_status: under-review
-version: 2.0.0
+title: Vael Provisional Government (Superseded Alias)
+status: superseded
+canon_status: superseded
+superseded_by: faction-vael-crown-001
+version: 3.0.0
 related_documents:
   - faction-vael-crown-001
   - faction-index-001
+  - canon-decision-memo-001
 dependencies:
   - faction-vael-crown-001
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 ---
 
-# Vael Provisional Government
+# Vael Provisional Government (Superseded Alias)
 
-**Roadmap-Aligned / Pending ZIP Merge.** `canon_status`: `under-review`.
+**Superseded by [[faction-vael-crown-001]] (**Vael Crown**).** Locked under [[canon-decision-memo-001]].
 
-## 14-field profile
+`Vael Crown` is the single canonical faction name across canon files and the portal. Where Season 3 draft scenes depict Vael's post-abdication interim civic administration following Riven's fall in Season 2 (*The Constructed Crown*), that interim municipal authority is part of the **Vael Crown** faction theater, not a separate faction.
 
-| Field | Record |
-|---|---|
-| ID | `faction-vael-provisional-001` |
-| Official name | Vael Provisional Government |
-| Origin | Roadmap public name for the same Vael political theater recorded in repository canon as Vael Crown. |
-| Ideology | Provisional order is a shelter, not a verdict. See [[faction-vael-provisional-ideology-001]]. |
-| Leadership | Not separately established. Do not invent a Season 3 cabinet. |
-| Structure | Provisional public authority layered over the committed Vael Crown record. |
-| Territory | Vael. |
-| Resources | Provisional civic order. |
-| Political objectives | Hold a survivable public order when continuity is failing. |
-| Alliances | Not separately established. |
-| Rivalries | Not separately established beyond the Vael continuity conflict. |
-| Historical involvement | Roadmap / Episode 1 presentation layer. Pending ZIP merge. |
-| Current status | `under-review`. Not a second government. |
-| Narrative relevance | Public-facing name used by later development material. |
-
-The development roadmap names this core faction the Vael Provisional Government. Prior repository canon names the Season 2 continuity-shelter monarchy **Vael Crown** ([[faction-vael-crown-001]]).
-
-Until creator ZIP merge or an explicit naming decision:
-
-- Treat Vael Crown as the committed repository record.
-- Treat Vael Provisional Government as the roadmap public title for the same political theater.
-- Do not invent a second government, succession crisis, or Season 3 cabinet.
-
-## Legitimate objective (from Vael Crown canon)
-
-Hold a survivable public order when continuity is failing.
-
-## Moral limitations
-
-Provisional authority is not truth, not the Narrative Throne, and not permission to erase witnesses.
+This file remains at its path for cross-reference continuity and historical provenance only. See [[faction-vael-crown-001]] and [[faction-index-001]].

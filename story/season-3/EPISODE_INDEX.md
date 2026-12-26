@@ -1,14 +1,14 @@
 ---
 id: story-s3-episode-index-001
 type: story
-status: roadmap-aligned-pending
+status: tier-a-canon
+canon_status: canon
+last_reviewed: 2026-12-26
 ---
 
 # Season 3 Episode Index — The Unwritten Testimony
 
-Status: **Roadmap-Aligned / Pending ZIP Merge**.
-
-Official roadmap titles for the twelve-episode cour:
+Official twelve-episode titles for Season 3 (*The Unwritten Testimony*; superseded legacy title: *Echo Wars*):
 
 1. The Facts of You — package: [[story-s3-ep01-index-001]]
 2. The Voices Under Glass
@@ -23,4 +23,4 @@ Official roadmap titles for the twelve-episode cour:
 11. The Survivable Account
 12. The Right to Remain
 
-Episode 1 has a completed script-development package. Episodes 2–12 carry roadmap titles; full scripts remain pending ZIP merge. See [[story-season-3-index-001]].
+Episode 1 has a drafted script-development package. Episodes 2–12 carry official titles only; full scripts remain unwritten. See [[story-season-3-index-001]].

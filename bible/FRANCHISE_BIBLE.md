@@ -4,16 +4,17 @@ type: bible
 title: Nexus Chronicles Franchise Bible
 status: tier-0-canon
 canon_status: canon
-version: 2.0.0
+version: 3.0.0
 related_documents:
   - bible-cosmology-dependency-index-001
   - canon-hierarchy-001
+  - canon-decision-memo-001
   - timeline-season-architecture-001
 dependencies:
   - bible-great-rewrite-cycle-001
   - bible-engine-of-echoes-001
   - bible-seven-chroniclers-001
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 ---
 
 # Nexus Chronicles Franchise Bible
@@ -23,11 +24,11 @@ last_reviewed: 2026-12-25
 - Unique Document ID: `bible-franchise-bible-001`
 - Title: Nexus Chronicles Franchise Bible
 - Canon Status: `canon`
-- Version: 2.0.0
-- Related Documents: [[bible-cosmology-dependency-index-001]], [[canon-hierarchy-001]], [[timeline-season-architecture-001]]
+- Version: 3.0.0
+- Related Documents: [[bible-cosmology-dependency-index-001]], [[canon-hierarchy-001]], [[canon-decision-memo-001]], [[timeline-season-architecture-001]]
 - Dependencies: [[bible-great-rewrite-cycle-001]], [[bible-engine-of-echoes-001]], [[bible-seven-chroniclers-001]]
-- Last Reviewed Date: 2026-12-25
-- Change History: 2026-12-25 — expanded to the 13-section authoritative index. Early six-season text remains at [[legacy-bible-franchise-bible-001]].
+- Last Reviewed Date: 2026-12-26
+- Change History: 2026-12-26 — locked the 3-season Opening Trilogy inside the 6-season cosmological saga, promoted Echo/Axiom V3 to governing Tier 1 canon, standardized Vael Crown, and framed Riven's Axiom as an intentional in-universe mystery ([[canon-decision-memo-001]]). Early draft archived at [[legacy-bible-franchise-bible-001]].
 
 This is the central index. Detail lives in the linked Tier 0–5 documents. Presentation may summarize this file. It may not replace it.
 
@@ -56,7 +57,7 @@ The Fracture is not a Rewrite. The Great Rewrite Cycle is older and larger than 
 - **Shinra** — Realm of Will. See [[world-shinra-001]].
 - **Kyoka** — memory and continuity pressures. See [[world-kyoka-001]].
 - **Kaizoku** — bounded dream and route pressures. See [[world-kaizoku-001]].
-- **Nexus Core** — heart of the original civilization; the Engine of Echoes was discovered beneath it. See [[world-nexus-core-001]].
+- **Nexus Core** — heart of the original civilization; the Engine of Echoes predates Nexus beneath it. See [[world-nexus-core-001]].
 - **Void** — associated with regions after the Fracture and with memory of erased realities. See [[world-void-001]].
 
 The modular chronology is [[chronology-index-001]].
@@ -64,7 +65,7 @@ The modular chronology is [[chronology-index-001]].
 ## 5. Cosmological Laws
 
 - The Seventh / Narrative Throne remains vacant. It cannot be inherited, appointed, or granted. It may only be recognized. See [[bible-seven-chroniclers-001]].
-- The Engine of Echoes is a wound in reality that reconciles contradictions. It is not a mana source. See [[bible-engine-of-echoes-001]].
+- The Engine of Echoes predates Nexus as a wound in reality that reconciles contradictions. It is not a Nexus-built machine or mana source. See [[bible-engine-of-echoes-001]].
 - The Great Rewrite Cycle reorganizes reality. It does not simply destroy existence. See [[bible-great-rewrite-cycle-001]].
 - The Modern Chronicler is not the lawful Seventh Chronicler. The Chronicler cannot create truth or control the Cycle.
 
@@ -76,9 +77,9 @@ Verified turning points are registered in [[event-index-001]]. Dates are relativ
 
 ## 7. Power System Authority
 
-Governing writeup: [[system-echo-axiom-v3-001]] (`under-review` / roadmap-aligned pending creator lock).
-Supporting baseline: [[system-echo-axiom-v2-001]] (superseded as governing text; preserved for reference).
-Superseded stub: [[system-echo-axiom-v1-001]].
+Governing Tier 1 canon: [[system-echo-axiom-v3-001]] (`canon`).
+Superseded reference baseline: [[system-echo-axiom-v2-001]] (`superseded`).
+Superseded early stub: [[system-echo-axiom-v1-001]] (`superseded`).
 
 Power is a claim about reality. Activation requires Claim, Anchor, Witness, Boundary, and Debt.
 
@@ -86,37 +87,42 @@ Power is a claim about reality. Activation requires Claim, Anchor, Witness, Boun
 
 Prime dossiers govern identity. Current featured lives include Kuroh, Saelith, Orion, Nyx, Veyra Nul, the Modern Chronicler, and Riven.
 
-- Kuroh is not automatically the Last Reader.
+- Kuroh's nature remains unconfirmed in Season 1; he is not declared the Last Reader.
 - Saelith perceives causal rhythm; she does not hear the future as settled fact.
-- Nyx is a finite embodied witness and cannot replace the Engine.
+- Nyx is a finite embodied reality witness and cannot replace mortal agency or the Engine.
 - Veyra Nul is a discarded corrective continuity and cannot invalidate present lives.
 - The Modern Chronicler is not the lawful Seventh Chronicler.
-- Riven remains roadmap-aligned / pending ZIP merge where repository canon is silent.
+- Riven's Axiom remains intentionally unconfirmed in-universe; no verified witness record confirms whether he wields one.
 
 ## 9. Faction Hierarchy
 
-Core modular factions: Archive Ascendant, Witness Collective, Red Margin Conclave, and Vael Crown / Vael Provisional Government. See [[faction-index-001]].
+Core Archive-era factions: **Archive Ascendant**, **Vael Crown**, **Witness Collective**, and **Red Margin Conclave**. See [[faction-index-001]].
+
+**Vael Crown** is the locked canonical faction name (`[[faction-vael-crown-001]]`); the earlier roadmap alias *Vael Provisional Government* (`[[faction-vael-provisional-001]]`) is `superseded` as a separate faction name.
 
 Early stubs Astral Choir, Crimson Covenant, Freeborn Armada, and Voidborn are archived historical concepts, not active core factions.
 
-## 10. Timeline Architecture
+## 10. Saga and Timeline Architecture
 
-See [[timeline-season-architecture-001]].
+See [[timeline-season-architecture-001]] and [[canon-decision-memo-001]].
 
-### Honest Season 3 naming reconciliation
+Nexus Chronicles is structured as a **3-season Opening Trilogy inside a larger 6-season cosmological saga**:
 
-Two Season 3 titles exist in the repository record. Neither is silently erased.
+| Part | Season | Canonical Title | Status |
+|---|---|---|---|
+| **Opening Trilogy** | Season 1 | **The Fracture** | Locked 12-episode cour adapting the six core arcs (`[[story-s1-index-001]]`) |
+| **Opening Trilogy** | Season 2 | **The Constructed Crown** | Locked title (`[[story-s2-index-001]]`); arc design drafted |
+| **Opening Trilogy** | Season 3 | **The Unwritten Testimony** | Locked title (`[[story-season-3-index-001]]`); Episode 1 drafted, Episodes 2–12 titles only |
+| **Later Cosmological Saga** | Seasons 4–6 | *Unmapped later seasons* | Retained as the outer cosmological horizon (early working placeholders *The Silent Timeline*, *Fall of Nexus*, *The Last Rewrite* are not locked scripts) |
 
-| Title | Source | Current handling |
-|---|---|---|
-| **The Unwritten Testimony** | Master Roadmap / Season 3 index | Current active screenplay track. Status: `under-review` / roadmap-aligned. Episode 1 **The Facts of You** is Pre-ZIP Integration. |
-| **Echo Wars** | Early six-season architecture | Documented historical / archived title. Preserved at [[legacy-timelines-season-architecture-001]] and [[legacy-bible-franchise-bible-001]]. Pending final creator lock. |
+### Superseded / legacy season titles
 
-Season 1 is **The Fracture**. Season 2 appears as **The False King** in the earlier repository season architecture and as **The Constructed Crown** in the later arc design. Both titles remain recorded until a creator decision locks one public name.
+- **"The False King"** (early Season 2 title) — `superseded` / legacy. Replaced by **The Constructed Crown**.
+- **"Echo Wars"** (early Season 3 title) — `superseded` / legacy. Replaced by **The Unwritten Testimony**. Archived at [[legacy-timelines-season-architecture-001]] and [[legacy-bible-franchise-bible-001]].
 
 ## 11. Canon Governance
 
-Authority: [[canon-policy-001]] and [[canon-hierarchy-001]].
+Authority: [[canon-policy-001]], [[canon-hierarchy-001]], and [[canon-decision-memo-001]].
 Continuity: [[continuity-rules-001]].
 Retcons: [[retcon-policy-001]].
 Statuses: [[document-status-policy-001]].
@@ -139,6 +145,6 @@ See [[system-echo-axiom-v3-001]] and [[continuity-rules-001]].
 
 - New material must declare an ID, `canon_status`, and dependencies.
 - Lower tiers may dramatize higher tiers. They may not redefine them.
-- Roadmap and Pre-ZIP material stays labelled until creator lock.
+- Unwritten later seasons (Seasons 4–6) and unwritten Season 3 Episodes 2–12 stay honestly marked rather than invented by implication.
 - Superseded text is archived, not erased.
 - The website reads this repository. It does not keep a second lore bible.

@@ -70,15 +70,18 @@ She opposes continuity imposed without consent.
 ## Combat Discipline
 Uses timing, positioning, and causal interruption rather than raw force.
 
-## Six Season Arc
-Provenance note: this arc was written for the earlier six-season architecture. The working plan is Seasons 1–3. The notes remain until a creator decision revises them.
+## Six-Season Saga Arc
+Framed across the locked **3-season Opening Trilogy** (*The Fracture*, *The Constructed Crown*, *The Unwritten Testimony*) inside the larger **6-season cosmological saga** (Seasons 4–6 remain unmapped later seasons; see [[timeline-season-architecture-001]]).
 
-Season 1: Conceals impossible patterns around Kuroh.
-Season 2: Exposes false legitimacy.
-Season 3: Faces consequences of displaced catastrophes.
-Season 4: Learns to act without prediction.
-Season 5: Balances competing futures.
-Season 6: Trusts others to choose freely.
+### Opening Trilogy (Seasons 1–3)
+- Season 1 (*The Fracture*): Conceals impossible patterns around Kuroh.
+- Season 2 (*The Constructed Crown*): Exposes false legitimacy.
+- Season 3 (*The Unwritten Testimony*): Faces consequences of displaced catastrophes.
+
+### Later Cosmological Saga (Seasons 4–6 — Unmapped Horizons)
+- Season 4: Learns to act without prediction.
+- Season 5: Balances competing futures.
+- Season 6: Trusts others to choose freely.
 
 ## Guardrails
 - Cannot create truth.

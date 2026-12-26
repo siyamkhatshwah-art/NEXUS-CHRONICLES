@@ -16,10 +16,19 @@ const REQUIRED_GOVERNANCE = [
   "governance/CANON_POLICY.md",
   "governance/CANON_HIERARCHY.md",
   "governance/CANON_CHANGELOG.md",
+  "governance/CANON_DECISION_MEMO.md",
   "governance/CONTINUITY_RULES.md",
   "governance/RETCON_POLICY.md",
   "governance/DOCUMENT_STATUS_POLICY.md",
   "governance/CONTRIBUTOR_GUIDELINES.md",
+];
+const CANONICAL_AUTHORITY_CHAIN =
+  "Tier 0 Bible → Tier 1 Systems → Tier 2 Worlds/Factions → Tier 3 Characters → Tier 4 Chronology/Events → Tier 5 Story → Tier 6 Presentation";
+const AUTHORITY_CHAIN_FILES = [
+  "governance/CANON_HIERARCHY.md",
+  "governance/CANON_GOVERNANCE.md",
+  "factions/FACTION_INDEX.md",
+  "chronology/CHRONOLOGY_INDEX.md",
 ];
 const PUBLIC_EXCLUSIONS = [
   "REPOSITORY_INTEGRATION_AUDIT.md",
@@ -115,6 +124,42 @@ for (const doc of docs) {
     status !== "superseded"
   ) {
     errors.push(`${doc.relative} must declare canon_status: superseded`);
+  }
+  if (doc.relative === "systems/ECHO_AND_AXIOM_SYSTEM_V3.md" && status !== "canon") {
+    errors.push(`${doc.relative} must declare canon_status: canon (promoted Tier 1 canon)`);
+  }
+  if (doc.relative === "factions/vael-crown/README.md" && status !== "canon") {
+    errors.push(`${doc.relative} must declare canon_status: canon`);
+  }
+  if (
+    doc.relative === "factions/vael-provisional-government/README.md" &&
+    status !== "superseded"
+  ) {
+    errors.push(`${doc.relative} must declare canon_status: superseded`);
+  }
+  if (doc.relative === "timelines/SEASON_ARCHITECTURE.md" && status !== "canon") {
+    errors.push(`${doc.relative} must declare canon_status: canon`);
+  }
+  if (
+    AUTHORITY_CHAIN_FILES.includes(doc.relative) &&
+    !doc.body.includes(CANONICAL_AUTHORITY_CHAIN)
+  ) {
+    errors.push(
+      `${doc.relative} must state the canonical authority chain: ${CANONICAL_AUTHORITY_CHAIN}`,
+    );
+  }
+  if (
+    doc.relative === "bible/ANCIENT_NEXUS_EMPIRE.md" &&
+    /Engine of Echoes was constructed/i.test(doc.body)
+  ) {
+    errors.push(`${doc.relative} contradicts Tier 0 canon by claiming the Engine was constructed`);
+  }
+  if (
+    (doc.relative === "story/season-1/SEASON_1_MASTER_OUTLINE.md" ||
+      doc.relative === "story/season-1/SEASON_1_EPISODE_GUIDE.md") &&
+    /Episodes 23-26|Episode 26:/i.test(doc.body)
+  ) {
+    errors.push(`${doc.relative} still contains superseded 26-episode Season 1 numbering`);
   }
 }
 

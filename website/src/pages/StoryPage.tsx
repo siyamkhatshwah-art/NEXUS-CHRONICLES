@@ -59,9 +59,9 @@ export function StoryPage() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="kicker mono">3-season anime saga</p>
+        <p className="kicker mono">Opening trilogy · 6-season cosmological saga</p>
         <h1>Seasons 1–3</h1>
-        <p>The Fracture, The Constructed Crown, and The Unwritten Testimony. Chapter 0 and Season 3 Episode 1 are readable now. Later Season 3 episodes are titles only.</p>
+        <p>The Opening Trilogy — The Fracture (12 episodes), The Constructed Crown, and The Unwritten Testimony — inside a larger six-season cosmological saga. Chapter 0 and Season 3 Episode 1 are readable now; later Season 3 episodes are titles only, and Seasons 4–6 remain unmapped.</p>
       </header>
 
       <SlidingPills className="chip-row" activeKey={view}>

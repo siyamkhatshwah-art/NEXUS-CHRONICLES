@@ -31,5 +31,8 @@ Archived: 25 December 2026.
 | `legacy-factions-voidborn-001` | `factions/VOIDBORN.md` | Unindexed early faction guided by Nyx. |
 | `legacy-timelines-season-architecture-001` | `timelines/SEASON_ARCHITECTURE.md` | Six-season Echo Wars naming. |
 | `legacy-timelines-master-timeline-001` | `timelines/MASTER_TIMELINE.md` | Early linear saga ending that skipped modular chronology. |
+| `legacy-story-s1-master-outline-001` | `story/SEASON_1_MASTER_OUTLINE.md` | Early 26-episode Season 1 outline superseded by the locked 12-episode cour. |
+| `legacy-story-s1-episode-guide-001` | `story/SEASON_1_EPISODE_GUIDE.md` | Early 26-episode Season 1 guide superseded by the locked 12-episode cour. |
+| `legacy-bible-ancient-nexus-empire-001` | `bible/ANCIENT_NEXUS_EMPIRE.md` | Early phrasing claimed the Engine of Echoes was constructed by Nexus rather than predating Nexus as a wound. |
 
-Live files at the original paths have been reconciled. See [[canon-changelog-001]].
+Live files at the original paths have been reconciled. See [[canon-changelog-001]] and [[canon-decision-memo-001]].

@@ -24,12 +24,10 @@ Every opened route removes a safeguard.
 ## Relationship To Kuroh
 Freedom versus responsibility.
 
-## Six Season Arc
-Provenance note: written for the earlier six-season architecture; retained pending creator review.
+## Six-Season Saga Arc
+Framed across the locked **3-season Opening Trilogy** (*The Fracture*, *The Constructed Crown*, *The Unwritten Testimony*) inside the larger **6-season cosmological saga** (Seasons 4–6 remain unmapped later seasons; see [[timeline-season-architecture-001]]).
 
-From escape artist to someone willing to remain and build a future.
-
-Roadmap-derived / Pending ZIP Merge: Orion's pre-Fracture vessel is named in the integration audit as a Season 3 thread and is not yet documented in repository canon.
+From escape artist in the Opening Trilogy to someone willing to remain and build a future across the larger six-season saga.
 
 ## Guardrails
 Cannot create possibilities from nothing or avoid consequences indefinitely.

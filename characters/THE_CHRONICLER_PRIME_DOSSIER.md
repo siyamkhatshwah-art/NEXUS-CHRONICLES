@@ -101,15 +101,18 @@ The Last Reader represents independent memory beyond official continuity.
 
 The Chronicler initially seeks recruitment and later containment.
 
-## Season Architecture
-Provenance note: this six-season architecture predates the working Seasons 1–3 plan. Season 3 in the working plan is **The Unwritten Testimony**. These notes remain until a creator decision revises them.
+## Six-Season Saga Architecture
+Framed across the locked **3-season Opening Trilogy** (*The Fracture*, *The Constructed Crown*, *The Unwritten Testimony*) inside the larger **6-season cosmological saga** (Seasons 4–6 remain unmapped later seasons; see [[timeline-season-architecture-001]]).
 
-Season 1: Hidden influence.
-Season 2: Legitimacy through continuity.
-Season 3: Public emergence.
-Season 4: Missing Archivist revelations.
-Season 5: The Kindly Version.
-Season 6: Final Edition and Last Rewrite.
+### Opening Trilogy (Seasons 1–3)
+- Season 1 (*The Fracture*): Hidden influence (unnamed on-screen).
+- Season 2 (*The Constructed Crown*): Legitimacy through continuity.
+- Season 3 (*The Unwritten Testimony*): Public emergence.
+
+### Later Cosmological Saga (Seasons 4–6 — Unmapped Horizons)
+- Season 4: Missing Archivist revelations.
+- Season 5: The Kindly Version.
+- Season 6: Final Edition and Last Rewrite.
 
 ## Guardrails
 - The Chronicler is not the Seventh Throne.
@@ -126,4 +129,4 @@ Compatible with:
 - THE_GREAT_REWRITE_CYCLE.md
 - THE_ENGINE_OF_ECHOES.md
 - THE_SEVEN_CHRONICLERS.md
-- ECHO_AND_AXIOM_SYSTEM_V2.md
+- ECHO_AND_AXIOM_SYSTEM_V3.md (governing Tier 1 canon; V2 superseded)

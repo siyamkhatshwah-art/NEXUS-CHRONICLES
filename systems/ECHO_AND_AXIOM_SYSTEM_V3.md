@@ -2,36 +2,33 @@
 id: system-echo-axiom-v3-001
 type: system
 title: Echo and Axiom System V3
-status: roadmap-aligned-pending
-canon_status: under-review
+status: tier-1-canon
+canon_status: canon
 supersedes:
   - system-echo-axiom-v1-001
   - system-echo-axiom-v2-001
 compatible_with:
   - system-echo-axiom-v2-001
-version: 3.0.0
+version: 3.1.0
 related_documents:
   - system-echo-axiom-v1-001
   - system-echo-axiom-v2-001
   - bible-engine-of-echoes-001
+  - canon-decision-memo-001
 dependencies:
   - bible-great-rewrite-cycle-001
   - bible-engine-of-echoes-001
   - bible-seven-chroniclers-001
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 ---
 
 # Echo and Axiom System V3
 
 ## Canon Status
 
-`under-review` / roadmap-aligned. This is the current governing writeup pending creator lock. It is not silently promoted to settled Tier 0 merely because it codifies restrictions already stated in the Bible.
+**Tier 1 Governing Canon (`canon`).** Promoted and locked under [[canon-decision-memo-001]].
 
-The absolute restrictions below remain binding because they are already constitutional in [[bible-seven-chroniclers-001]], [[bible-engine-of-echoes-001]], and [[bible-great-rewrite-cycle-001]]. V3's packaging of those restrictions stays honest about review status.
-
-V3 remains compatible with [[system-echo-axiom-v2-001]]: Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms.
-
-V1 is `superseded`. V2 is the superseded baseline prior to V3 and is preserved for reference.
+V1 (`[[system-echo-axiom-v1-001]]`) and V2 (`[[system-echo-axiom-v2-001]]`) are `superseded` and preserved for reference. V3 carries forward the compatible foundations of V2 (Echoes, Axioms, Expressions, Narrative Debt, Echo Scars, the Twelve Prime Axioms, and Forbidden Axioms) and governs all power mechanics across the franchise.
 
 ## Ten-point ability specification
 
@@ -128,4 +125,4 @@ This document must remain compatible with:
 - Interpretation matters.
 - Consequences persist as Echo Scars.
 - Character choice remains more important than raw power.
-- The Engine of Echoes is not a mana source.
+- The Engine of Echoes predates Nexus as a wound in reality and is not a mana source.

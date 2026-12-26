@@ -1,8 +1,12 @@
 ---
 id: faction-vael-provisional-ideology-001
 type: document
-status: tier-a-canon
+status: superseded
+canon_status: superseded
+superseded_by: faction-vael-crown-ideology-001
+last_reviewed: 2026-12-26
 ---
 
-# Ideology
-Provisional order is a shelter, not a verdict. Pending ZIP merge; aligned to Vael Crown's committed ideology that legitimacy may be constructed if it prevents larger civil collapse.
+# Ideology (Superseded Alias)
+
+Superseded by [[faction-vael-crown-ideology-001]] (**Vael Crown**). See [[canon-decision-memo-001]].

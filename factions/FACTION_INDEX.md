@@ -4,17 +4,18 @@ type: faction-index
 title: Faction Index
 status: tier-a-canon
 canon_status: canon
-version: 2.0.0
+version: 3.0.0
 related_documents:
   - faction-archive-001
   - faction-witness-001
   - faction-red-margin-001
   - faction-vael-crown-001
   - faction-vael-provisional-001
+  - canon-decision-memo-001
 dependencies:
   - bible-archive-ascendant-001
   - canon-hierarchy-001
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 ---
 
 # Faction Index
@@ -24,33 +25,38 @@ last_reviewed: 2026-12-25
 - Unique Document ID: `faction-index-001`
 - Title: Faction Index
 - Canon Status: `canon`
-- Version: 2.0.0
-- Related Documents: [[faction-archive-001]], [[faction-witness-001]], [[faction-red-margin-001]], [[faction-vael-crown-001]], [[faction-vael-provisional-001]]
+- Version: 3.0.0
+- Related Documents: [[faction-archive-001]], [[faction-witness-001]], [[faction-red-margin-001]], [[faction-vael-crown-001]], [[faction-vael-provisional-001]], [[canon-decision-memo-001]]
 - Dependencies: [[bible-archive-ascendant-001]], [[canon-hierarchy-001]]
-- Last Reviewed Date: 2026-12-25
-- Change History: 2026-12-25 — reconciled the four early stubs with the four core modular factions.
+- Last Reviewed Date: 2026-12-26
+- Change History: 2026-12-26 — standardized **Vael Crown** as the canonical faction name, marked *Vael Provisional Government* `superseded` as a separate faction title, and unified the authority chain ([[canon-decision-memo-001]]).
 
 ## Authority Chain
 
-Tier 0 Bible → Tier 1 Systems → Tier 2 Worlds/Factions → Tier 3 Characters → Tier 4 Chronology/Events → Tier 5 Story → Tier 6 Presentation
+**Tier 0 Bible → Tier 1 Systems → Tier 2 Worlds/Factions → Tier 3 Characters → Tier 4 Chronology/Events → Tier 5 Story → Tier 6 Presentation**
 
-## Core modular factions
+## Core Archive-era factions
 
-These four active factions cover the committed political and continuity conflict. Each profile carries the 14 required fields.
+These four active factions govern the committed political and continuity conflict. Each profile carries the 14 required fields.
 
 | ID | Official name | `canon_status` |
 |---|---|---|
 | [[faction-archive-001]] | Archive Ascendant | `canon` |
+| [[faction-vael-crown-001]] | Vael Crown | `canon` |
 | [[faction-witness-001]] | Witness Collective | `canon` |
 | [[faction-red-margin-001]] | Red Margin Conclave | `canon` |
-| [[faction-vael-crown-001]] | Vael Crown | `canon` |
-| [[faction-vael-provisional-001]] | Vael Provisional Government | `under-review` |
 
-Vael Crown is the committed repository name for the continuity-shelter monarchy. Vael Provisional Government is the roadmap public name for the same political theater. Both records remain until a creator decision locks one public title. They are not two separate governments.
+## Superseded faction alias
+
+| ID | Superseded name | `canon_status` | Superseded by |
+|---|---|---|---|
+| [[faction-vael-provisional-001]] | Vael Provisional Government | `superseded` | [[faction-vael-crown-001]] (**Vael Crown**) |
+
+**Vael Crown** is the locked canonical faction name. Any post-abdication interim civic administration in Vael remains part of Vael Crown's political theater rather than a separate faction.
 
 ## Early faction stubs
 
-The early files are historical concepts, not active core factions. They stay `archived` pending creator re-integration. Original wording is preserved under `archive/legacy-drafts/`.
+The early files are historical concepts, not active core factions. They stay `archived` unless explicitly re-integrated by creator decision. Original wording is preserved under `archive/legacy-drafts/`.
 
 | ID | Official name | `canon_status` | Why archived |
 |---|---|---|---|
@@ -61,6 +67,6 @@ The early files are historical concepts, not active core factions. They stay `ar
 
 ## Reconciliation
 
-The early stubs assigned the four leads to unrelated faction names. Committed canon instead places those characters inside the later modular conflict: Archive stewardship, independent witness, omitted testimony, and Vael's continuity shelter. The early names are not deleted. They are not treated as current organizations.
+The early stubs assigned the four leads to unrelated faction names. Committed canon instead places those characters inside the four-faction modular conflict: Archive stewardship, Vael Crown's continuity shelter, independent witness, and omitted testimony. The early names are preserved with provenance and are not treated as current organizations.
 
 Factions may apply canon rules. They may not redefine the Rewrite Cycle, Engine of Echoes, or Echo/Axiom framework.
