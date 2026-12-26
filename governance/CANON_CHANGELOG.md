@@ -4,14 +4,15 @@ type: changelog
 title: Canon Changelog
 status: governance
 canon_status: canon
-version: 1.1.0
+version: 1.2.0
 related_documents:
   - canon-policy-001
   - canon-hierarchy-001
   - canon-governance-001
+  - canon-decision-memo-001
 dependencies:
   - canon-policy-001
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 ---
 
 # Canon Changelog
@@ -21,11 +22,22 @@ last_reviewed: 2026-12-25
 - Unique Document ID: `canon-changelog-001`
 - Title: Canon Changelog
 - Canon Status: `canon`
-- Version: 1.1.0
-- Related Documents: [[canon-policy-001]], [[canon-hierarchy-001]], [[canon-governance-001]]
+- Version: 1.2.0
+- Related Documents: [[canon-policy-001]], [[canon-hierarchy-001]], [[canon-governance-001]], [[canon-decision-memo-001]]
 - Dependencies: [[canon-policy-001]]
-- Last Reviewed Date: 2026-12-25
-- Change History: 2026-12-25 — added the consolidation pass below.
+- Last Reviewed Date: 2026-12-26
+- Change History: 2026-12-26 — recorded owner canon lock ([[canon-decision-memo-001]]).
+
+## 2026-12-26 — Owner Canon Lock (`canon-decision-memo-001`)
+
+- Added [[canon-decision-memo-001]] recording the owner's locked canon decisions.
+- **Saga structure locked:** 3-season Opening Trilogy (Season 1 *The Fracture*, Season 2 *The Constructed Crown*, Season 3 *The Unwritten Testimony*) inside a larger 6-season cosmological saga (Seasons 4–6 retained as unmapped later seasons in the bible and character dossiers). Marked earlier titles *"The False King"* (Season 2) and *"Echo Wars"* (Season 3) `superseded` / legacy across active docs.
+- **Season 1 length locked at 12 episodes:** Reconciled `story/season-1/SEASON_1_MASTER_OUTLINE.md`, `story/season-1/SEASON_1_EPISODE_GUIDE.md`, and `story/season-1/README.md` to the 12-episode cour adapting the six core arcs. Archived the earlier 26-episode drafts at [[legacy-story-s1-master-outline-001]] and [[legacy-story-s1-episode-guide-001]].
+- **Riven's Axiom:** Locked as an intentional in-universe mystery in [[char-riven-prime-001]], [[char-relationship-matrix-001]], and portal copy, removing placeholder wording without inventing an Axiom.
+- **Vael Crown standardized:** Locked **Vael Crown** (`[[faction-vael-crown-001]]`) as the single canonical faction name across canon files, story bridge/Episode 1 docs, and the portal. Marked [[faction-vael-provisional-001]] (`Vael Provisional Government`) `superseded` as a separate faction title.
+- **Echo/Axiom V3 promoted:** Promoted [[system-echo-axiom-v3-001]] to governing Tier 1 canon (`canon`), removing `under-review` / provisional flags; kept V1 (`[[system-echo-axiom-v1-001]]`) and V2 (`[[system-echo-axiom-v2-001]]`) `superseded`.
+- **Tier 0 consistency & authority chain:** Reconciled `bible/ANCIENT_NEXUS_EMPIRE.md` so the Engine of Echoes predates Nexus as a wound in reality (archived earlier Engine-construction wording at [[legacy-bible-ancient-nexus-empire-001]]). Standardized the single 7-tier authority chain wording across `governance/CANON_HIERARCHY.md`, `governance/CANON_GOVERNANCE.md`, `factions/FACTION_INDEX.md`, and `chronology/CHRONOLOGY_INDEX.md`.
+- **Validation updated:** Extended `scripts/validate-canon.mjs` to enforce the Canon Decision Memo, Echo/Axiom V3 promotion, Vael Crown standardization, Season 1 12-episode lock, Engine-wound consistency, and unified authority chain.
 
 ## 2026-12-25 — Governance and franchise consolidation
 

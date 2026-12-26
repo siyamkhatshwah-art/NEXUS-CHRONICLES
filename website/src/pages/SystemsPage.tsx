@@ -22,7 +22,6 @@ const stages = [
 
 export function SystemsPage() {
   const v3 = getDoc("system-echo-axiom-v3-001");
-  const v2 = getDoc("system-echo-axiom-v2-001");
   const [requirement, setRequirement] = useState(0);
   const [stage, setStage] = useState(0);
 
@@ -94,13 +93,6 @@ export function SystemsPage() {
       {v3 ? (
         <article className="paper">
           <MarkdownBody source={toFanMarkdown(v3.body)} skipTitle fan />
-        </article>
-      ) : null}
-
-      {v2 ? (
-        <article className="paper">
-          <h2>Supporting V2 framework</h2>
-          <MarkdownBody source={toFanMarkdown(v2.body)} skipTitle fan />
         </article>
       ) : null}
     </div>

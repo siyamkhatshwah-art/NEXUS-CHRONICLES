@@ -82,7 +82,7 @@ export const CAST: CastProfile[] = [
     shortName: "Riven",
     role: "Abdicated Monarch",
     alignment: "antagonist",
-    ability: "No confirmed Axiom",
+    ability: "Unconfirmed (intentional in-universe mystery)",
     debt: "Constructed legitimacy collects its cost from the excluded",
     epithet: "Legitimacy may be constructed if it prevents larger civil collapse.",
     stageFocal: "35% 18%",

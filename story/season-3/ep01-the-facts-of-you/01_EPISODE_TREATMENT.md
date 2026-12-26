@@ -28,7 +28,7 @@ In the fractured civic aftermath of Vael's legitimacy crisis, Kuroh must stop a 
 - **Central Season Question:** *"What does society owe people whose histories were excluded from official reality?"*
 - **Episode 1 Question:** *When only the facts survive—without warmth, consent, or official recognition—what makes a life or a bond still real?*
 - **Thematic Mirror:**
-  - **Macro (Civic):** Vael's Provisional Government and the Archive Ascendant want to bury Annex 14's omitted families to keep today's city from tearing itself apart. The Red Margin Conclave wants to force recognition even if it collapses the ceiling on today's residents.
+  - **Macro (Civic):** Vael Crown's post-abdication interim civic authority and the Archive Ascendant want to bury Annex 14's omitted families to keep today's city from tearing itself apart. The Red Margin Conclave wants to force recognition even if it collapses the ceiling on today's residents.
   - **Micro (Personal):** Saelith's **Recognition Debt** turns her relationship with Kuroh into a perfect, bloodless archive entry—all dates, measurements, and tactical habits intact, all emotional resonance hollowed out. Kuroh must confront whether he loves Saelith enough to stay beside a version of her that only remembers the *facts* of him, without trying to force or erase the debt.
 
 ---
@@ -36,7 +36,7 @@ In the fractured civic aftermath of Vael's legitimacy crisis, Kuroh must stop a 
 ## 3. Plot Architecture (A / B / C Plots)
 
 ### A-Plot: The Cistern Row Testimony & Recognition Debt (Kuroh + Saelith)
-- **Setup:** Six weeks after the Vael Crown crisis, Vael is governed by an uneasy **Vael Provisional Government**. In the rain-soaked **Lower Cistern Ward (Annex 14)**, the **Witness Collective** opens a public oral-history table. An elderly water-gauge keeper, **Maren Kel**, presents a brass municipal ration-plate and a child's copper whistle belonging to her daughter **Tessa**—a daughter who does not exist in Vael's post-Shelter civil registry.
+- **Setup:** Six weeks after Riven's abdication, **Vael Crown** operates through an uneasy post-abdication interim civic administration. In the rain-soaked **Lower Cistern Ward (Annex 14)**, the **Witness Collective** opens a public oral-history table. An elderly water-gauge keeper, **Maren Kel**, presents a brass municipal ration-plate and a child's copper whistle belonging to her daughter **Tessa**—a daughter who does not exist in Vael's post-Shelter civil registry.
 - **Personal Fracture:** Kuroh and Saelith arrive to monitor Echo pressure. Saelith operates with immaculate tactical precision—recalling Kuroh's exact breathing cadence, his left-knuckle scar, and the date of their first fight—yet flinches at nothing and warms to nothing. Her **Causality Song** Narrative Debt has also stripped ambient warmth from her soundscape: rain on tin registers as dry metronomic pressure-ticks.
 - **Escalation:** When **Archive Ascendant** Senior Archivist **Cassian Vore** moves to seal Annex 14's records as *"Level II Echo Contamination,"* **Red Margin Conclave** organizer **Daro Venn** hijacks the Cistern Hall acoustic relay with 47 omitted ration-plates, activating a bounded **Echo/Axiom V3** expression (*Marginalia Bleed*) that projects the excluded annex's structural scars into the crowded hall—threatening a **Stage I–II Contradiction Cascade** that will collapse the vault onto 120 living citizens.
 - **Climax:** Kuroh uses **Hairline** (perception only) to find the artificial seam coupling genuine human testimony to the Conclave's stolen Archive relay coil, then executes **First Severance** to separate the record from the weapon. Saelith uses **Counterbeat** and **Displaced Refrain** to delay the falling masonry by four heartbeats and redirect the collapse into the flooded spillway—paying a devastating, permanent **Auditory Debt** that steals her last surviving memory of how Kuroh's voice sounded before the Rewrite.
@@ -44,7 +44,7 @@ In the fractured civic aftermath of Vael's legitimacy crisis, Kuroh must stop a 
 
 ### B-Plot: Four-Way Faction Friction Over Disclosure
 - **Archive Ascendant (Senior Archivist Cassian Vore):** Invokes *Preservation before certainty* and Archive Law (Level II containment). Secretly acting on an unsigned **Continuity Advisory** written in the cold, clinical syntax of **The Chronicler's** continuity intelligence—unaware (or unwilling to admit) that the protocol's mandate has expired.
-- **Vael Provisional Government (Commissioner Seren Hal):** Terrified that disclosing 14,000 omitted Shelter records will ignite a civil war over property, marriages, and citizenship. Operates on Vael's core doctrine: *Legitimacy may be constructed if it prevents larger civil collapse.*
+- **Vael Crown — Interim Civic Administration (Commissioner Seren Hal):** Terrified that disclosing 14,000 omitted Shelter records will ignite a civil war over property, marriages, and citizenship. Operates on Vael Crown's core doctrine: *Legitimacy may be constructed if it prevents larger civil collapse.*
 - **Witness Collective (Stenographer Lira Osen):** Refuses to let the Archive seal Maren's testimony behind Gray/Black classifications. Insists on open, multi-witness verification (*No single account should monopolize truth*).
 - **Red Margin Conclave (Daro Venn):** Gives voice to the excluded without becoming a cartoon villain. His creed (*Excluded does not mean unreal; recognition does not automatically mean restoration*) collides with his own desperation when Kuroh forces him to face the living people his cascade would crush.
 
@@ -83,7 +83,7 @@ In the fractured civic aftermath of Vael's legitimacy crisis, Kuroh must stop a 
 ## 6. Pre-ZIP Continuity Bridge Assumptions (Flagged for Siya's Review)
 
 Because the Season 2 and Season 3 ZIP packages are not yet committed to GitHub (`REPOSITORY_INTEGRATION_AUDIT.md`, §11), the following bridge details are marked **Draft / Pending ZIP Reconciliation**:
-1. **Transition from Vael Crown to Vael Provisional Government:** Assumed to be the direct civic fallout of Season 2's Vael Crown legitimacy conflict (`factions/vael-crown/README.md`).
+1. **Vael Crown's Post-Abdication Interim Civic Administration:** Assumed to be the direct civic fallout of Season 2's Vael Crown legitimacy conflict (`factions/vael-crown/README.md`).
 2. **Origin of Saelith's Recognition Debt:** Referenced obliquely as the cost of the Season 2 finale's displaced catastrophe (without inventing contradictory specifics that might clash with the Season 2 ZIP).
 3. **Kuroh's Abilities:** Strictly limited to verified Season 1 canon (**Hairline** = perception only; **First Severance** = separation only), updated to enforce all five **Echo/Axiom V3** requirements.
 4. **Orion's Pre-Fracture Vessel:** Named *The Uncounted* as a working draft name; easy to swap once the Season 2/3 ZIPs confirm its canonical name.

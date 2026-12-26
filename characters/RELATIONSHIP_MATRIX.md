@@ -75,9 +75,9 @@ Both challenge the narrative assigned to them.
 ---
 
 ## Riven
-Status: Roadmap-Aligned / Pending ZIP Merge. See [[char-riven-prime-001]].
+See [[char-riven-prime-001]].
 
-No relationship type is confirmed in prior repository canon. Riven must not be written as a device whose only function is to validate Kuroh.
+Riven represents institutional stability built on constructed legitimacy in Vael Crown (`[[faction-vael-crown-001]]`). Riven's Axiom remains intentionally unconfirmed in-universe. Riven must not be written as a device whose only function is to validate Kuroh.
 
 ---
 
@@ -119,15 +119,16 @@ Vacant Narrative Throne
 
 # Long-Term Emotional Arcs
 
-These six-season notes were written before the working Seasons 1–3 plan. They are retained pending a creator decision and are not silently rewritten.
+Framed across the locked **3-season Opening Trilogy** inside the larger **6-season cosmological saga** ([[timeline-season-architecture-001]]). Seasons 4–6 remain unmapped later seasons.
 
-Season 1: Formation
-Season 2: Trust
-Season 3: Division
-Season 4: Isolation
-Season 5: Reconciliation
-Season 6: Final Choice
+### Opening Trilogy (Seasons 1–3)
+- Season 1 (*The Fracture*): Formation
+- Season 2 (*The Constructed Crown*): Trust
+- Season 3 (*The Unwritten Testimony*): Division
 
-Working Season 3 title: **The Unwritten Testimony**. See [[story-season-3-index-001]].
+### Later Cosmological Saga (Seasons 4–6 — Unmapped Horizons)
+- Season 4: Isolation
+- Season 5: Reconciliation
+- Season 6: Final Choice
 
 Relationships remain a primary driver of character growth throughout the saga.

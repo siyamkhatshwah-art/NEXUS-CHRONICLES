@@ -194,6 +194,8 @@ test("archive search, faction explorer, and redaction toggle work", async ({ pag
   await page.goto("/worlds");
   await page.getByRole("button", { name: "Witness Collective" }).click();
   await expect(page.getByText(/No single account should monopolize truth/i).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Vael Crown" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Vael Provisional Government" })).toHaveCount(0);
 
   await page.goto("/archive/event-silent-bell-001");
   await expect(page.getByText(/recurrent-anchor detection/i).first()).toBeVisible();
@@ -412,6 +414,14 @@ test("unknown routes, login switch, and story markdown stay readable", async ({ 
     );
     expect(overflow).toBe(false);
   }
+  await page.goto("/characters/char-riven-prime-001");
+  await expect(page.getByText(/intentional in-universe mystery/i).first()).toBeVisible();
+  await expect(page.getByText(/prior repository canon/i)).toHaveCount(0);
+  await expect(page.getByText(/Pending ZIP/i)).toHaveCount(0);
+
+  await page.goto("/systems");
+  await expect(page.getByText(/under-review/i)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Supporting V2 framework" })).toHaveCount(0);
 });
 
 test("Witness Pass login and register stay local and leave the portal public", async ({ page }) => {

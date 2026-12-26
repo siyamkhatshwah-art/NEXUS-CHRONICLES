@@ -1,17 +1,21 @@
 ---
 id: story-s2-index-001
 type: story-index
-status: roadmap-aligned-pending
+status: tier-a-canon
+canon_status: canon
+last_reviewed: 2026-12-26
 ---
 
-# Season 2 — The False King
+# Season 2 — The Constructed Crown
 
-**Roadmap-Aligned / Pending ZIP Merge** for the full master outline.
+Canonical Season 2 title locked under [[canon-decision-memo-001]]. Superseded legacy title: **"The False King"** (archived at [[legacy-timelines-season-architecture-001]]).
 
-## Prior repository canon
-- Title and placement: Season 2, The False King (`chronology/current-narrative-era/events.md`, working season architecture).
-- Political theater: Vael Crown, the continuity shelter monarchy ([[faction-vael-crown-001]]).
-- Chronicler posture in the six-season dossier notes: legitimacy through continuity. Those notes remain pending creator review.
+## Locked foundations
+- Placement: Second season of the Opening Trilogy inside the six-season cosmological saga ([[timeline-season-architecture-001]]).
+- Political theater: **Vael Crown**, the continuity-shelter monarchy ([[faction-vael-crown-001]]).
+- Arc design: [[story-s2-arc-design-001]] (12-episode structure; full episode scripts remain unwritten).
+- Chronicler posture: Legitimacy through continuity.
+- Riven: Associated with Vael Crown's constructed legitimacy; Riven's Axiom remains intentionally unconfirmed in-universe ([[char-riven-prime-001]]).
 
-## Missing packages
-The Season 2 master outline and the Seasons 1–2 unresolved-thread audit are not in the repository. This index does not invent episode titles or scenes.
+## Unwritten material
+Full Season 2 episode scripts are not yet written. This index does not invent completed episode scripts.

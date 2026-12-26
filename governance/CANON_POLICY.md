@@ -50,7 +50,7 @@ A document is active canon only when:
 3. It does not contradict a higher tier.
 4. The change is recorded in [[canon-changelog-001]].
 
-Roadmap-aligned material, including Season 3 **The Unwritten Testimony** and Echo/Axiom V3's development writeup, stays `under-review` until creator ZIP merge or explicit approval.
+Under [[canon-decision-memo-001]] (26 December 2026), **Echo/Axiom V3** (`[[system-echo-axiom-v3-001]]`), **Vael Crown** (`[[faction-vael-crown-001]]`), the **3-season Opening Trilogy inside the 6-season cosmological saga** (`[[timeline-season-architecture-001]]`), the **12-episode Season 1 cour**, and **Riven's unconfirmed Axiom as an intentional in-universe mystery** are locked canon. Unwritten Season 3 Episodes 2–12 and unmapped Seasons 4–6 stay honestly marked until written and approved.
 
 ## Change control
 

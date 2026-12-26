@@ -1,10 +1,10 @@
 const PRODUCTION_LINE =
-  /(ZIP|f9bdbb4|REPOSITORY_INTEGRATION|repository canon only|Website presentation must badge|Do not invent an Axiom|Roadmap-Aligned|under-review|roadmap-aligned|Repository integration note|prior repository canon|Legacy draft|Original stub|Original contradictory wording|Original ambiguous wording|Original unbounded wording)/i;
+  /(ZIP|f9bdbb4|REPOSITORY_INTEGRATION|repository canon only|Website presentation must badge|Roadmap-Aligned|under-review|roadmap-aligned|Repository integration note|prior repository canon|Legacy draft|Original stub|Original contradictory wording|Original ambiguous wording|Original unbounded wording|Superseded earlier roadmap alias)/i;
 
 const HIDDEN_TABLE_FIELDS = /^(ID|EVENT_ID|CANON_STATUS)$/i;
 
 const SKIP_HEADING =
-  /^(canon status|provenance|roadmap-derived|still pending|repository integration|six season arc|season architecture|prestige positioning)/i;
+  /^(canon status|provenance|roadmap-derived|still pending|repository integration|prestige positioning|superseded \/ legacy|superseded faction)/i;
 
 export function toFanMarkdown(source: string): string {
   const lines = source.split("\n");

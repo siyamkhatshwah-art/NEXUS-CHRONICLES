@@ -15,10 +15,9 @@ export const FEATURED_CHARACTER_IDS = [
 
 export const CORE_FACTION_IDS = [
   "faction-archive-001",
+  "faction-vael-crown-001",
   "faction-witness-001",
   "faction-red-margin-001",
-  "faction-vael-crown-001",
-  "faction-vael-provisional-001",
 ] as const;
 
 export const WORLD_IDS = [
@@ -60,8 +59,9 @@ export function searchDocs(query: string, folder?: string): LoreDocument[] {
 
 export function statusLabel(status: string): string {
   const labels: Record<string, string> = {
-    "tier-0-canon": "Tier-0",
-    "tier-a-canon": "Tier A / Tier-0 equivalent",
+    "tier-0-canon": "Tier 0",
+    "tier-1-canon": "Tier 1 — Systems Canon",
+    "tier-a-canon": "Tier A / Tier 0 equivalent",
     "roadmap-aligned-pending": "Roadmap-Aligned / Pending ZIP Merge",
     "pre-zip-integration": "Pre-ZIP Integration",
     superseded: "Superseded",

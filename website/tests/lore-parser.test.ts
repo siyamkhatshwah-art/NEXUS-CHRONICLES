@@ -48,13 +48,13 @@ describe("lore parser", () => {
     expect(index.stats.redactions).toBeGreaterThanOrEqual(3);
   });
 
-  it("keeps Season 3 pending and names the bookend episodes", () => {
+  it("locks Season 3 title as The Unwritten Testimony and names all twelve episodes", () => {
     const index = buildIndex(repoRoot);
     const season3 = index.documents.find((doc) => doc.id === "story-season-3-index-001");
-    expect(season3?.status).toBe("roadmap-aligned-pending");
+    expect(season3?.status).toBe("tier-a-canon");
     expect(season3?.body).toContain("The Facts of You");
     expect(season3?.body).toContain("The Right to Remain");
-    expect(season3?.body).toContain("Roadmap-Aligned / Pending ZIP Merge");
+    expect(season3?.body).toContain("Echo Wars");
     for (const title of [
       "The Facts of You",
       "The Voices Under Glass",
@@ -72,6 +72,23 @@ describe("lore parser", () => {
       expect(season3?.body).toContain(title);
     }
     expect(season3?.body).not.toContain("Title pending ZIP merge");
+  });
+
+  it("enforces locked canon promotion for Echo/Axiom V3, Vael Crown, and Riven mystery", () => {
+    const index = buildIndex(repoRoot);
+    const v3 = index.documents.find((doc) => doc.id === "system-echo-axiom-v3-001");
+    const v2 = index.documents.find((doc) => doc.id === "system-echo-axiom-v2-001");
+    const riven = index.documents.find((doc) => doc.id === "char-riven-prime-001");
+    const vaelProvisional = index.documents.find(
+      (doc) => doc.id === "faction-vael-provisional-001",
+    );
+    const memo = index.documents.find((doc) => doc.id === "canon-decision-memo-001");
+    expect(v3?.status).toBe("tier-1-canon");
+    expect(v2?.status).toBe("superseded");
+    expect(riven?.status).toBe("tier-a-canon");
+    expect(riven?.body).toContain("intentional in-universe mystery");
+    expect(vaelProvisional?.status).toBe("superseded");
+    expect(memo?.status).toBe("governance");
   });
 
   it("excludes the repository integration audit from the public lore index", () => {

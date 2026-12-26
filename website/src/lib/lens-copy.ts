@@ -7,15 +7,15 @@ export const LENS_COPY = {
   },
   premiere: {
     archive:
-      "INCIDENT REPORT — ANNEX 14: Routine acoustic variance logged under Provisional Vael Authority. No civilian loss verified.",
+      "INCIDENT REPORT — ANNEX 14: Routine acoustic variance logged under Vael Crown Civic Authority. No civilian loss verified.",
     witness:
       "When only the facts survive—without warmth, consent, or official recognition—what makes a life or a bond still real?",
   },
   vael: {
     archive:
-      "MUNICIPAL STATUS: Stabilized District. Crown transition complete. No Silent Bell anomalies on record.",
+      "MUNICIPAL STATUS: Stabilized District. Vael Crown transition complete. No Silent Bell anomalies on record.",
     witness:
-      "OMITTED DISTRICT: Peeling Provisional stencils over chiseled crowns. When the Silent Bell rings, sound itself is excised.",
+      "OMITTED DISTRICT: Peeling interim stencils over chiseled Vael crowns. When the Silent Bell rings, sound itself is excised.",
   },
 } as const;
 
