@@ -120,7 +120,7 @@ export function WitnessPassPage() {
   }
 
   return (
-    <main className="witness-pass">
+    <main className="witness-pass" data-mode={mode}>
       <div className="witness-stage" aria-hidden="true">
         <div className="witness-art-wrap">
           <img
@@ -152,7 +152,7 @@ export function WitnessPassPage() {
               This pass is stored only in this browser. The rest of the portal stays public.
             </p>
             <div className="witness-actions">
-              <Link className="witness-btn" to="/">
+              <Link className="witness-btn btn-trace" to="/">
                 Return to portal
               </Link>
               <button
@@ -169,9 +169,10 @@ export function WitnessPassPage() {
             </div>
           </div>
         ) : (
-          <>
+          <div key={mode} className="witness-form-stage">
             <h1>{mode === "register" ? "Register" : "Login"}</h1>
             <p className="witness-kicker">Witness Pass</p>
+            <span className="witness-mode-seam" aria-hidden="true" />
 
             {mode === "login" ? (
               <form key="login" onSubmit={(event) => void onLogin(event)}>
@@ -192,14 +193,20 @@ export function WitnessPassPage() {
                   placeholder="••••••••"
                   required
                 />
-                <button className="witness-btn" type="submit" disabled={busy}>
+                <button className="witness-btn btn-trace" type="submit" disabled={busy}>
                   Login
                 </button>
               </form>
             ) : (
               <form key="register" onSubmit={(event) => void onRegister(event)}>
                 <label htmlFor="reg-name">Full Name</label>
-                <input id="reg-name" name="name" autoComplete="name" placeholder="Your name" required />
+                <input
+                  id="reg-name"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  required
+                />
                 <label htmlFor="reg-user">Username</label>
                 <input
                   id="reg-user"
@@ -217,7 +224,7 @@ export function WitnessPassPage() {
                   placeholder="••••••••"
                   required
                 />
-                <button className="witness-btn" type="submit" disabled={busy}>
+                <button className="witness-btn btn-trace" type="submit" disabled={busy}>
                   Create
                 </button>
               </form>
@@ -246,7 +253,7 @@ export function WitnessPassPage() {
             <p className="witness-local">
               Witness Pass stays on this device. It does not lock the public portal.
             </p>
-          </>
+          </div>
         )}
       </section>
     </main>

@@ -481,6 +481,60 @@ test("Witness Pass login and register stay local and leave the portal public", a
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: "Mira Vale" })).toBeVisible();
   await expect(page.locator(".witness-rain")).toBeVisible();
+  await expect(page.locator(".witness-rain")).toHaveAttribute("data-reduced", "true");
+
+  expect(errors).toEqual([]);
+});
+
+test("hero 3D depth layers, hotspot zoom, and Archive Sanctum walkthrough work", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.goto("/");
+  const cutout = page.locator("img.hero-foreground-cutout");
+  await expect(cutout).toBeVisible();
+  const cutoutLoaded = await cutout.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+  expect(cutoutLoaded).toBe(true);
+
+  await expect(page.locator(".hero-lockup-reflection")).toHaveText("NEXUS CHRONICLES");
+  const reflectionTransform = await page
+    .locator(".hero-lockup-reflection")
+    .evaluate((el) => getComputedStyle(el).transform);
+  expect(reflectionTransform).toContain("-1");
+
+  const hotspot = page.getByRole("button", { name: /Approach the Throne/i });
+  await expect(hotspot).toBeVisible();
+  await hotspot.click();
+
+  await expect(page.locator(".hero-reel")).toHaveAttribute("data-sanctum-phase", /zooming|entering|open/);
+  const sanctum = page.getByRole("dialog", { name: "Archive Sanctum Walkthrough" });
+  await expect(sanctum).toBeVisible({ timeout: 5000 });
+  await expect(sanctum).toHaveAttribute("data-chamber", "1");
+  await expect(sanctum.getByRole("heading", { name: "Threshold of the Silent Bell" })).toBeVisible();
+
+  await page.mouse.move(200, 200);
+  await page.mouse.wheel(0, 820);
+  await expect(sanctum).toHaveAttribute("data-chamber", "2");
+  await expect(sanctum.getByRole("heading", { name: "The Engine Wound" })).toBeVisible();
+
+  await sanctum.getByRole("button", { name: /The Vacant Narrative Throne/i }).click();
+  await expect(sanctum).toHaveAttribute("data-chamber", "4");
+  await expect(sanctum).toHaveAttribute("data-phase", "hold");
+  await expect(sanctum.getByRole("heading", { name: "The Vacant Narrative Throne" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(sanctum).toHaveCount(0);
+  await expect(page.locator(".hero-reel")).toHaveAttribute("data-sanctum-phase", "idle");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Approach the Throne/i }).click();
+  await expect(page.getByRole("dialog", { name: "Archive Sanctum Walkthrough" })).toBeVisible();
+  await page.getByRole("button", { name: "Return to Portal" }).click();
+  await expect(page.getByRole("dialog", { name: "Archive Sanctum Walkthrough" })).toHaveCount(0);
 
   expect(errors).toEqual([]);
 });

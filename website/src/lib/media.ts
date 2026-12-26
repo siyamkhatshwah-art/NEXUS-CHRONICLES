@@ -12,6 +12,7 @@ export const MEDIA = {
   heroPosterJpg: assetUrl("media/hero-poster.jpg"),
   heroPosterWebp: assetUrl("media/hero-poster.webp"),
   heroPoster4k: assetUrl("media/hero-poster-4k.webp"),
+  heroThroneForeground: assetUrl("media/hero-throne-foreground.png"),
   heroLoop: assetUrl("media/hero-loop.mp4"),
   heroReelAudio: assetUrl("media/hero-reel-audio.mp4"),
   premiereTeaser: assetUrl("media/s3-premiere-teaser.mp4"),
@@ -85,7 +86,7 @@ export const MEDIA = {
     title: "Vael and the Omitted District",
     caption:
       "Night cityscape of canals, bridges, and red lanterns. Environment showcase for Vael and omitted wards.",
-    canonId: "faction-vael-provisional-001",
+    canonId: "faction-vael-crown-001",
   },
   ep01: {
     id: "media-ep01-facts-of-you",
