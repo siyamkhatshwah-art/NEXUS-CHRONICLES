@@ -16,6 +16,7 @@ const links = [
   ["/archive", "Archive"],
   ["/story", "Story"],
   ["/chapter-0", "Chapter 0"],
+  ["/experience", "Experience"],
   ["/trailers", "Trailers"],
   ["/login", "Witness Pass"],
 ] as const;
