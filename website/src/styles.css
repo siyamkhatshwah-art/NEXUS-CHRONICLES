@@ -173,52 +173,521 @@ h1 {
   background: #05060a;
 }
 
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: scale(1);
+  transition: transform 1.2s cubic-bezier(0.22, 0.84, 0.2, 1), filter 1.2s ease;
+  will-change: transform;
+}
+
+.hero-stage.zooming {
+  transform: scale(6);
+  filter: brightness(0.72) contrast(1.12);
+}
+
 .hero-video,
+.hero-foreground-cutout,
 .hero-reel::before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
 }
 
 .hero-video {
+  z-index: 1;
   transform-origin: center center;
   will-change: transform;
+}
+
+.hero-title-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.2rem 14vh;
+  text-align: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-foreground-cutout {
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.58));
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 18% 78%, rgba(7, 9, 13, 0.72), transparent 42%);
+  z-index: 3;
+  background: radial-gradient(circle at 18% 82%, rgba(7, 9, 13, 0.72), transparent 46%);
   pointer-events: none;
 }
 
 .hero-vignette {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(180deg, rgba(7, 8, 12, 0.28) 0%, rgba(7, 8, 12, 0.18) 35%, rgba(7, 8, 12, 0.88) 100%),
-    radial-gradient(circle at center, transparent 35%, rgba(7, 8, 12, 0.55) 100%);
+    linear-gradient(180deg, rgba(7, 8, 12, 0.28) 0%, rgba(7, 8, 12, 0.12) 38%, rgba(7, 8, 12, 0.88) 100%),
+    radial-gradient(circle at center, transparent 34%, rgba(7, 8, 12, 0.56) 100%);
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+.hero-reel.is-zooming .hero-copy,
+.hero-reel.is-zooming .hero-controls,
+.hero-reel.is-zooming .hero-hotspot {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms ease;
 }
 
 .hero-copy {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: min(980px, calc(100% - 2.4rem));
-  margin: 0 auto 5.5rem;
+  margin: 0 auto 4.6rem;
+  transition: opacity 320ms ease;
 }
 
-.hero-lockup {
-  margin: 0 0 0.6rem;
+.hero-lockup,
+.hero-lockup-reflection {
+  margin: 0;
   color: #f7f3ea;
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(3rem, 8.4vw, 6.8rem);
+  font-size: clamp(2.4rem, 7.6vw, 6.4rem);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 0.9;
+  letter-spacing: 0.14em;
+  line-height: 0.92;
   text-transform: uppercase;
-  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  text-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(228, 177, 90, 0.22);
+}
+
+.hero-mirror-seam {
+  display: block;
+  width: min(640px, 72vw);
+  height: 1px;
+  margin: 0.45rem auto 0.15rem;
+  background: linear-gradient(90deg, transparent, rgba(228, 177, 90, 0.44), transparent);
+}
+
+.hero-lockup-reflection {
+  transform: scaleY(-1);
+  opacity: 0.38;
+  filter: blur(2px);
+  color: #f3dfb8;
+  user-select: none;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.38) 54%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.38) 54%,
+    transparent 96%
+  );
+}
+
+.hero-hotspot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+}
+
+.hero-hotspot:hover,
+.hero-hotspot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.1);
+  outline: none;
+}
+
+.hero-hotspot-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 185, 90, 0.72);
+  pointer-events: none;
+}
+
+.hero-hotspot-ring.outer {
+  inset: 0;
+  box-shadow: 0 0 22px rgba(232, 185, 90, 0.35);
+  animation: hotspot-pulse 2.6s ease-out infinite;
+}
+
+.hero-hotspot-ring.inner {
+  inset: 14px;
+  border-color: rgba(255, 240, 200, 0.85);
+  animation: hotspot-pulse 2.6s 0.9s ease-out infinite;
+}
+
+.hero-hotspot-core {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e2 0%, #e8b95a 58%, rgba(196, 86, 44, 0.85) 100%);
+  box-shadow:
+    0 0 14px rgba(255, 224, 146, 0.95),
+    0 0 32px rgba(232, 185, 90, 0.65);
+}
+
+.hero-hotspot-label {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(232, 185, 90, 0.45);
+  background: rgba(7, 8, 12, 0.84);
+  backdrop-filter: blur(8px);
+  color: #f6dfab;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.86;
+  transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
+  pointer-events: none;
+}
+
+.hero-hotspot:hover .hero-hotspot-label,
+.hero-hotspot:focus-visible .hero-hotspot-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  border-color: #f6d68a;
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+.sanctum-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #05060a;
+  color: #f4f0e8;
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.sanctum-overlay.visible {
+  opacity: 1;
+}
+
+.sanctum-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  background: linear-gradient(180deg, rgba(5, 6, 10, 0.9), rgba(5, 6, 10, 0));
+  pointer-events: none;
+}
+
+.sanctum-hud > * {
+  pointer-events: auto;
+}
+
+.sanctum-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sanctum-kicker {
+  color: #e8b95a;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sanctum-status {
+  color: rgba(244, 240, 232, 0.76);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+.sanctum-rail {
+  position: fixed;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-right: 1rem;
+}
+
+.sanctum-step {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  background: rgba(7, 8, 12, 0.68);
+  border: 1px solid rgba(215, 196, 163, 0.24);
+  color: rgba(244, 240, 232, 0.72);
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  transition: border-color 220ms ease, color 220ms ease, background 220ms ease;
+}
+
+.sanctum-step.active,
+.sanctum-step:hover {
+  border-color: #e8b95a;
+  border-left: 3px solid #e8b95a;
+  color: #f8e5ba;
+  background: rgba(18, 16, 12, 0.92);
+}
+
+.sanctum-meter {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(215, 196, 163, 0.2);
+}
+
+.sanctum-meter-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #e8b95a, #c85a32);
+  transform-origin: top center;
+}
+
+.sanctum-scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  outline: none;
+}
+
+.sanctum-track {
+  position: relative;
+  height: 400vh;
+}
+
+.sanctum-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  perspective: 1100px;
+  overflow: clip;
+}
+
+.sanctum-chamber {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 5.5rem 1.4rem 4.2rem;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.sanctum-backdrop-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sanctum-backdrop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95) brightness(0.68);
+}
+
+.sanctum-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(5, 6, 10, 0.08) 0%, rgba(5, 6, 10, 0.72) 86%),
+    linear-gradient(180deg, rgba(5, 6, 10, 0.52), rgba(5, 6, 10, 0.68));
+}
+
+.sanctum-throne-echo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sanctum-card {
+  position: relative;
+  z-index: 2;
+  width: min(640px, calc(100% - 1rem));
+  padding: 1.8rem 2rem;
+  border: 1px solid rgba(228, 177, 90, 0.34);
+  background: rgba(8, 10, 15, 0.84);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+}
+
+.sanctum-card h2 {
+  margin: 0.35rem 0 0.7rem;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  color: #f7f3ea;
+}
+
+.sanctum-epigraph {
+  margin: 0 0 0.85rem;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #f0d290;
+}
+
+.sanctum-body {
+  margin: 0 0 1rem;
+  color: rgba(244, 240, 232, 0.86);
+  line-height: 1.65;
+}
+
+.sanctum-detail {
+  margin: 0 0 1.2rem;
+  color: rgba(232, 185, 90, 0.82);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+}
+
+.sanctum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sanctum-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: 0.75rem 1.4rem;
+  text-align: center;
+  background: linear-gradient(0deg, rgba(5, 6, 10, 0.92), transparent);
+  pointer-events: none;
+}
+
+.sanctum-foot p {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 240, 232, 0.66);
+}
+
+.btn-trace {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(232, 185, 90, 0.42);
+  transition: color 220ms ease, box-shadow 260ms ease, border-color 220ms ease;
+}
+
+.btn-trace::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 58deg,
+    rgba(196, 74, 42, 0.88) 70deg,
+    #e8b95a 82deg,
+    #fff4d0 90deg,
+    #e8b95a 98deg,
+    rgba(196, 74, 42, 0.85) 110deg,
+    transparent 126deg 238deg,
+    rgba(232, 185, 90, 0.72) 260deg,
+    #fff4d0 270deg,
+    rgba(196, 74, 42, 0.78) 286deg,
+    transparent 304deg 360deg
+  );
+  opacity: 0;
+  animation: witness-spin 2.2s linear infinite;
+  transition: opacity 240ms ease;
+  z-index: -2;
+}
+
+.btn-trace::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: inherit;
+  z-index: -1;
+}
+
+.btn-trace:hover::before,
+.btn-trace:focus-visible::before {
+  opacity: 1;
+}
+
+.btn-trace:hover,
+.btn-trace:focus-visible {
+  border-color: rgba(246, 214, 138, 0.9);
+  box-shadow:
+    0 0 22px rgba(232, 185, 90, 0.34),
+    0 0 42px rgba(178, 62, 34, 0.22);
+}
+
+.button.primary.btn-trace::after {
+  background: #f3efe6;
+}
+
+.button.primary.btn-trace:hover,
+.button.primary.btn-trace:focus-visible {
+  color: #120f0b;
 }
 
 .hero-copy h1 {
@@ -497,7 +966,7 @@ select {
   position: absolute;
   right: 1.2rem;
   bottom: 1.2rem;
-  z-index: 3;
+  z-index: 5;
   display: flex;
   gap: 0.35rem;
   padding: 0.22rem;
@@ -2029,6 +2498,29 @@ blockquote {
   color: rgba(243, 234, 216, 0.28);
 }
 
+.witness-form-stage {
+  animation: witness-panel-shift 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.witness-mode-seam {
+  display: block;
+  width: 68%;
+  height: 1px;
+  margin: 0 auto 0.9rem;
+  background: linear-gradient(90deg, transparent, rgba(232, 185, 90, 0.6), rgba(196, 74, 42, 0.48), transparent);
+}
+
+@keyframes witness-panel-shift {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .witness-btn {
   position: relative;
   isolation: isolate;
@@ -2036,8 +2528,8 @@ blockquote {
   align-self: center;
   min-width: 168px;
   margin-top: 1.15rem;
-  border: 0;
-  background: rgba(8, 8, 10, 0.55);
+  border: 1px solid rgba(232, 185, 90, 0.38);
+  background: rgba(10, 10, 13, 0.86);
   color: #f3ead8;
   font: 500 0.95rem "Source Sans 3", sans-serif;
   letter-spacing: 0.08em;
@@ -2047,25 +2539,20 @@ blockquote {
 }
 
 .witness-btn::before {
-  content: "";
-  position: absolute;
-  inset: -120%;
-  background: conic-gradient(from 0deg, transparent 0 62%, #e8b95a 74%, #fff6d8 80%, #e8b95a 86%, transparent 96%);
-  animation: witness-spin 2.8s linear infinite;
-  z-index: -2;
+  opacity: 0.38;
 }
 
 .witness-btn::after {
   content: "";
   position: absolute;
   inset: 1.5px;
-  background: rgba(10, 10, 12, 0.88);
+  background: rgba(10, 10, 13, 0.92);
   z-index: -1;
 }
 
 .witness-btn:hover,
 .witness-btn:focus-visible {
-  color: #f6d68a;
+  color: #fff2cc;
 }
 
 .witness-switch,
@@ -2166,12 +2653,76 @@ blockquote {
   .witness-brand {
     left: 1rem;
   }
+
+  .hero-title-stage {
+    padding: 0 0.8rem 32vh;
+  }
+
+  .hero-lockup,
+  .hero-lockup-reflection {
+    font-size: clamp(1.85rem, 8.6vw, 2.8rem);
+    letter-spacing: 0.09em;
+  }
+
+  .hero-hotspot {
+    top: 41%;
+    width: 56px;
+    height: 56px;
+  }
+
+  .hero-copy {
+    margin: 0 auto 5.2rem;
+    width: calc(100% - 1.4rem);
+  }
+
+  .sanctum-rail {
+    right: 0.6rem;
+    left: 0.6rem;
+    top: auto;
+    bottom: 2.3rem;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .sanctum-step-title,
+  .sanctum-meter {
+    display: none;
+  }
+
+  .sanctum-card {
+    padding: 1.15rem 1.15rem;
+    width: calc(100% - 0.6rem);
+  }
+
+  .sanctum-chamber {
+    padding: 4.6rem 0.7rem 6.2rem;
+  }
+
+  .sanctum-foot p {
+    font-size: 0.64rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .witness-art-wrap,
   .witness-eye,
-  .witness-btn::before {
+  .witness-btn::before,
+  .btn-trace::before,
+  .hero-hotspot-ring.outer,
+  .hero-hotspot-ring.inner,
+  .witness-form-stage {
     animation: none;
+  }
+
+  .hero-stage,
+  .sanctum-overlay {
+    transition: none;
+  }
+
+  .btn-trace:hover::before,
+  .btn-trace:focus-visible::before {
+    opacity: 0;
   }
 }
