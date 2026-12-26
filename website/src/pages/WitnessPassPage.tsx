@@ -174,7 +174,7 @@ export function WitnessPassPage() {
             <p className="witness-kicker">Witness Pass</p>
 
             {mode === "login" ? (
-              <form onSubmit={(event) => void onLogin(event)}>
+              <form key="login" onSubmit={(event) => void onLogin(event)}>
                 <label htmlFor="login-user">Username</label>
                 <input
                   id="login-user"
@@ -197,7 +197,7 @@ export function WitnessPassPage() {
                 </button>
               </form>
             ) : (
-              <form onSubmit={(event) => void onRegister(event)}>
+              <form key="register" onSubmit={(event) => void onRegister(event)}>
                 <label htmlFor="reg-name">Full Name</label>
                 <input id="reg-name" name="name" autoComplete="name" placeholder="Your name" required />
                 <label htmlFor="reg-user">Username</label>

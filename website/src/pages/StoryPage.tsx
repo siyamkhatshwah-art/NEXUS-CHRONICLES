@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MarkdownBody } from "../components/MarkdownBody";
+import { InlineMarkdown, MarkdownBody } from "../components/MarkdownBody";
+import { toFanMarkdown } from "../lib/fan-copy";
 import { PremierePlayer } from "../components/PremierePlayer";
 import { SlidingPills } from "../components/SlidingPills";
 import { getDoc } from "../lib/lore";
@@ -15,7 +16,6 @@ const EP01_DOCS = [
   ["story-s3-ep01-treatment-001", "Treatment"],
   ["story-s3-ep01-scene-outline-001", "Scene outline"],
   ["story-s3-ep01-screenplay-001", "Screenplay"],
-  ["story-s3-ep01-audit-001", "Audit log"],
 ] as const;
 
 const VIEWS = [
@@ -32,7 +32,13 @@ function EpisodeGrid({ episodes }: { episodes: SagaEpisode[] }) {
         <article key={episode.number} className="card static episode-card">
           <span className="mono">Episode {episode.number}</span>
           <h3>{episode.title}</h3>
-          {episode.synopsis ? <p>{episode.synopsis}</p> : null}
+          {episode.synopsis ? (
+            <p>
+              <InlineMarkdown text={episode.synopsis} />
+            </p>
+          ) : episode.pending ? (
+            <p>Title only. The episode is not yet released.</p>
+          ) : null}
         </article>
       ))}
     </div>
@@ -55,7 +61,7 @@ export function StoryPage() {
       <header className="page-head">
         <p className="kicker mono">3-season anime saga</p>
         <h1>Seasons 1–3</h1>
-        <p>Thirty-six episodes across The Fracture, The Constructed Crown, and The Unwritten Testimony.</p>
+        <p>The Fracture, The Constructed Crown, and The Unwritten Testimony. Chapter 0 and Season 3 Episode 1 are readable now. Later Season 3 episodes are titles only.</p>
       </header>
 
       <SlidingPills className="chip-row" activeKey={view}>
@@ -80,7 +86,7 @@ export function StoryPage() {
           <EpisodeGrid episodes={seasonOneEpisodes()} />
           {s1 ? (
             <article className="paper">
-              <MarkdownBody source={s1.body} skipTitle />
+              <MarkdownBody source={toFanMarkdown(s1.body)} skipTitle fan />
             </article>
           ) : null}
         </section>
@@ -94,7 +100,7 @@ export function StoryPage() {
           <EpisodeGrid episodes={seasonTwoEpisodes()} />
           {s2 ? (
             <article className="paper">
-              <MarkdownBody source={s2.body} skipTitle />
+              <MarkdownBody source={toFanMarkdown(s2.body)} skipTitle fan />
             </article>
           ) : null}
         </section>
@@ -133,7 +139,7 @@ export function StoryPage() {
           <h2>Why Nexus Chronicles</h2>
           {bridge ? (
             <article className="paper">
-              <MarkdownBody source={bridge.body} skipTitle />
+              <MarkdownBody source={toFanMarkdown(bridge.body)} skipTitle fan />
             </article>
           ) : null}
         </section>

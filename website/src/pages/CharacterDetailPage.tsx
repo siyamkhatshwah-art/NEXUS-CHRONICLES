@@ -2,8 +2,8 @@ import { Link, useParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
 import { Reveal } from "../components/Reveal";
-import { StatusBadge } from "../components/StatusBadge";
 import { FEATURED_CHARACTER_IDS, getDoc, publicName } from "../lib/lore";
+import { toFanMarkdown } from "../lib/fan-copy";
 import { castProfile } from "../lib/cast";
 import { characterArt } from "../lib/media";
 
@@ -27,6 +27,7 @@ export function CharacterDetailPage() {
 
   const art = characterArt(doc.id);
   const profile = castProfile(doc.id);
+  const fanBody = toFanMarkdown(doc.body);
 
   return (
     <div className="page">
@@ -49,13 +50,13 @@ export function CharacterDetailPage() {
           </p>
         </>
       ) : null}
-      <details className="meta-drawer">
-        <summary>Continuity record</summary>
-        <StatusBadge status={doc.status} />
-        <p className="mono">{doc.path}</p>
-        <p className="mono">{doc.id}</p>
-      </details>
-      <MarkdownBody source={doc.body} skipTitle />
+      {fanBody ? (
+        <MarkdownBody source={fanBody} skipTitle fan />
+      ) : (
+        <p>
+          {publicName(doc)} is part of the public cast. A fuller record is not yet released.
+        </p>
+      )}
       {matrix ? (
         <p>
           Relationship architecture: <Link to={`/archive/${matrix.id}`}>{matrix.title}</Link>

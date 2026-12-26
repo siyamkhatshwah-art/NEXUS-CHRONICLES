@@ -1,8 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { Reveal } from "../components/Reveal";
-import { StatusBadge } from "../components/StatusBadge";
 import { getDoc } from "../lib/lore";
+import { toFanMarkdown } from "../lib/fan-copy";
 
 const requirements = [
   ["Claim", "A specific, limited statement about reality."],
@@ -93,16 +93,14 @@ export function SystemsPage() {
 
       {v3 ? (
         <article className="paper">
-          <StatusBadge status={v3.status} />
-          <MarkdownBody source={v3.body} skipTitle />
+          <MarkdownBody source={toFanMarkdown(v3.body)} skipTitle fan />
         </article>
       ) : null}
 
       {v2 ? (
         <article className="paper">
           <h2>Supporting V2 framework</h2>
-          <StatusBadge status={v2.status} />
-          <MarkdownBody source={v2.body} skipTitle />
+          <MarkdownBody source={toFanMarkdown(v2.body)} skipTitle fan />
         </article>
       ) : null}
     </div>

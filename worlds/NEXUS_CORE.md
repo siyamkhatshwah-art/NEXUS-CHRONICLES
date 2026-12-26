@@ -12,4 +12,8 @@ Beneath the later capital, the First Archivists discovered the Engine of Echoes.
 
 Nexus civilization built infrastructure around the Engine. The Engine itself predates Nexus.
 
+Recorded place: Nexus Prime, the ancient capital beneath Nexus Core. See [[world-cities-001]].
+
+What is not yet recorded here: surviving districts, current occupants, and a map of the ruins.
+
 See [[bible-engine-of-echoes-001]]. Original contradictory wording: [[legacy-worlds-nexus-core-001]].

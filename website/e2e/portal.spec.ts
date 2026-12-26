@@ -72,7 +72,7 @@ test("homepage is a franchise portal without wiki chrome", async ({ page }) => {
   await expect(page.getByText("Lore is indexed from repository Markdown")).toHaveCount(0);
   await expect(page.getByText("Continuity Archive")).toHaveCount(0);
   await expect(page.getByText("Indexed documents")).toHaveCount(0);
-  await expect(page.getByLabel("Production status")).toContainText("3 SEASONS");
+  await expect(page.getByLabel("Production status")).toContainText("EPISODE 1 LIVE");
   await expect(page.getByRole("heading", { name: "Signature Clashes" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Hairline and First Severance" })).toBeVisible();
 
@@ -97,7 +97,7 @@ test("homepage is a franchise portal without wiki chrome", async ({ page }) => {
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/media/hero-poster.jpg",
+    "https://nexus-chronicles.apps.grok.bot/media/hero-poster.jpg",
   );
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
     "content",
@@ -169,15 +169,14 @@ test("hero video, images, and lightbox work", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("character search and status filter work", async ({ page }) => {
+test("character search works without canon filters", async ({ page }) => {
   await page.goto("/characters");
   await page.getByRole("button", { name: "Riven", exact: true }).click();
   await expect(page.locator(".spotlight-copy").getByRole("heading", { name: "Riven" })).toBeVisible();
   await page.getByLabel("Search characters").fill("Riven");
   await expect(page.getByRole("heading", { name: /Riven/i }).first()).toBeVisible();
-  await page.getByLabel("Search characters").fill("");
-  await page.getByLabel("Filter by canon status").selectOption("roadmap-aligned-pending");
-  await expect(page.getByRole("heading", { name: /Riven/i }).first()).toBeVisible();
+  await expect(page.getByLabel("Filter by canon status")).toHaveCount(0);
+  await expect(page.getByText("Pending ZIP merge")).toHaveCount(0);
 });
 
 test("archive search, faction explorer, and redaction toggle work", async ({ page }) => {
@@ -289,11 +288,8 @@ test("story explorer surfaces Episode 1", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "The Facts of You", exact: true })).toBeVisible();
   await page.getByRole("tab", { name: "Screenplay" }).click();
   await expect(page.getByText(/EPISODE 01: "THE FACTS OF YOU"/i)).toBeVisible();
-  await page.getByRole("tab", { name: "Audit log" }).click();
-  await expect(page.getByRole("tab", { name: "Audit log" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
+  await expect(page.getByRole("tab", { name: "Audit log" })).toHaveCount(0);
+  await expect(page.getByText("Siya's Season 2/3 ZIP packages")).toHaveCount(0);
 });
 
 test("mobile hero controls stay centered and navbar stays clean", async ({ page }) => {
@@ -388,6 +384,34 @@ test("Echo/Axiom V3 stepper and reduced-motion fallback work", async ({ page }) 
   await expect(page.getByLabel("Production status")).toBeVisible();
 
   expect(errors).toEqual([]);
+});
+
+test("unknown routes, login switch, and story markdown stay readable", async ({ page }) => {
+  await page.goto("/does-not-exist");
+  await expect(page.getByRole("heading", { name: "This page is not in the archive" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Return to the portal" })).toBeVisible();
+
+  await page.goto("/login");
+  await page.getByLabel("Username").fill("studio-review");
+  await page.getByLabel("Password").fill("review-only");
+  await page.getByRole("button", { name: "Register" }).click();
+  await expect(page.getByLabel("Full Name")).toHaveValue("");
+  await expect(page.getByLabel("Username")).toHaveValue("");
+  await expect(page.getByLabel("Password")).toHaveValue("");
+
+  await page.goto("/story");
+  await page.getByRole("button", { name: "Season 1" }).click();
+  await expect(page.locator(".episode-card").getByText("**")).toHaveCount(0);
+  await expect(page.getByText("Census of Ghosts").first()).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ["/timeline", "/archive", "/story/s3-ep01"]) {
+    await page.goto(route);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overflow).toBe(false);
+  }
 });
 
 test("Witness Pass login and register stay local and leave the portal public", async ({ page }) => {

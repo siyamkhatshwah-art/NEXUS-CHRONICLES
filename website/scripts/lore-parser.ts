@@ -128,8 +128,9 @@ export function excerptFrom(body: string, length = 220): string {
   const withoutTitle = body.replace(/^#\s+.+$/m, "");
   const plain = withoutTitle
     .replace(REDACTION, " ")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
     .replace(WIKI_REF, "$1")
-    .replace(/[#>*_`|-]/g, " ")
+    .replace(/[#>*_`|]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   return plain.length > length ? `${plain.slice(0, length).trim()}…` : plain;

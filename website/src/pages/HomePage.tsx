@@ -51,7 +51,7 @@ export function HomePage() {
       <HeroReel />
 
       <section className="production-ticker" aria-label="Production status">
-        <p>ORIGINAL ANIME & MANGA IP · 3 SEASONS · 36 EPISODES · CHAPTER 0 PROLOGUE & EPISODE 1 LIVE</p>
+        <p>ORIGINAL ANIME & MANGA IP · CHAPTER 0 PROLOGUE & EPISODE 1 LIVE</p>
       </section>
 
       <section className="band premiere premiere-bleed">
@@ -145,8 +145,8 @@ export function HomePage() {
           </Reveal>
           <div className="pitch-grid">
             <article className="card static">
-              <h3>Three seasons, thirty-six episodes</h3>
-              <p>The Fracture, The Constructed Crown, and The Unwritten Testimony.</p>
+              <h3>Chapter 0 and Episode 1 are live</h3>
+              <p>The Fracture, The Constructed Crown, and The Unwritten Testimony. Later Season 3 episodes are titles only.</p>
             </article>
             <article className="card static">
               <h3>Seven lives, one vacant throne</h3>

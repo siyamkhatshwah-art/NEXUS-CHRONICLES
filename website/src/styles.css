@@ -25,6 +25,20 @@ body,
   margin: 0;
   min-height: 100%;
   background: var(--ink);
+  overflow-x: hidden;
+}
+
+.page,
+.paper,
+.markdown,
+.table-wrap {
+  max-width: 100%;
+}
+
+.markdown,
+.paper,
+.mono {
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -112,8 +126,8 @@ h1 {
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.95rem;
+  flex-wrap: nowrap;
+  gap: 0.7rem;
 }
 
 .nav a {
@@ -1062,6 +1076,10 @@ select {
 .result {
   display: block;
   color: inherit;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .result h3 {
@@ -1694,9 +1712,10 @@ blockquote {
     left: 0;
     right: 0;
     padding: 1rem;
-    background: rgba(7, 8, 12, 0.96);
+    background: #07080c;
     border-bottom: 1px solid var(--line);
     flex-direction: column;
+    flex-wrap: wrap;
   }
 
   .nav.open {
@@ -1844,6 +1863,16 @@ blockquote {
     white-space: normal;
     max-width: 16rem;
     text-align: center;
+  }
+
+  .overture-frame {
+    inset: 16vh 4vw 16vh;
+  }
+
+  .overture-frame img {
+    object-fit: contain;
+    object-position: center 18%;
+    background: #05060a;
   }
 }
 

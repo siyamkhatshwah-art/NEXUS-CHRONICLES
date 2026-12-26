@@ -10,73 +10,53 @@ Worlds collide. Truth dies. Legends are born.
 
 **If reality can be rewritten, who has the right to decide which version survives?**
 
-## Franchise vision
+Public portal: [https://nexus-chronicles.apps.grok.bot](https://nexus-chronicles.apps.grok.bot)
 
-Nexus Chronicles is an original anime / science-fantasy franchise about fractured realms, Echo and Axiom claims, Narrative Debt, and a continuity intelligence that edits history in the name of survival.
+## What this is
 
-The work spans:
+Nexus Chronicles is an original science-fantasy anime and manga franchise about fractured realms, Echo and Axiom claims, Narrative Debt, and a continuity intelligence that edits history in the name of survival.
 
-- a multi-season story
-- a constitutional cosmology
-- character dossiers with independent goals
-- a modular chronology and event registry
-- an interactive lore portal that reads this repository as the single source of truth
+This repository is the canon source. The portal in `website/` reads that Markdown at build time.
 
-## Locked canon hierarchy
+## What a visitor can use today
 
-**Tier 0 Constitutional → Tier 1 Systems → Tier 2 Worlds/Factions → Tier 3 Characters → Tier 4 Chronology/Events → Tier 5 Narrative → Tier 6 Presentation**
+- The lore portal, character pages, worlds, chronology, and power-system overview
+- Chapter 0, a four-panel prologue
+- Season 3, Episode 1, *The Facts of You*, including treatment, scene outline, and screenplay
+- Short teaser reels and the Interactive Overture
 
-Lower layers may apply higher layers. They may not redefine them.
+## What is not finished
 
-The old **Tier A** label and the **Tier-0** label are unified in [[canon-hierarchy-001]]. See also [[canon-policy-001]].
+- Season 3 Episodes 2–12 are titles only
+- Season 1 and Season 2 have arc designs, not finished episode scripts
+- Several canon decisions are still waiting on creator lock, including season architecture and some names
+- GitHub Pages is not enabled for this repository. The live portal URL above is the public site.
+
+## Run the portal
+
+```bash
+cd website
+npm install
+npm run verify
+npm run dev
+```
 
 ## Directory map
 
 | Path | Role |
 |---|---|
-| `bible/` | Tier-0 / Tier A cosmology, Archive law, glossary, franchise bible |
-| `systems/` | Echo and Axiom frameworks. **V3** is governing. V2 remains supporting. V1 is superseded. |
+| `bible/` | Cosmology, Archive law, glossary, franchise bible |
+| `systems/` | Echo and Axiom frameworks. V3 is the current writeup and remains under review. |
 | `worlds/` | Realms and Nexus Core |
 | `factions/` | Core factions and index |
-| `characters/` | Prime dossiers, relationship matrix, stubs that point to dossiers |
+| `characters/` | Prime dossiers and relationship matrix |
 | `chronology/` | Six modular eras |
-| `events/` | Event registry with unique IDs |
-| `story/` | Season 1 canon outlines; Season 2–3 roadmap-aligned indexes pending ZIP merge |
-| `timelines/` | Working season architecture and master timeline |
-| `governance/` | Canon policy, hierarchy, continuity, retcon, status, contributor rules, and changelog |
+| `events/` | Event registry |
+| `story/` | Season outlines, arc designs, and the Episode 1 package |
+| `governance/` | Canon policy, hierarchy, continuity, and changelog |
 | `archive/` | Superseded drafts with provenance |
-| `experimental/` | Non-canonical sandbox |
-| `website/` | Lore portal that indexes Markdown at build time |
-| `timelines/` | Working chronology presentation |
+| `website/` | Lore portal |
 
-## Governance rules
+## Rights
 
-1. Record canon changes in `governance/CANON_CHANGELOG.md`.
-2. Preserve contradictory historical drafts under `archive/legacy-drafts/`.
-3. The Narrative Throne remains vacant.
-4. The Modern Chronicler is not the lawful Seventh Chronicler.
-5. Completed death remains completed.
-6. No creation from nothing, no unrestricted reality manipulation, no automatic truth, no elimination of Narrative Debt.
-7. Roadmap-aligned material pending creator ZIP merge is labelled as such and is not settled story canon.
-8. `experimental/` cannot override canon.
-9. The website must read repository Markdown. It must not keep a second, hand-copied lore bible inside UI components.
-
-## Power framework
-
-Governing writeup: [[system-echo-axiom-v3-001]] (`under-review` / roadmap-aligned pending creator lock).
-
-Activation requires **Claim, Anchor, Witness, Boundary, and Debt**.
-
-Progression runs **Perception → Bounded Expression → Relational Expression → Domain → Stewardship**.
-
-## Story status
-
-- Season 1, **The Fracture**: committed outline and episode guide.
-- Season 2, **The False King**: title and placement exist; full outline pending ZIP merge.
-- Season 3, **The Unwritten Testimony**: 12-episode index, Episode 1 **The Facts of You** through Episode 12 **The Right to Remain**, tagged **Roadmap-Aligned / Pending ZIP Merge**.
-
-The earlier six-season plan that named Season 3 **Echo Wars** is preserved in `archive/legacy-drafts/`.
-
-## Website
-
-`website/` is a cinematic archival portal. At build time it parses this repository's Markdown, including IDs, canon status, search text, and controlled redactions.
+See `LICENSE`. All rights reserved.

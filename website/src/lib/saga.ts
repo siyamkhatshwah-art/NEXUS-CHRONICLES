@@ -57,5 +57,6 @@ export function seasonThreeEpisodes(): SagaEpisode[] {
       index === 0
         ? "When only the facts survive—without warmth, consent, or official recognition—what makes a life or a bond still real?"
         : "",
+    pending: index !== 0,
   }));
 }
