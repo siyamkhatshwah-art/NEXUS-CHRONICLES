@@ -2,6 +2,7 @@
 id: char-kuroh-prime-001
 type: character
 status: tier-a-canon
+canon_status: canon
 ---
 
 # Kuroh — The Fractured One: Prime Dossier
@@ -24,7 +25,10 @@ Central protagonist. A correction that learned to object.
 - **Hairline** — Perception only. Identifies seams. Does not rewrite.
 - **First Severance** — Bounded Expression. Performs separations. Does not create from nothing.
 
-These abilities sit at stages 1 and 2 of [[system-echo-axiom-v3-001]].
+These abilities sit at stages 1 and 2 of [[system-echo-axiom-v3-001]]. Season 1 governing canon keeps Kuroh at Perception (Hairline) and Bounded Expression (First Severance).
+
+### Technique versus later stage labels
+**First Severance** remains a separation technique. It does not become a new power when a later scene uses more witnesses. Pre-ZIP Season 2 and Season 3 drafts sometimes label a larger shared-witness working of the same technique as *Relational Expression* or *Causality/Relation*. Those stage labels remain `under-review` until ZIP reconciliation. They do not rewrite the Season 1 ceiling, unlock Domain or Stewardship, or resolve Kuroh's true nature.
 
 ### Season 1 arc
 Kuroh investigates contradictions across the 12-episode cour of *The Fracture*, refuses an artificial childhood, and accepts uncertainty and responsibility. The season's last line remains: "A correction that learned to object."

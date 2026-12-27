@@ -12,7 +12,7 @@
 | **Chapter** | Chapter 01 — *"The Sound Before Impact"* (Adapting Season 1, Episode 1: *The Fracture*) |
 | **Creator & Writer** | Siyabonga Mkhatshwa |
 | **Copyright** | © 2026 Siyabonga Mkhatshwa. All Rights Reserved. |
-| **Canon Lock** | Tier 1 Governing Canon — Locked S1E1 Pilot Screenplay; Echo & Axiom System V3 (`Claim / Anchor / Witness / Boundary / Debt`); Kuroh & Saelith Prime Dossiers |
+| **Canon Lock** | Presentation adaptation of the S1E1 pilot screenplay (`canon_status: draft`); Echo & Axiom System V3 (`Claim / Anchor / Witness / Boundary / Debt`) is governing Tier 1 canon; Kuroh & Saelith Prime Dossiers govern character identity |
 | **Format** | 10-Page B&W / Screentone Manga Pilot (+ Full-Color Cover Art Direction) |
 | **Genre & Target** | Prestige Seinen Science-Fantasy / Industrial-Gothic Mystery Thriller |
 | **Reading Direction** | **Left-to-Right (L-to-R)** — Global/Western print & digital pitch standard. *(Note for Japanese publishers: All panel grids and eye-flow vectors are composed for clean horizontal mirroring into Right-to-Left tankōbon / magazine serialization without altering visual beats.)* |

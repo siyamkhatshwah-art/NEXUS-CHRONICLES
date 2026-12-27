@@ -2,12 +2,13 @@
 id: story-s1-arc-design-001
 type: story
 status: pre-zip-integration
+canon_status: under-review
 ---
 
 # NEXUS CHRONICLES — SEASON 1 ARC DESIGN
 ## *Season 1: "The Fracture"*
 
-> **Status:** Canon-Aligned / Pre-ZIP Integration (Anchored to Verified Repo Canon + Season 3 Roadmap — pending final reconciliation with Siya's Season 2/3 ZIP packages)
+> **Status:** Canon-Aligned / Pre-ZIP Integration (`canon_status: under-review`). Anchored to verified repo canon, pending final reconciliation with Siya's Season 2/3 ZIP packages. Detailed episode staging in this file is not settled canon. Governing Season 1 canon remains the 12-episode outline and guide.
 > **Canon Baseline:** Verified GitHub Repository (`siyamkhatshwah-art/NEXUS-CHRONICLES` @ `f9bdbb4`) — `SEASON_1_MASTER_OUTLINE.md`, `SEASON_1_EPISODE_GUIDE.md`, Prime Character Dossiers, Cosmology Bibles, and Locked Tier-0 / Echo-Axiom V3 Rules
 > **Format:** 12-Episode Prestige Anime Cour (~24 min/ep) — Science Fantasy / Investigative Mystery / Psychological Thriller / Precision Action
 > **Emotional Arc Phase:** *Formation* (Per `RELATIONSHIP_MATRIX.md`)
@@ -124,7 +125,7 @@ When a catastrophic viaduct train wreck leaves forty-one names on the official p
   - *B-Plot:* Saelith negotiates an uneasy truce with a local Witness Collective cell to document the market survivors before Archive cleaners arrive.
   - *C-Plot:* In the market rubble, Saelith spots a freshly carved margin symbol—a red vertical stroke—left by an emerging radical faction calling itself the **Red Margin Conclave**.
 - **Echo/Axiom V3 Moment & Debt:**
-  - *Expression:* Coordinated **Horizon Cut** + **First Severance** (*Relational Expression*).
+  - *Expression:* Coordinated **Horizon Cut** + **First Severance**. Kuroh's First Severance remains Bounded Expression; the shared-witness coordination does not promote him past the Season 1 ceiling in [[system-echo-axiom-v3-001]].
   - *Mechanics:* **Claim:** *"This market belongs to today's residents, not a dead decade."* **Anchor:** Orion's transit key wedged into the canal lock. **Witness:** Market merchants and Saelith. **Boundary:** Cannot restore lost merchandise or erase the causal scar on the canal wall; only stops the bleed. **Debt:** Orion permanently loses his safest private escape route out of the northern wards; Kuroh takes a hairline white scar along his forearm.
 - **Character Shift:** Orion's arc pivots from pure escape artist toward reluctant ally—he stays with the group not out of sentiment, but because Kuroh proved freedom without accountability just exports the cost onto strangers.
 - **Season 2 / 3 Setup Seeds:** Establishes the **Red Margin Conclave** as a grassroots movement born from real civic grievance; cements the Kuroh–Orion dynamic (*Responsibility vs. Freedom*) that pays off when Orion refuses to sail away from Vael in S2–S3.
@@ -210,7 +211,7 @@ When a catastrophic viaduct train wreck leaves forty-one names on the official p
     1. In an unseen, clinical continuity terminal miles away, a cursor prints a single line beside Kuroh's broken intake file—the canonical closing line of Season 1: **"A correction that learned to object."**
     2. Camera glides through the ruined vault's founder gallery to an ancient **Founder Portrait**. One figure in the painting has been scraped down to bare, blank canvas—yet as lightning flashes outside, that blank figure casts a sharp, unmistakable human shadow across the stone floor (**Veyra Nul's** negative-space debut).
 - **Echo/Axiom V3 Moment & Debt:**
-  - *Expression:* **First Severance** (*Relational Expression* — Kuroh anchored by three willing Witnesses).
+  - *Expression:* **First Severance** (*Bounded Expression* — separation only; Kuroh anchored by three willing Witnesses). Season 1 governing canon keeps Kuroh at Perception and Bounded Expression.
   - *Mechanics:* **Claim:** *"My life is not a draft you get to smooth over."* **Anchor:** Kuroh's scarred left hand pressed against the vault's brass continuity seal. **Witness:** Saelith, Nyx, and Orion. **Boundary:** Severs the vault's editorial lock without destroying the Archive's legitimate historical records or granting Kuroh throne-level authority. **Debt:** Kuroh's official regional identity is permanently flagged as an unverified anomaly; Saelith takes a permanent **Auditory Debt** (ambient crowd voices now carry a faint metallic echo); Nyx's collar scar stiffens into a hairline frost-mark as regional continuity shifts south toward Vael.
 - **Character Shift:** The four protagonists lock into a chosen family forged by consequence, not destiny.
 - **Season 2 Turning Point:** With the northern regional Archive compromised and the Unseen Editor's gaze now fixed squarely on Kuroh, the group accepts a formal diplomatic summons—and Orion's southern compass bearing—to enter **Vael**, stepping straight into **King Riven's** constructed shelter monarchy.

@@ -4,7 +4,7 @@ type: changelog
 title: Canon Changelog
 status: governance
 canon_status: canon
-version: 1.2.0
+version: 1.3.0
 related_documents:
   - canon-policy-001
   - canon-hierarchy-001
@@ -12,7 +12,7 @@ related_documents:
   - canon-decision-memo-001
 dependencies:
   - canon-policy-001
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 ---
 
 # Canon Changelog
@@ -22,11 +22,20 @@ last_reviewed: 2026-12-26
 - Unique Document ID: `canon-changelog-001`
 - Title: Canon Changelog
 - Canon Status: `canon`
-- Version: 1.2.0
+- Version: 1.3.0
 - Related Documents: [[canon-policy-001]], [[canon-hierarchy-001]], [[canon-governance-001]], [[canon-decision-memo-001]]
 - Dependencies: [[canon-policy-001]]
-- Last Reviewed Date: 2026-12-26
-- Change History: 2026-12-26 — recorded owner canon lock ([[canon-decision-memo-001]]).
+- Last Reviewed Date: 2026-12-27
+- Change History: 2026-12-27 — recorded post-lock documentation reconciliation. 2026-12-26 — recorded owner canon lock ([[canon-decision-memo-001]]).
+
+## 2026-12-27 — Post-lock documentation reconciliation
+
+- Standardized remaining Season 3 Episode 1 draft terminology to **Vael Crown**. The superseded alias *Vael Provisional Government* remains only as historical provenance.
+- Marked Season 1/2 arc designs, the saga continuity bridge, and the Season 3 Episode 1 package `canon_status: under-review` while retaining the historical `pre-zip-integration` website label. Detailed Pre-ZIP events stay provisional.
+- Documented Kuroh's progression: Season 1 ceiling remains Perception / Bounded Expression; First Severance remains a separation technique; later Pre-ZIP Relational Expression labels stay under review.
+- Marked `REPOSITORY_INTEGRATION_AUDIT.md` and `governance/REPOSITORY_RECONCILIATION_REPORT.md` superseded for current-state assessments while preserving their historical text.
+- Softened Pre-ZIP Silent Bell *recurrent-anchor* claims so committed canon remains an Archive relic and unexplained warning.
+- Corrected the Chapter 1 manga press-kit canon-lock line so the draft S1E1 screenplay is not presented as locked Tier 1 canon.
 
 ## 2026-12-26 — Owner Canon Lock (`canon-decision-memo-001`)
 

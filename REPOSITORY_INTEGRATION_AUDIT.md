@@ -1,10 +1,13 @@
 ---
 id: audit-repository-integration-001
 type: document
-status: tier-a-canon
+status: archived
+canon_status: archived
 ---
 
 # NEXUS CHRONICLES — Repository Integration Audit
+
+> **SUPERSEDED FOR CURRENT-STATE ASSESSMENTS (27 December 2026).** This 25 December 2026 audit is historical evidence of the repository at `f9bdbb4`. It is **not** a description of the live repository. Later commits added Kuroh's and Riven's prime dossiers, Echo/Axiom V3, Season 2/3 materials, canon governance, and the 26 December 2026 Canon Decision Memo. Use [[canon-decision-memo-001]], [[canon-changelog-001]], and the live canon files for current-state assessments. This report remains excluded from the public website lore index.
 
 **Phase:** 1 — Repository Verification
 **Audit date:** 25 December 2026 (SAST, UTC+2)

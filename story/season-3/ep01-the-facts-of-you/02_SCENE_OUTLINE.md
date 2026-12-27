@@ -2,10 +2,11 @@
 id: story-s3-ep01-scene-outline-001
 type: story
 status: pre-zip-integration
+canon_status: under-review
 ---
 
 
-> **Repository integration note (25 December 2026).** This package was filed after the canon reconciliation pass. It remains **Pre-ZIP Integration**. Two audit remarks were written against `f9bdbb4` and are now stale relative to this branch: Kuroh now has `characters/KUROH_PRIME_DOSSIER.md`, and Echo/Axiom V3 is committed at `systems/ECHO_AND_AXIOM_SYSTEM_V3.md`. Those later repository files do not promote this draft to settled canon.
+> **Repository integration note (27 December 2026).** This package remains **Pre-ZIP Integration** (`canon_status: under-review`). Later repository files do not promote this draft to settled canon: Kuroh has `characters/KUROH_PRIME_DOSSIER.md`, Riven has `characters/RIVEN_PRIME_DOSSIER.md`, Echo/Axiom V3 is governing Tier 1 canon, and **Vael Crown** is the locked faction name ([[canon-decision-memo-001]]). The earlier alias *Vael Provisional Government* is superseded. Detailed Season 2 events and Episode 1 plot beats stay pending Season 2/3 ZIP reconciliation.
 
 # NEXUS CHRONICLES — SEASON 3, EPISODE 1: "THE FACTS OF YOU"
 ## 02. Scene Outline (Teaser + 5 Acts + Closing Hook)
@@ -57,12 +58,12 @@ status: pre-zip-integration
 - **(1) Objective:** Orion wants to finish his hull repairs and keep an escape route open; Nyx wants to verify whether the harbor tremors are local Echo noise or a city-wide continuity fault.
 - **(2) Resistance:** Orion's instinct to stay unentangled collides with the undeniable physical evidence on Nyx's skin and his ship's compass.
 - **(3) Value Conflict:** Freedom through detachment (Orion) vs. finite, costly presence for living people (Nyx).
-- **(4) Dramatic Turn:** Mapping the four Silent Bell pings on Orion's nautical chart forms a ring around Vael's oldest Canon Shelter boundary—proving the Bell is a *recurrent-anchor detection mechanism* locating buried continuities, and Cistern Hall is the active epicenter.
+- **(4) Dramatic Turn:** Mapping the four Silent Bell pings on Orion's nautical chart forms a ring around Vael's oldest Canon Shelter boundary. In this Pre-ZIP draft the cast treats that pattern as a possible recurrent-anchor reading; committed canon still keeps the Bell as an Archive relic and unexplained warning. Cistern Hall is the active epicenter of the episode's mystery chain.
 - **(5) Changed Exit Condition:** Orion abandons his departure prep and heads with Nyx toward Cistern Hall to warn Kuroh and Saelith—bringing Nyx as a living witness despite the physical toll on her body.
 
 ### Scene 5: INT. CISTERN HALL — MAIN FLOOR — CONTINUOUS
 - **Summary:** **Daro Venn** (Red Margin Conclave) steps onto the acoustic relay dais above Maren's table. He is calm, articulate, wearing the faded blue coat of a pre-Shelter municipal waterman. Around the relay coil, his team has wired 47 brass ration-plates—and he asks Maren for her daughter's copper whistle to complete the acoustic circuit. Maren hesitates. Kuroh pushes through the crowd to stand between Daro and Maren; Saelith flanks the spillway arch, mapping the room's acoustic rhythm with *Residual Measure*.
-- **(1) Objective:** Daro wants to broadcast Annex 14's omitted testimony across Vael's municipal water-pipes so the Provisional Government can never bury it again; Kuroh wants to protect Maren and prevent a Narrative Stress collapse.
+- **(1) Objective:** Daro wants to broadcast Annex 14's omitted testimony across Vael's municipal water-pipes so Vael Crown's interim civic administration can never bury it again; Kuroh wants to protect Maren and prevent a Narrative Stress collapse.
 - **(2) Resistance:** Daro's grievance is genuinely righteous—his own younger brother vanished from Vael's Shelter ledger—and the 120 residents cheer him on as Hal's peacekeepers raise baton-shields on the balcony.
 - **(3) Value Conflict:** Justice for the excluded at any structural cost vs. protecting the living from being crushed by the past.
 - **(4) Dramatic Turn:** When Commissioner Hal orders peacekeepers to breach the dais, Daro triggers the relay anyway—invoking his **Echo/Axiom V3** expression: ***Marginalia Bleed***.
@@ -78,7 +79,7 @@ status: pre-zip-integration
   - *Anchor:* 47 physical brass ration-plates + stolen Archive acoustic relay.
   - *Witness:* 120 ward residents holding matching pre-Shelter door keys.
   - *Boundary:* Strictly limited to the Cistern Hall acoustic dome; cannot resurrect the dead—only manifests translucent architectural Echo Scars (ghost stairwells, chalk height-marks on vanished doorframes, silent silhouettes of ordinary meals).
-  - *Debt:* Every witnessing resident's current Vael residency seal flashes white and blanks out—stripping their legal standing in the provisional city.
+  - *Debt:* Every witnessing resident's current Vael residency seal flashes white and blanks out—stripping their legal standing in the city.
 - The overlapping masonry groans. Real stone cracks as two valid blueprints try to occupy one vault. Peacekeepers are pinned back; Vore screams for *Merciful Omission* containment, which would wipe the room's records entirely.
 - **Nyx and Orion burst through the lower sluice-gate** (Orion having used a tight, bounded *Horizon Cut* on the rusted lock—explicitly paying his Debt by blowing out the sluice-gate's flood-safeguard, letting cold canal water rush ankle-deep across the floor).
 - Kuroh activates **Hairline** (perception ONLY—fine silver-white fracture lines overlay his vision). He sees the exact truth: Maren's genuine testimony is *not* what is breaking the ceiling. It is the Conclave's stolen Archive coil forcing two incompatible structural continuities into a single resonance loop.
@@ -94,12 +95,12 @@ status: pre-zip-integration
 
 ### Scene 7: INT. CISTERN HALL — THE SEVERANCE & THE REFRAIN (CLIMAX)
 - **Summary:**
-  1. **Kuroh's V3 Activation (*First Severance* — Causality/Relation):**
+  1. **Kuroh's V3 Activation (*First Severance* — separation; Pre-ZIP draft labels this shared-witness working Causality/Relation):**
      - *Claim:* "The testimony is not the collapse; separate the record from the weapon."
      - *Anchor:* The physical copper binding seam between the 47 brass plates and the Archive relay coil.
      - *Witness:* Maren Kel (holding the copper whistle), Nyx (anchoring the threshold as her wrist-crack bleeds silver-grey frost), and Saelith (auditing the causal seam).
      - *Boundary:* Severs ONLY the artificial coupling between relics and relay—cannot stop the already-falling ceiling stone or undo the blanked residency seals.
-     - *Debt:* A permanent white hairline scar burns across Kuroh's collarbone; simultaneously, his own name vanishes from Vael's provisional transit ledger.
+     - *Debt:* A permanent white hairline scar burns across Kuroh's collarbone; simultaneously, his own name vanishes from Vael Crown's transit ledger.
   2. **Saelith's V3 Activation (*Counterbeat* + *Displaced Refrain* — Causality Song):**
      - Sound drops to pure Saelith-POV: the falling vault becomes a deafening, accelerating drumbeat. She knows her Debt—she can feel the *exact* memory queued to be taken if she shifts a mass this large: the last surviving acoustic memory of Kuroh's voice calling her name before the Rewrite.
      - She locks eyes with Kuroh. No melodrama. Pure, quiet resolve.
@@ -119,7 +120,7 @@ status: pre-zip-integration
 ## ACT V — WHAT REMAINS IN THE LEDGER (Approx. 2.5 mins)
 
 ### Scene 8: INT. CISTERN HALL — AFTERMATH & PUBLIC ENTRY — DUSK
-- **Summary:** Rain drips through the cracked dome. Provisional peacekeepers arrest Daro Venn—who looks at Maren, expecting condemnation. Instead, Maren quietly tells him: *"My daughter was not a fuse, Daro. She was a child who liked copper whistles."* Then she turns to Commissioner Hal and Archivist Vore: *"And she was not an error."*
+- **Summary:** Rain drips through the cracked dome. Vael Crown peacekeepers arrest Daro Venn—who looks at Maren, expecting condemnation. Instead, Maren quietly tells him: *"My daughter was not a fuse, Daro. She was a child who liked copper whistles."* Then she turns to Commissioner Hal and Archivist Vore: *"And she was not an error."*
 - In front of 120 citizens holding blank white residency passes, Lira Osen opens the Witness Collective's iron-bound ledger. Kuroh, Orion, and Nyx add their signatures as corroborating witnesses. Tessa Kel's name—and the 47 ration-plate numbers—are entered into public record. Vore tries to object; Hal stops him, realizing that arresting 120 freshly undocumented citizens tonight will start the exact civil war she feared.
 - **(1) Objective:** Establish a lawful, multi-witness public record without invalidating living citizens or surrendering to Archive suppression.
 - **(2) Resistance:** Vore's threat of Archive sanctions and the terrifying civic reality of 120 blanked residency seals.
