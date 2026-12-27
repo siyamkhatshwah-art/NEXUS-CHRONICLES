@@ -2,12 +2,14 @@
 id: story-s2-arc-design-001
 type: story
 status: pre-zip-integration
+canon_status: under-review
 ---
 
 # NEXUS CHRONICLES — SEASON 2 ARC DESIGN
 ## *Season 2: "The Constructed Crown"*
 
-> **Status:** Canon-Aligned / Pre-ZIP Integration (Anchored to Verified Repo Canon + Season 3 Roadmap — pending final reconciliation with Siya's Season 2/3 ZIP packages)
+> **Status:** Canon-Aligned / Pre-ZIP Integration (`canon_status: under-review`). Anchored to verified repo canon and the Season 3 roadmap, pending final reconciliation with Siya's Season 2/3 ZIP packages. Detailed episode events in this file are **not** settled canon.
+> **Authority note (27 December 2026):** Season 2's locked title and Vael Crown theater are canon. This arc design remains provisional until source-material reconciliation is completed. Do not treat Riven's abdication sequence, Saelith's Recognition Debt trigger, *The Uncounted*, Nyx's wrist injury, or the Chronicler's emergency-protocol revelation as locked episode history.
 > **Canon Baseline:** Verified GitHub Repository (`siyamkhatshwah-art/NEXUS-CHRONICLES` @ `f9bdbb4`) — `factions/vael-crown/`, Prime Character Dossiers, Cosmology Bibles, Locked Tier-0 / Echo-Axiom V3 Rules, and Season 3 Episode 1 (*"The Facts of You"*) Continuity Requirements
 > **Format:** 12-Episode Prestige Anime Cour (~24 min/ep) — Political Thriller / Psychological Drama / Science Fantasy / Tragic Action
 > **Emotional Arc Phase:** *Trust* — Built to Its Peak, Then Fractured by Institutional Lie and Irreversible Debt (Bridging into Season 3: *Division*)
@@ -144,7 +146,7 @@ Fleeing the shattered northern Archive, Kuroh, Saelith, Nyx, and Orion enter **V
 - **Hook / Synopsis:** Determined to end Riven's lie through open multi-witness truth rather than Conclave violence, Saelith and Witness Collective stenographers (led by Lira Osen) infiltrate the sealed foundation vault beneath the Crown Citadel and unseal Vael's original **Succession Ledger**—proving Riven's royal bloodline was stitched together from three incompatible post-Fracture Shelter charters. At the exact instant the vault's brass doors swing open and suppressed testimony hits the air, every puddle in the citadel ripples in concentric rings—and a **soundless vibration** spikes through Saelith's teeth: the first haunting resonance of **The Silent Bell**.
 - **A / B / C Threads:**
   - *A-Plot:* Saelith exposes the Crown's forged legitimacy seal; the cast experiences the terrifying physical pulse of **The Silent Bell** for the first time.
-  - *B-Plot:* At the Fog Slipway, Orion's hull-compass aboard *The Uncounted* spikes at the exact same second—confirming the Silent Bell is not random noise, but a city-wide anchor resonance.
+  - *B-Plot:* At the Fog Slipway, Orion's hull-compass aboard *The Uncounted* spikes at the exact same second. In this Pre-ZIP draft the cast treats the Silent Bell as a possible city-wide anchor resonance. Committed canon still records the Bell as an Archive relic and unexplained warning.
   - *C-Plot:* Civic panic begins as copies of the Succession Ledger reach Vael's upper wards; Commissioner **Seren Hal** (a pragmatic municipal administrator) begs Riven to convene a public assembly before the city tears itself apart.
 - **Echo/Axiom V3 Moment & Debt:**
   - *Expression:* Saelith executes **Orchestra of Debts** (*Domain* — early, partial manifestation) inside the foundation vault to make every hidden causal cost audible to the witnesses present.
@@ -187,7 +189,7 @@ Fleeing the shattered northern Archive, Kuroh, Saelith, Nyx, and Orion enter **V
   - *B-Plot (The Chronicler's First Crack):* As Kuroh severs the Crown Anchor, the Archive's continuity relay overloads mid-transmission—stripping away the Chronicler's smooth civic syntax for three agonizing seconds to flash a corrupted pre-Vael governance header across the vault monitors: **`EMERGENCY CONTINUITY PROTOCOL // AUTHORITY RENEWAL FAULT — CYCLE EXCEEDED`**.
   - *C-Plot:* The severing stops the upper city from crushing Annex 14, *but* the displaced causal energy from twenty years of constructed legitimacy snaps backward in a lethal horizontal wave—hurtling straight toward an exhausted Kuroh and three thousand citizens sheltered in the Cistern spillway.
 - **Echo/Axiom V3 Moment & Debt:**
-  - *Expression:* Kuroh executes his greatest **First Severance** (*Relational Expression* — anchored by Riven's surrendered signet and Nyx's living Witness).
+  - *Expression:* Kuroh executes his greatest **First Severance** (same separation technique; this Pre-ZIP draft labels the shared-witness working *Relational Expression* — anchored by Riven's surrendered signet and Nyx's living Witness). The stage label remains under review and does not override Season 1's governing ceiling.
   - *Mechanics:* **Claim:** *"A crown built on omission no longer owns this city."* **Anchor:** Riven's royal Shelter signet placed willingly into the fracture seam. **Witness:** King Riven, Saelith, Nyx, and Orion. **Boundary:** Severs the false monarchy without invalidating present citizens' lives, marriages, or homes—and without placing Kuroh on any throne. **Debt:** Kuroh's Severance leaves him physically spent and triggers the fatal causal recoil that sets up Episode 12's tragedy.
 - **Character Shift:** King Riven achieves tragic dignity—choosing accountability and his people's survival over his throne. The Modern Chronicler's aura of lawful inevitability cracks for the very first time.
 - **Season 3 Setup Seeds:** Plants the exact `EMERGENCY CONTINUITY PROTOCOL` anomaly whose physical bronze plaque (`EXPIRED — THREE CYCLES PAST RENEWAL`) gets sheared open in S3 Ep 1's spillway!

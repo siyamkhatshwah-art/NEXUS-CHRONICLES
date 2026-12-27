@@ -161,6 +161,26 @@ for (const doc of docs) {
   ) {
     errors.push(`${doc.relative} still contains superseded 26-episode Season 1 numbering`);
   }
+  if (doc.relative.startsWith("story/")) {
+    for (const line of doc.body.split("\n")) {
+      if (
+        /Vael Provisional Government/i.test(line) &&
+        !/superseded/i.test(line)
+      ) {
+        errors.push(
+          `${doc.relative} still uses superseded faction name "Vael Provisional Government" as a current faction; use Vael Crown`,
+        );
+      }
+    }
+  }
+  if (
+    doc.relative === "REPOSITORY_INTEGRATION_AUDIT.md" &&
+    !/SUPERSEDED FOR CURRENT-STATE ASSESSMENTS/i.test(doc.body)
+  ) {
+    errors.push(
+      "REPOSITORY_INTEGRATION_AUDIT.md must be marked superseded for current-state assessments",
+    );
+  }
 }
 
 const wikiRef = /\[\[([^\]]+)\]\]/g;

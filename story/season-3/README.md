@@ -12,7 +12,7 @@ Canonical Season 3 title locked under [[canon-decision-memo-001]]. Third and con
 
 Superseded / legacy earlier title: **"Echo Wars"** (archived at [[legacy-timelines-season-architecture-001]] and [[legacy-bible-franchise-bible-001]]).
 
-Episode 1 has a drafted script-development package: [[story-s3-ep01-index-001]]. Episodes 2–12 carry official titles only; no unwritten plot synopses or scripts are invented here.
+Episode 1 has a drafted script-development package: [[story-s3-ep01-index-001]] (**Pre-ZIP Integration / `under-review`**; not settled canon). Episodes 2–12 carry official titles only; no unwritten plot synopses or scripts are invented here.
 
 ## Twelve-episode index
 

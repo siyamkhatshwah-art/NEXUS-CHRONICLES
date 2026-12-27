@@ -91,7 +91,7 @@ If any requirement is missing, the expression fails, misfires, or produces an Ec
 4. **Domain** — A temporary field in which the user's interpretation is easier to sustain. Domains still require all five activation requirements.
 5. **Stewardship** — Responsibility for consequences across other people's lives. Stewardship is not sovereignty and does not occupy the Narrative Throne.
 
-Season 1 Kuroh remains at Perception (Hairline) and Bounded Expression (First Severance). Hairline identifies seams only.
+Season 1 Kuroh remains at Perception (Hairline) and Bounded Expression (First Severance). Hairline identifies seams only. First Severance remains a separation technique. Later Pre-ZIP story drafts may depict larger shared-witness applications of that same technique; those later stage labels stay `under-review` and do not rewrite this Season 1 ceiling.
 
 ## Tier-0 absolute restrictions
 

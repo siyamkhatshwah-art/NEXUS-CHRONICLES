@@ -14,7 +14,7 @@ Governing planning documents:
 
 - [[story-s1-outline-001]] — 12-episode master outline
 - [[story-s1-episode-guide-001]] — 12-episode guide and milestones
-- [[story-s1-arc-design-001]] — full 12-episode arc design
+- [[story-s1-arc-design-001]] — full 12-episode arc design (**Pre-ZIP Integration / `under-review`**; detailed staging is not settled canon)
 
 Archived earlier 26-episode drafts: [[legacy-story-s1-master-outline-001]] and [[legacy-story-s1-episode-guide-001]] (`superseded`).
 

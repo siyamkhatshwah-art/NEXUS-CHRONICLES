@@ -15,6 +15,8 @@ last_reviewed: 2026-12-25
 
 # Repository Reconciliation Report
 
+> **SUPERSEDED FOR CURRENT-STATE ASSESSMENTS (27 December 2026).** This 25 December 2026 reconciliation report records the PR #1 consolidation pass. Later owner locks in [[canon-decision-memo-001]] promoted Echo/Axiom V3 to governing Tier 1 canon, standardized **Vael Crown**, and resolved the earlier dual Vael naming. Use the decision memo and [[canon-changelog-001]] for current-state assessments. The historical findings below are preserved with provenance.
+
 **Repository only.** This report is excluded from the public website lore index, like `REPOSITORY_INTEGRATION_AUDIT.md`.
 
 ## Scope

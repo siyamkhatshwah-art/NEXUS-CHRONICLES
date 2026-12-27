@@ -2,10 +2,11 @@
 id: story-s3-ep01-screenplay-001
 type: story
 status: pre-zip-integration
+canon_status: under-review
 ---
 
 
-> **Repository integration note (25 December 2026).** This package was filed after the canon reconciliation pass. It remains **Pre-ZIP Integration**. Two audit remarks were written against `f9bdbb4` and are now stale relative to this branch: Kuroh now has `characters/KUROH_PRIME_DOSSIER.md`, and Echo/Axiom V3 is committed at `systems/ECHO_AND_AXIOM_SYSTEM_V3.md`. Those later repository files do not promote this draft to settled canon.
+> **Repository integration note (27 December 2026).** This package remains **Pre-ZIP Integration** (`canon_status: under-review`). Later repository files do not promote this draft to settled canon: Kuroh has `characters/KUROH_PRIME_DOSSIER.md`, Riven has `characters/RIVEN_PRIME_DOSSIER.md`, Echo/Axiom V3 is governing Tier 1 canon, and **Vael Crown** is the locked faction name ([[canon-decision-memo-001]]). The earlier alias *Vael Provisional Government* is superseded. Detailed Season 2 events and Episode 1 plot beats stay pending Season 2/3 ZIP reconciliation.
 
 # NEXUS CHRONICLES
 ## SEASON 3, EPISODE 1: "THE FACTS OF YOU"
@@ -33,7 +34,7 @@ Dry, surgical percussion—glass needles striking a taut drumhead at irregular i
 
 CLOSE ON A CORRUGATED TIN AWNING, rain hammering down in silver sheets. Every impact flashes for a micro-frame as a crisp geometric ring in the air—*SAELITH'S ACOUSTIC PERCEPTION*. She does not hear weather. She hears *sequence*.
 
-PULL BACK to reveal **LOWER CISTERN WARD (ANNEX 14)** in the capital of **VAEL** at blue dawn. Terraced stone apartments climb like damp stair-steps above dark municipal water-canals. Fresh white stencils of the **VAEL PROVISIONAL GOVERNMENT** cover the chiseled-out crests of the old Vael Crown—already peeling at the edges in the rain.
+PULL BACK to reveal **LOWER CISTERN WARD (ANNEX 14)** in the capital of **VAEL** at blue dawn. Terraced stone apartments climb like damp stair-steps above dark municipal water-canals. Fresh white stencils of **VAEL CROWN**'s interim civic administration cover the older royal crests—already peeling at the edges in the rain.
 
 Under the awning of a half-shuttered tea stall sit **SAELITH** (early 20s, silver-grey eyes, dark coat buttoned to the collar, fine brass tuning-pin tucked behind her ear) and **KUROH** (early 20s, layered dark jacket, quiet steadiness in his stance, old faint scar across his left knuckle).
 
@@ -133,7 +134,7 @@ That wasn't a conduit shift.
 
 SAELITH
 (folding the acoustic map with rapid precision)
-No. That was a recurrent-anchor ping. Centered directly under Cistern Hall.
+No. That was a Silent Bell pulse. Centered directly under Cistern Hall.
 (stands, meeting his eyes)
 And someone down there is about to ring it back.
 
@@ -172,10 +173,10 @@ LIRA OSEN
 Take your time, Maren. Give me your full name and current Vael residency number for the cross-ledger.
 
 MAREN KEL
-Maren Kel. Provisional block four, unit nine. Formerly Cistern Row, north stair—before the Vael Crown built the Shelter wall across it.
+Maren Kel. Vael block four, unit nine. Formerly Cistern Row, north stair—before the Vael Crown built the Shelter wall across it.
 
 STENOGRAPHER #1
-(checking a grey Provisional registry sheet)
+(checking a grey Vael Crown registry sheet)
 Official post-Shelter registry lists... Maren Kel. Water-gauge keeper. Dependents: none.
 
 Maren's jaw tightens. She pushes the brass plate half an inch closer.
@@ -194,10 +195,10 @@ I don't care what branch it came from. I washed her coat in that sink for nine w
 
 PULL BACK to the shadowed east colonnade. **KUROH** and **SAELITH** stand shoulder-to-shoulder, observing.
 
-Kuroh's gaze moves from Maren's hands up to the north balcony, where THREE **ARCHIVE ASCENDANT** CLERKS in slate-grey coats take notes behind brass binoculars—and beside them, **VAEL PROVISIONAL GOVERNMENT** PEACEKEEPERS in navy rain-capes rest gloved hands on baton-hilts.
+Kuroh's gaze moves from Maren's hands up to the north balcony, where THREE **ARCHIVE ASCENDANT** CLERKS in slate-grey coats take notes behind brass binoculars—and beside them, **VAEL CROWN** PEACEKEEPERS in navy rain-capes rest gloved hands on baton-hilts.
 
 KUROH
-Archive clerks on the north rail. Provisional peacekeepers on the west doors. All for one old woman and a copper whistle?
+Archive clerks on the north rail. Vael Crown peacekeepers on the west doors. All for one old woman and a copper whistle?
 
 SAELITH
 (eyes closed, head angled toward the flagstones)
@@ -229,14 +230,14 @@ ABOVE THEM, on the north balcony, a tall figure in the silver-trimmed coat of a 
 
 ### SCENE 3: INT. CISTERN HALL BALCONY — CONTINUOUS
 
-**SENIOR ARCHIVIST CASSIAN VORE** (40s, severe posture, silver spectacles, immaculate gloves) strides along the wet gallery beside **COMMISSIONER SEREN HAL** (50s, broad-shouldered, tired dark eyes under a Provisional insignia cap).
+**SENIOR ARCHIVIST CASSIAN VORE** (40s, severe posture, silver spectacles, immaculate gloves) strides along the wet gallery beside **COMMISSIONER SEREN HAL** (50s, broad-shouldered, tired dark eyes under a Vael Crown insignia cap).
 
 COMMISSIONER HAL
 (low, clipped)
 I gave your department forty-eight hours to audit Annex 14 quietly, Vore. Instead I have a hundred civilians waving ghost-metal in front of Witness Collective ink-slingers.
 
 ARCHIVIST VORE
-And I told your Provisional Council that street stenographers have no constitutional standing to certify Level II Echo Contamination. If those plates enter a public ledger before Historical Verification—
+And I told your interim council that street stenographers have no constitutional standing to certify Level II Echo Contamination. If those plates enter a public ledger before Historical Verification—
 
 COMMISSIONER HAL
 I don't care about your taxonomy! Do you know what happens at 09:00 if the morning broadsheets print that fourteen thousand Shelter-era property deeds in Vael were drawn over an edited-out ward?
@@ -263,7 +264,7 @@ Let me see that slip, Archivist.
 Vore turns, eyes narrowing with instant distaste.
 
 ARCHIVIST VORE
-Kuroh. You hold no Archive rank and no Provisional warrant.
+Kuroh. You hold no Archive rank and no Vael Crown warrant.
 
 KUROH
 (pointing at the ivory paper)
@@ -339,7 +340,7 @@ I'm not pretending. I'm waiting to see if it stops on its own.
 ORION
 It never stops on its own in Vael. This whole city is a patched boat with three different captains arguing over which leak is "official."
 (wipes his brow, glances at her)
-Two more hours on the starboard seam, Nyx. High tide's at noon. We slip the breakwater before the Provisional Council decides our ship violates a harbor law they invented this morning.
+Two more hours on the starboard seam, Nyx. High tide's at noon. We slip the breakwater before the interim council decides our ship violates a harbor law they invented this morning.
 
 NYX
 Kuroh and Saelith are in Annex 14.
@@ -434,7 +435,7 @@ They sprint down the fog-choked slipway toward the city.
 **VISUAL:**
 Chaos held on a razor's edge.
 
-Provisional peacekeepers lock shields along the north stairs. Senior Archivist Vore stands behind them, barking orders to his clerks to prime portable dampening-rods.
+Vael Crown peacekeepers lock shields along the north stairs. Senior Archivist Vore stands behind them, barking orders to his clerks to prime portable dampening-rods.
 
 On the south dais stands **DARO VENN** (late 30s, gaunt, intense, faded waterman's coat with a crimson chalk stroke on the sleeve). He is not ranting. That is what makes him dangerous.
 
@@ -451,7 +452,7 @@ DOWN ON THE DAIS:
 
 DARO VENN
 (projecting cleanly across the vaulted stone)
-Look at the peacekeepers on the balcony! Look at the Archive's silver cuffs! Six weeks ago, they tore down the Vael Crown and promised us an honest city. And what was the first thing the Provisional Council did?
+Look at the peacekeepers on the balcony! Look at the Archive's silver cuffs! Six weeks ago, the old Crown court fell and they promised us an honest city. And what was the first thing the interim council did?
 
 A murmur swells from the 120 ward residents.
 
@@ -476,7 +477,7 @@ Let him broadcast! Let the upper terraces hear what their clean streets are buil
 Kuroh steps onto the first stone riser of the dais, hands open, empty, calm.
 
 KUROH
-Daro. I know what the Shelter did to Annex 14. I'm not here for Vore, and I'm not here for the Provisional Council.
+Daro. I know what the Shelter did to Annex 14. I'm not here for Vore, and I'm not here for the interim council.
 
 DARO VENN
 (eying Kuroh sharply)
@@ -554,7 +555,7 @@ Then the Debt collects—instant, cold, and merciless.
 
 A pale white flash ripples across the chest pockets of every resident who raised a key.
 
-CLOSE ON AN OLD DOCKWORKER'S HAND: He pulls out his official **Vael Provisional Residency Pass**. Before his horrified eyes, the black ink lifts off the paper like cold ash—leaving a **COMPLETELY BLANK WHITE CARD**.
+CLOSE ON AN OLD DOCKWORKER'S HAND: He pulls out his official **Vael Crown Residency Pass**. Before his horrified eyes, the black ink lifts off the paper like cold ash—leaving a **COMPLETELY BLANK WHITE CARD**.
 
 Across the floor, 120 residency passes blank out in unison. To force the room to remember the omitted, they have just paid their own legal standing in the present city.
 
@@ -672,7 +673,7 @@ A razor-thin silver line slices ONLY along the physical copper junction. The for
 
 The severed Archive coil dies in a shower of blue sparks—and the relational Debt snaps straight across Kuroh's own chest.
 
-Kuroh gasps as a sharp, white **HAIRLINE ECHO SCAR** splits cleanly across his right collarbone beneath his shirt, smoking faintly in the cold air. Simultaneously, inside his inner jacket pocket, his **Vael Provisional Transit Pass** flashes white—his name lifting off the paper into blank cardstock.
+Kuroh gasps as a sharp, white **HAIRLINE ECHO SCAR** splits cleanly across his right collarbone beneath his shirt, smoking faintly in the cold air. Simultaneously, inside his inner jacket pocket, his **Vael Crown Transit Pass** flashes white—his name lifting off the paper into blank cardstock.
 
 Around the hall, the translucent ghost-stairwells and kitchen silhouettes recede gently back into memory as the resonance dies.
 
@@ -774,7 +775,7 @@ Kuroh lets his hands slide slowly off her shoulders. He looks down at the dark w
 **VISUAL:**
 Late afternoon rain drips softly through the cracked clerestory above. The iron blast-shutters have been pried back up. Steam rises from damp wool coats.
 
-Two Provisional peacekeepers escort **DARO VENN** in iron wrist-cuffs across the flooded flagstones. He isn't fighting anymore. His face is pale, streaked with dried nosebleed and stone dust.
+Two Vael Crown peacekeepers escort **DARO VENN** in iron wrist-cuffs across the flooded flagstones. He isn't fighting anymore. His face is pale, streaked with dried nosebleed and stone dust.
 
 Passing the soaked pine testimony table, Daro stops, looking down at **MAREN KEL**, who sits on a wooden crate with a dry blanket over her shoulders, clutching her daughter's intact brass ration-plate and copper whistle.
 
@@ -808,7 +809,7 @@ Shut up, Vore. Look around this room.
 Vore pauses.
 
 COMMISSIONER HAL (CONT'D)
-If I arrest a hundred and twenty freshly undocumented citizens tonight and lock their family plates in your Gray vault, every ward south of the canal riots by midnight. My provisional government doesn't survive until breakfast.
+If I arrest a hundred and twenty freshly undocumented citizens tonight and lock their family plates in your Gray vault, every ward south of the canal riots by midnight. My interim administration doesn't survive until breakfast.
 
 LIRA OSEN steps forward behind her damp pine table. Her two stenographers open a fresh, dry iron-bound volume—**THE WITNESS COLLECTIVE PUBLIC LEDGER**.
 
@@ -896,7 +897,7 @@ Thanks.
 They stand in silence for three long seconds. The rain rushes against the canal.
 
 SAELITH
-I checked the Provisional transit rolls on the way out. Your name cleared from the database at 11:42—exact moment of your Severance. You're officially undocumented in Vael now.
+I checked the Vael Crown transit rolls on the way out. Your name cleared from the database at 11:42—exact moment of your Severance. You're officially undocumented in Vael now.
 
 KUROH
 (small, wry exhale)
@@ -904,7 +905,7 @@ Guess I fit in with Annex 14.
 
 SAELITH
 (checking her watch)
-Lira Osen secured an emergency civic hearing at the Provisional Assembly tomorrow at 07:00. Commissioner Hal can't block it without triggering a general strike, and Archivist Vore is already telegraphing the High Archive.
+Lira Osen secured an emergency civic hearing at the Vael Crown Assembly tomorrow at 07:00. Commissioner Hal can't block it without triggering a general strike, and Archivist Vore is already telegraphing the High Archive.
 (turns slightly toward him)
 We should review the bronze seal rubbing before dawn.
 

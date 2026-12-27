@@ -111,7 +111,7 @@ Nexus Chronicles is structured as a **3-season Opening Trilogy inside a larger 6
 | Part | Season | Canonical Title | Status |
 |---|---|---|---|
 | **Opening Trilogy** | Season 1 | **The Fracture** | Locked 12-episode cour adapting the six core arcs (`[[story-s1-index-001]]`) |
-| **Opening Trilogy** | Season 2 | **The Constructed Crown** | Locked title (`[[story-s2-index-001]]`); arc design drafted |
+| **Opening Trilogy** | Season 2 | **The Constructed Crown** | Locked title (`[[story-s2-index-001]]`); arc design drafted and still Pre-ZIP / `under-review` |
 | **Opening Trilogy** | Season 3 | **The Unwritten Testimony** | Locked title (`[[story-season-3-index-001]]`); Episode 1 drafted, Episodes 2–12 titles only |
 | **Later Cosmological Saga** | Seasons 4–6 | *Unmapped later seasons* | Retained as the outer cosmological horizon (early working placeholders *The Silent Timeline*, *Fall of Nexus*, *The Last Rewrite* are not locked scripts) |
 
