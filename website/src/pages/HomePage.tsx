@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CharacterSpotlight } from "../components/CharacterSpotlight";
+import { FoundingFans } from "../components/FoundingFans";
 import { HeroReel } from "../components/HeroReel";
 import { MediaCard } from "../components/MediaCard";
 import { PremierePlayer } from "../components/PremierePlayer";
@@ -193,6 +194,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <FoundingFans />
     </div>
   );
 }

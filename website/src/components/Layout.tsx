@@ -6,6 +6,7 @@ import { useLens } from "./lens-context";
 import { LightboxProvider } from "./Lightbox";
 import { ScrollProgress } from "./ScrollProgress";
 import { SlidingPills } from "./SlidingPills";
+import { SupportLink } from "./SupportLink";
 
 const links = [
   ["/", "Portal"],
@@ -98,6 +99,7 @@ export function Layout() {
                 </NavLink>
               ))}
             </SlidingPills>
+            <SupportLink className="support-cta">Support</SupportLink>
             <ScrollProgress />
           </header>
           <main className={home ? "main main-home" : "main"}>
@@ -106,10 +108,13 @@ export function Layout() {
             </div>
           </main>
           <footer className="footer">
-            <p>NEXUS CHRONICLES. The Narrative Throne remains vacant.</p>
-            <p className="footer-colophon">
-              Continuity records and production notes live in the Archive.
-            </p>
+            <div className="footer-copy">
+              <p>NEXUS CHRONICLES. The Narrative Throne remains vacant.</p>
+              <p className="footer-colophon">
+                Continuity records and production notes live in the Archive.
+              </p>
+            </div>
+            <SupportLink className="footer-support">Support on Ko-fi</SupportLink>
           </footer>
         </div>
       </LightboxProvider>
