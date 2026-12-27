@@ -70,6 +70,9 @@ export function Layout() {
     <LensProvider>
       <LightboxProvider>
         <div className="shell">
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
           <header className="topbar">
             <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
               <span className="brand-mark">NC</span>
@@ -82,12 +85,13 @@ export function Layout() {
               className="nav-toggle"
               type="button"
               aria-expanded={open}
+              aria-controls="site-nav"
               onClick={() => setOpen((value) => !value)}
             >
               Menu
             </button>
             <LensToggle />
-            <SlidingPills className={open ? "nav open" : "nav"} activeKey={location.pathname}>
+            <SlidingPills id="site-nav" className={open ? "nav open" : "nav"} activeKey={location.pathname}>
               {links.map(([to, label]) => (
                 <NavLink
                   key={to}
@@ -102,7 +106,7 @@ export function Layout() {
             <SupportLink className="support-cta">Support</SupportLink>
             <ScrollProgress />
           </header>
-          <main className={home ? "main main-home" : "main"}>
+          <main id="main" className={home ? "main main-home" : "main"}>
             <div key={location.pathname} className="route-stage">
               <Outlet />
             </div>
@@ -114,7 +118,12 @@ export function Layout() {
                 Continuity records and production notes live in the Archive.
               </p>
             </div>
-            <SupportLink className="footer-support">Support on Ko-fi</SupportLink>
+            <div className="footer-links">
+              <NavLink className="footer-support" to="/press">
+                Press kit
+              </NavLink>
+              <SupportLink className="footer-support">Support on Ko-fi</SupportLink>
+            </div>
           </footer>
         </div>
       </LightboxProvider>

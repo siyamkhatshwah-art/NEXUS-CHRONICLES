@@ -21,6 +21,7 @@ export function CharacterSpotlight() {
           <img
             src={art.src}
             alt={profile.shortName}
+            loading="lazy"
             style={{ objectPosition: profile.stageFocal }}
           />
         ) : null}

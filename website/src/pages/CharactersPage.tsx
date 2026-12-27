@@ -21,6 +21,7 @@ function CastCard({ id, delay }: { id: string; delay: number }) {
           <img
             src={art.src}
             alt={name}
+            loading="lazy"
             style={{ objectPosition: profile?.thumbFocal ?? "50% 18%" }}
           />
         ) : (

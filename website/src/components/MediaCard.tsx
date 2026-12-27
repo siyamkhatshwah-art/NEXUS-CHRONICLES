@@ -18,7 +18,7 @@ export function MediaCard({
       onClick={() => open(asset)}
       {...tilt}
     >
-      <img src={asset.src} alt={asset.title} />
+      <img src={asset.src} alt={asset.title} loading={featured ? "eager" : "lazy"} />
       <span className="media-card-meta">
         <strong>{asset.title}</strong>
       </span>

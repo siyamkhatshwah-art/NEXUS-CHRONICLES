@@ -58,10 +58,7 @@ export default function ExperiencePage() {
   }, [reduced]);
 
   useEffect(() => {
-    const previous = document.title;
-    document.title = "The Nexus Chronicles Experience";
     return () => {
-      document.title = previous;
       clearTimers();
       audioRef.current?.dispose();
       audioRef.current = null;
@@ -302,6 +299,10 @@ export default function ExperiencePage() {
       onPointerUp={() => setCursor((prev) => ({ ...prev, active: false }))}
       onPointerLeave={() => setCursor((prev) => ({ ...prev, visible: false, active: false }))}
     >
+      {scene !== "shatter-finale" ? (
+        <h1 className="sr-only">The Nexus Chronicles Experience</h1>
+      ) : null}
+
       {/* Top minimalist graphic-novel HUD */}
       <header className="exp-hud">
         <Link className="exp-corner-brand" to="/">

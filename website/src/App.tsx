@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
+import { RouteMeta } from "./components/RouteMeta";
 import { ArchiveDetailPage } from "./pages/ArchiveDetailPage";
 import { ArchivePage } from "./pages/ArchivePage";
 import { ChapterZeroPage } from "./pages/ChapterZeroPage";
@@ -15,6 +16,7 @@ import { TrailersPage } from "./pages/TrailersPage";
 import { WorldsPage } from "./pages/WorldsPage";
 import { OverturePage } from "./pages/OverturePage";
 import { WitnessPassPage } from "./pages/WitnessPassPage";
+import { PressPage } from "./pages/PressPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { routerBasename } from "./lib/asset";
 
@@ -33,6 +35,7 @@ export function App() {
   return (
     <BrowserRouter basename={routerBasename()}>
       <HashOvertureRedirect />
+      <RouteMeta />
       <Routes>
         <Route path="/overture" element={<OverturePage />} />
         <Route
@@ -57,6 +60,7 @@ export function App() {
           <Route path="/story" element={<StoryPage />} />
           <Route path="/story/s3-ep01" element={<EpisodePage />} />
           <Route path="/trailers" element={<TrailersPage />} />
+          <Route path="/press" element={<PressPage />} />
           <Route path="/chapter-0" element={<ChapterZeroPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

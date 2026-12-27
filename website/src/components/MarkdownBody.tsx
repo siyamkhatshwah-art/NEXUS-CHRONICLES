@@ -12,19 +12,27 @@ function renderInline(text: string) {
     .replace(/\*\*/g, "")
     .replace(/\*/g, "")
     .replace(/`/g, "");
-  const parts: Array<string | { id: string }> = [];
-  const regex = /\[\[([^\]]+)\]\]/g;
+  const parts: Array<string | { id: string } | { href: string; label: string }> = [];
+  const regex = /\[\[([^\]]+)\]\]|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
   let last = 0;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(cleaned))) {
     if (match.index > last) parts.push(cleaned.slice(last, match.index));
-    parts.push({ id: match[1] });
+    if (match[1]) parts.push({ id: match[1] });
+    else parts.push({ href: match[3], label: match[2] });
     last = match.index + match[0].length;
   }
   if (last < cleaned.length) parts.push(cleaned.slice(last));
   return parts.map((part, index) => {
     if (typeof part === "string") {
       return <span key={index}>{part}</span>;
+    }
+    if ("href" in part) {
+      return (
+        <a key={index} href={part.href} target="_blank" rel="noopener noreferrer">
+          {part.label}
+        </a>
+      );
     }
     const target = getDoc(part.id);
     if (!target) {

@@ -37,8 +37,8 @@ jobs:
         env:
           VITE_BASE_PATH: /NEXUS-CHRONICLES/
         run: npm run build
-      - name: SPA fallback
-        run: cp website/dist/index.html website/dist/404.html
+      - name: Confirm Pages fallback
+        run: test -f website/dist/404.html && test -f website/dist/chapter-0.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

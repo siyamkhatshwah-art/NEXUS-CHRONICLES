@@ -8,10 +8,12 @@ export function SlidingPills({
   children,
   className = "",
   activeKey,
+  id,
 }: {
   children: ReactNode;
   className?: string;
   activeKey: string;
+  id?: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
@@ -48,7 +50,7 @@ export function SlidingPills({
   }, [activeKey, children]);
 
   return (
-    <div ref={wrapRef} className={`sliding-pills ${className}`.trim()}>
+    <div ref={wrapRef} id={id} className={`sliding-pills ${className}`.trim()}>
       <span ref={pillRef} className="sliding-pill" aria-hidden="true" />
       {children}
     </div>
