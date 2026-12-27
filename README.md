@@ -14,9 +14,12 @@ Worlds collide. Truth dies. Legends are born.
 
 Public portal: [https://nexus-chronicles.apps.grok.bot](https://nexus-chronicles.apps.grok.bot)
 
+Fan support: [https://ko-fi.com/siya184551](https://ko-fi.com/siya184551)
+
 ## Press & Pitch Kit
 
 - Live GitHub Pages site: [https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/)
+- Fan support (Ko-fi): [https://ko-fi.com/siya184551](https://ko-fi.com/siya184551)
 - Pitch Deck (PDF, 10 slides): [download from GitHub Pages](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Pitch-Deck.pdf) · repo path [`website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pdf`](website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pdf)
 - Season 1 Episode 1 Pilot Script (PDF): [download from GitHub Pages](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf) · repo path [`website/public/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf`](website/public/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf)
 - Editable Pitch Deck (PPTX): [download from GitHub Pages](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Pitch-Deck.pptx) · repo path [`website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pptx`](website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pptx)

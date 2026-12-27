@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { MediaCard } from "../components/MediaCard";
 import { SlidingPills } from "../components/SlidingPills";
+import { SupportNote } from "../components/SupportNote";
 import { getDoc } from "../lib/lore";
 import { toFanMarkdown } from "../lib/fan-copy";
 import { MEDIA } from "../lib/media";
@@ -62,6 +63,7 @@ export function EpisodePage() {
       <p>
         <Link to="/story">Back to seasons</Link>
       </p>
+      <SupportNote />
     </div>
   );
 }

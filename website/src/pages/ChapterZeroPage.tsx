@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { SupportNote } from "../components/SupportNote";
 import { assetUrl } from "../lib/asset";
 import { createRainEngine } from "../lib/rain-audio";
 
@@ -210,6 +211,7 @@ export function ChapterZeroPage() {
           {copied ? "Quote copied" : "Copy Panel Quote"}
         </button>
       </div>
+      <SupportNote />
     </div>
   );
 }

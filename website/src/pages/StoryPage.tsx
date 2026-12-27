@@ -4,6 +4,7 @@ import { InlineMarkdown, MarkdownBody } from "../components/MarkdownBody";
 import { toFanMarkdown } from "../lib/fan-copy";
 import { PremierePlayer } from "../components/PremierePlayer";
 import { SlidingPills } from "../components/SlidingPills";
+import { SupportNote } from "../components/SupportNote";
 import { getDoc } from "../lib/lore";
 import {
   seasonOneEpisodes,
@@ -144,6 +145,8 @@ export function StoryPage() {
           ) : null}
         </section>
       ) : null}
+
+      <SupportNote />
     </div>
   );
 }

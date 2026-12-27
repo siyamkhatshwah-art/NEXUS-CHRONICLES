@@ -16,6 +16,7 @@ import {
   type EchoRelicId,
   type ExperienceSceneId,
 } from "../lib/experience-scenes";
+import { SupportNote } from "../components/SupportNote";
 import { MEDIA } from "../lib/media";
 import { useReducedMotion } from "../lib/motion";
 
@@ -714,6 +715,7 @@ export default function ExperiencePage() {
                 Replay Experience
               </button>
             </div>
+            <SupportNote tone="experience" />
           </div>
         </section>
       ) : null}
