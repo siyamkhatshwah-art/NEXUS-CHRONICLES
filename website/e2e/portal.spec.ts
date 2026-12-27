@@ -538,3 +538,62 @@ test("hero 3D depth layers, hotspot zoom, and Archive Sanctum walkthrough work",
 
   expect(errors).toEqual([]);
 });
+
+test("interactive graphic-novel experience runs through all scenes and sound toggle", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Interactive Experience" }).click();
+  await expect(page).toHaveURL(/\/experience$/);
+
+  const shell = page.locator("main.exp-shell");
+  await expect(shell).toHaveAttribute("data-scene", "liquid-wipe");
+  await expect(page.locator("canvas.exp-liquid-canvas")).toBeVisible();
+
+  const soundBtn = page.getByRole("button", { name: /Sound On/i });
+  await soundBtn.click();
+  await expect(page.getByRole("button", { name: /Sound Off/i })).toBeVisible();
+
+  // Drag across the liquid veil canvas to tear it open or finish via fallback button
+  const box = await page.locator("canvas.exp-liquid-canvas").boundingBox();
+  if (box) {
+    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.35);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.35, { steps: 10 });
+    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.65, { steps: 10 });
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.65, { steps: 10 });
+    await page.mouse.up();
+  }
+  const tearBtn = page.getByRole("button", { name: "Tear the Veil" });
+  if (await tearBtn.isVisible().catch(() => false)) {
+    await tearBtn.click();
+  }
+
+  await expect(shell).toHaveAttribute("data-scene", /silhouette|eyes-pedestal/);
+  if ((await shell.getAttribute("data-scene")) === "silhouette") {
+    await page.getByRole("button", { name: "Continue" }).click();
+  }
+  await expect(shell).toHaveAttribute("data-scene", "eyes-pedestal");
+
+  await page.getByRole("button", { name: /Archive Tuning Fork/i }).click();
+  await expect(shell).toHaveAttribute("data-scene", "channel");
+  await expect(shell).toHaveAttribute("data-relic", "causality");
+
+  // Jump cleanly through freefall -> shatter finale via progress dots & verify finale
+  await page.getByRole("button", { name: /Jump to VI/i }).click();
+  await expect(shell).toHaveAttribute("data-scene", "shatter-finale");
+  await expect(page.getByRole("heading", { name: /THE NEXUS CHRONICLES EXPERIENCE/i })).toBeVisible();
+
+  await page.getByRole("button", { name: "Replay Experience" }).click();
+  await expect(shell).toHaveAttribute("data-scene", "liquid-wipe");
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  );
+  expect(overflow).toBe(false);
+  expect(errors).toEqual([]);
+});

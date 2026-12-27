@@ -229,6 +229,9 @@ export function HeroReel() {
           <Link className="button ghost" to="/chapter-0">
             Read Chapter 0
           </Link>
+          <Link className="button ghost experience-launch" to="/experience">
+            Interactive Experience
+          </Link>
           <Link className="button ghost overture-launch" to="/overture">
             Launch Interactive Overture
           </Link>

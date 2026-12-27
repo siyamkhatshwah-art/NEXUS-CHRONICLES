@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ArchiveDetailPage } from "./pages/ArchiveDetailPage";
@@ -18,10 +18,13 @@ import { WitnessPassPage } from "./pages/WitnessPassPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { routerBasename } from "./lib/asset";
 
+const ExperiencePage = lazy(() => import("./pages/ExperiencePage"));
+
 function HashOvertureRedirect() {
   const navigate = useNavigate();
   useEffect(() => {
     if (window.location.hash === "#/overture") navigate("/overture", { replace: true });
+    if (window.location.hash === "#/experience") navigate("/experience", { replace: true });
   }, [navigate]);
   return null;
 }
@@ -32,6 +35,14 @@ export function App() {
       <HashOvertureRedirect />
       <Routes>
         <Route path="/overture" element={<OverturePage />} />
+        <Route
+          path="/experience"
+          element={
+            <Suspense fallback={<div className="exp-loading" />}>
+              <ExperiencePage />
+            </Suspense>
+          }
+        />
         <Route path="/login" element={<WitnessPassPage />} />
         <Route path="/witness-pass" element={<WitnessPassPage />} />
         <Route element={<Layout />}>
