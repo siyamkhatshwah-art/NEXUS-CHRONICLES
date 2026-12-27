@@ -1,19 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nexus-chronicles.apps.grok.bot/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://nexus-chronicles.apps.grok.bot/overture</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/overture</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://nexus-chronicles.apps.grok.bot/chapter-0</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/experience</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://nexus-chronicles.apps.grok.bot/story/s3-ep01</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-kuroh-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-saelith-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-orion-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-nyx-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-veyra-nul-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-chronicler-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/characters/char-riven-prime-001</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/worlds</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/timeline</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/systems</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/archive</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/story</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/story/s3-ep01</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/trailers</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/chapter-0</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/login</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/witness-pass</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Pitch-Deck.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Ch1-Manga-Script.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Dev-Budget-Schedule.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
