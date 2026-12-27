@@ -49,13 +49,10 @@ export function WitnessPassPage() {
   const [viewport, setViewport] = useState({ w: 1280, h: 720, mobile: false });
 
   useEffect(() => {
-    const previous = document.title;
-    document.title = "Witness Pass — NEXUS CHRONICLES";
     const sync = () => setSession(readWitnessSession());
     window.addEventListener(WITNESS_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => {
-      document.title = previous;
       window.removeEventListener(WITNESS_EVENT, sync);
       window.removeEventListener("storage", sync);
     };

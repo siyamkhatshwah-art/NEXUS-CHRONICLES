@@ -126,7 +126,7 @@ export function OverturePage() {
   };
 
   return (
-    <div className="overture" data-act={act}>
+    <main className="overture" data-act={act}>
       <h1 className="overture-heading">Interactive Overture</h1>
       <canvas ref={canvasRef} className="overture-canvas" aria-hidden="true" />
       <div className="overture-controls">
@@ -184,6 +184,6 @@ export function OverturePage() {
           </Link>
         </div>
       ) : null}
-    </div>
+    </main>
   );
 }

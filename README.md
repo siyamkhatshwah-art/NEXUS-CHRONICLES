@@ -12,9 +12,11 @@ Worlds collide. Truth dies. Legends are born.
 
 **If reality can be rewritten, who has the right to decide which version survives?**
 
-Public portal: [https://nexus-chronicles.apps.grok.bot](https://nexus-chronicles.apps.grok.bot)
+Public portal: [https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/)
 
 Fan support: [https://ko-fi.com/siya184551](https://ko-fi.com/siya184551)
+
+Press kit on the portal: [https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press)
 
 ## Press & Pitch Kit
 

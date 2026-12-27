@@ -6,7 +6,7 @@ status: presentation
 
 # Nexus Chronicles Portal
 
-Public site: [https://nexus-chronicles.apps.grok.bot](https://nexus-chronicles.apps.grok.bot)
+Public site: [https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/)
 
 Cinematic archival website. At build time, `scripts/index-lore.ts` parses repository Markdown and writes `src/generated/lore-index.json`. UI components read that index. They do not keep a second lore bible.
 

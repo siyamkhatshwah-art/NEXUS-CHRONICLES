@@ -10,6 +10,7 @@ const routes = [
   "/story",
   "/story/s3-ep01",
   "/trailers",
+  "/press",
   "/chapter-0",
   "/overture",
   "/login",
@@ -35,7 +36,9 @@ async function assertImagesLoaded(page: import("@playwright/test").Page) {
   const images = page.locator("img");
   const count = await images.count();
   for (let i = 0; i < count; i += 1) {
-    const loaded = await images.nth(i).evaluate(async (node: HTMLImageElement) => {
+    const image = images.nth(i);
+    const loaded = await image.evaluate(async (node: HTMLImageElement) => {
+      node.loading = "eager";
       if (!node.complete) {
         await node.decode().catch(() => undefined);
       }
@@ -46,6 +49,7 @@ async function assertImagesLoaded(page: import("@playwright/test").Page) {
 }
 
 test("major routes render without console errors", async ({ page }) => {
+  test.setTimeout(60000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (msg) => {
@@ -103,6 +107,21 @@ test("homepage is a franchise portal without wiki chrome", async ({ page }) => {
     "content",
     "summary_large_image",
   );
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+    "content",
+    "6zV08bO8dge_EktboyFz4Y4kmX8Ung7KmncsDAY0jcY",
+  );
+});
+
+test("press kit page lists the public downloads", async ({ page }) => {
+  await page.goto("/press");
+  await expect(page.getByRole("heading", { name: "Materials for coverage and partners" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Pitch Deck \(PDF\)/ })).toHaveAttribute(
+    "href",
+    /press-kit\/Nexus-Chronicles-Pitch-Deck\.pdf$/,
+  );
+  const pdf = await page.request.get("/press-kit/Nexus-Chronicles-Pitch-Deck.pdf");
+  expect(pdf.ok()).toBe(true);
 });
 
 test("hero video, images, and lightbox work", async ({ page }) => {

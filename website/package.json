@@ -6,7 +6,7 @@
   "scripts": {
     "index-lore": "tsx scripts/index-lore.ts",
     "dev": "npm run index-lore && vite",
-    "build": "npm run index-lore && tsc --noEmit && vite build",
+    "build": "npm run index-lore && tsc --noEmit && vite build && tsx scripts/emit-pages-routes.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",

@@ -120,8 +120,9 @@ export function ChapterZeroPage() {
   }, [audioOn, current]);
 
   const copyQuote = async () => {
-    const quote =
-      'NEXUS CHRONICLES — Chapter 0: "I haven\'t lost the facts of you." https://nexus-chronicles.apps.grok.bot/chapter-0';
+    const base = import.meta.env.BASE_URL || "/";
+    const prefix = base.endsWith("/") ? base : `${base}/`;
+    const quote = `NEXUS CHRONICLES — Chapter 0: "I haven't lost the facts of you." ${window.location.origin}${prefix}chapter-0`;
     await navigator.clipboard.writeText(quote);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
@@ -139,7 +140,7 @@ export function ChapterZeroPage() {
         }}
       >
         <div className="manga-frame">
-          <img src={panel.src} alt={panel.title} />
+          <img src={panel.src} alt={panel.title} loading={index === 0 ? "eager" : "lazy"} />
           <RainRings shattered={index === 2} />
         </div>
         <p className="kicker mono">{panel.title}</p>

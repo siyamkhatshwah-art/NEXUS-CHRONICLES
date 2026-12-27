@@ -94,7 +94,11 @@ export function HomePage() {
           </Reveal>
           <Reveal delay={80}>
             <Link className="chapter-teaser-art" to="/chapter-0">
-              <img src={assetUrl("media/manga/manga-ch0-p3.webp")} alt="Saelith in the Chapter 0 prologue" />
+              <img
+                src={assetUrl("media/manga/manga-ch0-p3.webp")}
+                alt="Saelith in the Chapter 0 prologue"
+                loading="lazy"
+              />
             </Link>
           </Reveal>
         </div>
@@ -120,14 +124,14 @@ export function HomePage() {
             {CLASHES.map((clash, index) => (
               <Reveal key={clash.title} delay={index * 60}>
                 <Link className="clash-card" to="/systems">
-                  <img src={clash.art} alt="" />
+                  <img src={clash.art} alt="" loading="lazy" />
                   <span className="clash-seam" aria-hidden="true" />
                   <span className="mono">{clash.user}</span>
                   <h3>{clash.title}</h3>
                   <p className="clash-pill">Axiom · {clash.axiom}</p>
                   <p className="clash-pill">Boundary · {clash.boundary}</p>
                   <p className="clash-pill">Permanent Debt · {clash.debt}</p>
-                  <span className="clash-lab">Open in V3 Lab →</span>
+                  <span className="clash-lab">Open the power system →</span>
                 </Link>
               </Reveal>
             ))}
@@ -146,8 +150,8 @@ export function HomePage() {
           </Reveal>
           <div className="pitch-grid">
             <article className="card static">
-              <h3>Chapter 0 and Episode 1 are live</h3>
-              <p>The Fracture, The Constructed Crown, and The Unwritten Testimony. Later Season 3 episodes are titles only.</p>
+              <h3>Three seasons, thirty-six episodes</h3>
+              <p>The Fracture, The Constructed Crown, and The Unwritten Testimony. Chapter 0 and Episode 1 are live; later Season 3 episodes are titles only.</p>
             </article>
             <article className="card static">
               <h3>Seven lives, one vacant throne</h3>
