@@ -14,6 +14,15 @@ Worlds collide. Truth dies. Legends are born.
 
 Public portal: [https://nexus-chronicles.apps.grok.bot](https://nexus-chronicles.apps.grok.bot)
 
+## Press & Pitch Kit
+
+- Live GitHub Pages site: [https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/)
+- Pitch Deck (PDF, 10 slides): [download from GitHub Pages](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Pitch-Deck.pdf) · repo path [`website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pdf`](website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pdf)
+- Season 1 Episode 1 Pilot Script (PDF): [download from GitHub Pages](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf) · repo path [`website/public/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf`](website/public/press-kit/Nexus-Chronicles-S1E1-Pilot-Script.pdf)
+- Editable Pitch Deck (PPTX): [download from GitHub Pages](https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/press-kit/Nexus-Chronicles-Pitch-Deck.pptx) · repo path [`website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pptx`](website/public/press-kit/Nexus-Chronicles-Pitch-Deck.pptx)
+
+The Season 1 Episode 1 screenplay source is [`story/season-1/ep01-the-sound-before-impact/03_EP01_THE_SOUND_BEFORE_IMPACT_SCREENPLAY.md`](story/season-1/ep01-the-sound-before-impact/03_EP01_THE_SOUND_BEFORE_IMPACT_SCREENPLAY.md).
+
 ## What this is
 
 Nexus Chronicles is an original science-fantasy anime and manga franchise about fractured realms, Echo and Axiom claims, Narrative Debt, and a continuity intelligence that edits history in the name of survival.
@@ -34,7 +43,7 @@ This repository is the canon source. The portal in `website/` reads that Markdow
 - Season 3 Episodes 2–12 are official titles only; full scripts are not yet written
 - Season 1 (12 episodes) and Season 2 have arc designs, not finished episode scripts
 - Seasons 4–6 remain unmapped later seasons of the six-season cosmological saga
-- GitHub Pages is not enabled for this repository. The live portal URL above is the public site.
+- GitHub Pages is live at `https://siyamkhatshwah-art.github.io/NEXUS-CHRONICLES/` and deploys automatically from `main`.
 
 ## Run the portal
 
